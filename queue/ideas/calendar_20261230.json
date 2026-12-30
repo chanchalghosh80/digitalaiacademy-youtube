@@ -1,0 +1,236 @@
+[
+  {
+    "date": "2026-12-31",
+    "weekday": "Thu",
+    "format": "long",
+    "publish_at_utc": "2026-12-31T14:00:00Z",
+    "topic": "How to get the AI pop-ups in your Google Docs to go away",
+    "source": "TechCrunch AI",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-01",
+    "weekday": "Fri",
+    "format": "short",
+    "publish_at_utc": "2027-01-01T14:00:00Z",
+    "topic": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+    "source": "TechCrunch AI",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-02",
+    "weekday": "Sat",
+    "format": "short",
+    "publish_at_utc": "2027-01-02T14:00:00Z",
+    "topic": "We dug, we pestered, we published: our favorite scoops of 2026",
+    "source": "TechCrunch AI",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-04",
+    "weekday": "Mon",
+    "format": "short",
+    "publish_at_utc": "2027-01-04T14:00:00Z",
+    "topic": "XPeng CEO says humanoid robots could become more profitable than its cars",
+    "source": "TechCrunch AI",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-05",
+    "weekday": "Tue",
+    "format": "long",
+    "publish_at_utc": "2027-01-05T14:00:00Z",
+    "topic": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+    "source": "TechCrunch AI",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-06",
+    "weekday": "Wed",
+    "format": "short",
+    "publish_at_utc": "2027-01-06T14:00:00Z",
+    "topic": "Google’s Gemini AI code breach is being investigated by the FBI",
+    "source": "The Verge AI",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-07",
+    "weekday": "Thu",
+    "format": "long",
+    "publish_at_utc": "2027-01-07T14:00:00Z",
+    "topic": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+    "source": "The Verge AI",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-08",
+    "weekday": "Fri",
+    "format": "short",
+    "publish_at_utc": "2027-01-08T14:00:00Z",
+    "topic": "The year AI hacked it all",
+    "source": "The Verge AI",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-09",
+    "weekday": "Sat",
+    "format": "short",
+    "publish_at_utc": "2027-01-09T14:00:00Z",
+    "topic": "Google pulls yet another Pixel AI feature that it hyped at launch",
+    "source": "The Verge AI",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-11",
+    "weekday": "Mon",
+    "format": "short",
+    "publish_at_utc": "2027-01-11T14:00:00Z",
+    "topic": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+    "source": "The Verge AI",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-12",
+    "weekday": "Tue",
+    "format": "long",
+    "publish_at_utc": "2027-01-12T14:00:00Z",
+    "topic": "2026 was the year that AI changed security forever",
+    "source": "Ars Technica",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-13",
+    "weekday": "Wed",
+    "format": "short",
+    "publish_at_utc": "2027-01-13T14:00:00Z",
+    "topic": "PBS station learned “important lessons” after losing access to 50TB of data",
+    "source": "Ars Technica",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-14",
+    "weekday": "Thu",
+    "format": "long",
+    "publish_at_utc": "2027-01-14T14:00:00Z",
+    "topic": "A new era of meaner, stealthier payment card skimming attacks is dawning",
+    "source": "Ars Technica",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-15",
+    "weekday": "Fri",
+    "format": "short",
+    "publish_at_utc": "2027-01-15T14:00:00Z",
+    "topic": "One of the most critical Windows vulnerabilities ever keeps getting hammered",
+    "source": "Ars Technica",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-16",
+    "weekday": "Sat",
+    "format": "short",
+    "publish_at_utc": "2027-01-16T14:00:00Z",
+    "topic": "VMware now requires “entitlement-verified logins” to access support articles",
+    "source": "Ars Technica",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-18",
+    "weekday": "Mon",
+    "format": "short",
+    "publish_at_utc": "2027-01-18T14:00:00Z",
+    "topic": "Job titles of the future: Neural implant trainer",
+    "source": "MIT Tech Review",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-19",
+    "weekday": "Tue",
+    "format": "long",
+    "publish_at_utc": "2027-01-19T14:00:00Z",
+    "topic": "Here are the climate highs and lows of 2026",
+    "source": "MIT Tech Review",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-20",
+    "weekday": "Wed",
+    "format": "short",
+    "publish_at_utc": "2027-01-20T14:00:00Z",
+    "topic": "Roundtables: Unveiling the 10 Breakthrough Technologies of 2027",
+    "source": "MIT Tech Review",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-21",
+    "weekday": "Thu",
+    "format": "long",
+    "publish_at_utc": "2027-01-21T14:00:00Z",
+    "topic": "How will we know when we’ve found life beyond Earth?",
+    "source": "MIT Tech Review",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-22",
+    "weekday": "Fri",
+    "format": "short",
+    "publish_at_utc": "2027-01-22T14:00:00Z",
+    "topic": "Four predictions for cybersecurity in 2027",
+    "source": "MIT Tech Review",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-23",
+    "weekday": "Sat",
+    "format": "short",
+    "publish_at_utc": "2027-01-23T14:00:00Z",
+    "topic": "A Rare Portrait of the New York Times Newsroom on the Night the Titanic Sank",
+    "source": "Hacker News",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-25",
+    "weekday": "Mon",
+    "format": "short",
+    "publish_at_utc": "2027-01-25T14:00:00Z",
+    "topic": "Beating Neural Nets with Code",
+    "source": "Hacker News",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-26",
+    "weekday": "Tue",
+    "format": "long",
+    "publish_at_utc": "2027-01-26T14:00:00Z",
+    "topic": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+    "source": "Hacker News",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-27",
+    "weekday": "Wed",
+    "format": "short",
+    "publish_at_utc": "2027-01-27T14:00:00Z",
+    "topic": "Japan engineer behind QR code drew inspiration from Go board games with father",
+    "source": "Hacker News",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-28",
+    "weekday": "Thu",
+    "format": "long",
+    "publish_at_utc": "2027-01-28T14:00:00Z",
+    "topic": "The next wave of software innovation will come from removing layers",
+    "source": "Hacker News",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-29",
+    "weekday": "Fri",
+    "format": "short",
+    "publish_at_utc": "2027-01-29T14:00:00Z",
+    "topic": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+    "source": "Hacker News",
+    "status": "planned"
+  }
+]

@@ -1,0 +1,89 @@
+channel:
+  name: "DigitalAIAcademy"
+  logo_text: "DigitalAIAcademy"
+  logo_initials: "DA"
+  logo_icon_path: "assets/logo_icon.jpg"
+  logo_path: "assets/logo.png"
+  logo_enabled: true
+  niche: "Tech & AI"
+  language: "en"
+  default_privacy: "private" # private | unlisted | public (keep private/unlisted for review!)
+  category_id: "28" # 28 = Science & Technology
+  made_for_kids: false
+  contains_synthetic_media: true # YouTube disclosure flag for AI-assisted content
+  default_tags:
+    - "AI"
+    - "Artificial Intelligence"
+    - "Tech News"
+    - "Technology"
+    - "Automation"
+    - "Future Tech"
+
+tts:
+  # Free neural voice via Microsoft Edge TTS (internet required)
+  # Other great free voices: en-US-GuyNeural, en-US-AriaNeural, en-US-ChristopherNeural
+  voice: "en-US-GuyNeural"
+  rate: "+6%"
+  pitch: "+0Hz"
+  volume: "+0%"
+  # Automatically falls back to Windows SAPI offline voice if edge-tts cannot connect
+  allow_offline_fallback: true
+  offline_rate: 1 # -10 to 10 for SAPI
+
+theme:
+  background_top: "#090D16"
+  background_bottom: "#0F172A"
+  accent_primary: "#22D3EE"   # Cyan
+  accent_secondary: "#8B5CF6" # Violet
+  accent_alert: "#F59E0B"     # Amber
+  text_primary: "#F8FAFC"
+  text_muted: "#94A3B8"
+  card_bg: "#111827"
+  font_bold: "C:/Windows/Fonts/segoeuib.ttf"
+  font_regular: "C:/Windows/Fonts/segoeui.ttf"
+  font_fallback: "C:/Windows/Fonts/arialbd.ttf"
+
+formats:
+  short:
+    width: 1080
+    height: 1920
+    fps: 30
+    target_duration_sec: 45
+    scene_count: 5
+    caption_font_size: 74
+    caption_margin_v: 420
+    caption_words_per_chunk: 3
+    use_bg_music: true
+    bg_music_volume: 0.08
+    title_suffix: " #Shorts #AI #Tech"
+  long:
+    width: 1920
+    height: 1080
+    fps: 30
+    target_duration_sec: 480
+    scene_count: 8
+    caption_font_size: 46
+    caption_margin_v: 72
+    caption_words_per_chunk: 7
+    use_bg_music: true
+    bg_music_volume: 0.06
+    title_suffix: ""
+
+sources:
+  rss_feeds:
+    - name: "TechCrunch AI"
+      url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    - name: "The Verge AI"
+      url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    - name: "Ars Technica"
+      url: "https://feeds.arstechnica.com/arstechnica/technology-lab"
+    - name: "MIT Tech Review"
+      url: "https://www.technologyreview.com/feed/"
+  hacker_news_limit: 12
+
+schedule:
+  shorts_per_week: 4
+  longs_per_week: 2
+  short_days: ["Mon", "Wed", "Fri", "Sat"]
+  long_days: ["Tue", "Thu"]
+  publish_hour_utc: 14

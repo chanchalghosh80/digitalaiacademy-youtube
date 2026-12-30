@@ -1,0 +1,20 @@
+# Core (free & open-source)
+edge-tts>=6.1.12
+Pillow>=10.0.0
+numpy>=1.24.0
+PyYAML>=6.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+rich>=13.0.0
+pywin32>=306; sys_platform == "win32"
+
+# Optional YouTube Data API v3 & Analytics
+google-api-python-client>=2.100.0
+google-auth-oauthlib>=1.1.0
+google-auth-httplib2>=0.2.0
+
+# Optional free-tier Gemini script generation
+google-genai>=1.0.0
+
+# Optional local transcription for custom audio
+# faster-whisper>=1.0.0
