@@ -1,0 +1,407 @@
+[
+  {
+    "day": 1,
+    "date": "2026-12-31",
+    "weekday": "Thu",
+    "format": "short",
+    "publish_at_utc": "2026-12-31T14:00:00Z",
+    "publish_at_ist": "2026-12-31 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 1,
+    "date": "2026-12-31",
+    "weekday": "Thu",
+    "format": "long",
+    "publish_at_utc": "2026-12-31T15:00:00Z",
+    "publish_at_ist": "2026-12-31 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 2,
+    "date": "2027-01-01",
+    "weekday": "Fri",
+    "format": "short",
+    "publish_at_utc": "2027-01-01T14:00:00Z",
+    "publish_at_ist": "2027-01-01 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 3,
+    "date": "2027-01-02",
+    "weekday": "Sat",
+    "format": "short",
+    "publish_at_utc": "2027-01-02T14:00:00Z",
+    "publish_at_ist": "2027-01-02 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 3,
+    "date": "2027-01-02",
+    "weekday": "Sat",
+    "format": "long",
+    "publish_at_utc": "2027-01-02T15:00:00Z",
+    "publish_at_ist": "2027-01-02 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 4,
+    "date": "2027-01-03",
+    "weekday": "Sun",
+    "format": "short",
+    "publish_at_utc": "2027-01-03T14:00:00Z",
+    "publish_at_ist": "2027-01-03 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 5,
+    "date": "2027-01-04",
+    "weekday": "Mon",
+    "format": "short",
+    "publish_at_utc": "2027-01-04T14:00:00Z",
+    "publish_at_ist": "2027-01-04 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 5,
+    "date": "2027-01-04",
+    "weekday": "Mon",
+    "format": "long",
+    "publish_at_utc": "2027-01-04T15:00:00Z",
+    "publish_at_ist": "2027-01-04 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 6,
+    "date": "2027-01-05",
+    "weekday": "Tue",
+    "format": "short",
+    "publish_at_utc": "2027-01-05T14:00:00Z",
+    "publish_at_ist": "2027-01-05 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 7,
+    "date": "2027-01-06",
+    "weekday": "Wed",
+    "format": "short",
+    "publish_at_utc": "2027-01-06T14:00:00Z",
+    "publish_at_ist": "2027-01-06 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 7,
+    "date": "2027-01-06",
+    "weekday": "Wed",
+    "format": "long",
+    "publish_at_utc": "2027-01-06T15:00:00Z",
+    "publish_at_ist": "2027-01-06 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 8,
+    "date": "2027-01-07",
+    "weekday": "Thu",
+    "format": "short",
+    "publish_at_utc": "2027-01-07T14:00:00Z",
+    "publish_at_ist": "2027-01-07 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 9,
+    "date": "2027-01-08",
+    "weekday": "Fri",
+    "format": "short",
+    "publish_at_utc": "2027-01-08T14:00:00Z",
+    "publish_at_ist": "2027-01-08 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 9,
+    "date": "2027-01-08",
+    "weekday": "Fri",
+    "format": "long",
+    "publish_at_utc": "2027-01-08T15:00:00Z",
+    "publish_at_ist": "2027-01-08 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 10,
+    "date": "2027-01-09",
+    "weekday": "Sat",
+    "format": "short",
+    "publish_at_utc": "2027-01-09T14:00:00Z",
+    "publish_at_ist": "2027-01-09 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 11,
+    "date": "2027-01-10",
+    "weekday": "Sun",
+    "format": "short",
+    "publish_at_utc": "2027-01-10T14:00:00Z",
+    "publish_at_ist": "2027-01-10 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 11,
+    "date": "2027-01-10",
+    "weekday": "Sun",
+    "format": "long",
+    "publish_at_utc": "2027-01-10T15:00:00Z",
+    "publish_at_ist": "2027-01-10 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 12,
+    "date": "2027-01-11",
+    "weekday": "Mon",
+    "format": "short",
+    "publish_at_utc": "2027-01-11T14:00:00Z",
+    "publish_at_ist": "2027-01-11 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 13,
+    "date": "2027-01-12",
+    "weekday": "Tue",
+    "format": "short",
+    "publish_at_utc": "2027-01-12T14:00:00Z",
+    "publish_at_ist": "2027-01-12 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 13,
+    "date": "2027-01-12",
+    "weekday": "Tue",
+    "format": "long",
+    "publish_at_utc": "2027-01-12T15:00:00Z",
+    "publish_at_ist": "2027-01-12 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 14,
+    "date": "2027-01-13",
+    "weekday": "Wed",
+    "format": "short",
+    "publish_at_utc": "2027-01-13T14:00:00Z",
+    "publish_at_ist": "2027-01-13 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 15,
+    "date": "2027-01-14",
+    "weekday": "Thu",
+    "format": "short",
+    "publish_at_utc": "2027-01-14T14:00:00Z",
+    "publish_at_ist": "2027-01-14 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 15,
+    "date": "2027-01-14",
+    "weekday": "Thu",
+    "format": "long",
+    "publish_at_utc": "2027-01-14T15:00:00Z",
+    "publish_at_ist": "2027-01-14 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 16,
+    "date": "2027-01-15",
+    "weekday": "Fri",
+    "format": "short",
+    "publish_at_utc": "2027-01-15T14:00:00Z",
+    "publish_at_ist": "2027-01-15 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 17,
+    "date": "2027-01-16",
+    "weekday": "Sat",
+    "format": "short",
+    "publish_at_utc": "2027-01-16T14:00:00Z",
+    "publish_at_ist": "2027-01-16 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 17,
+    "date": "2027-01-16",
+    "weekday": "Sat",
+    "format": "long",
+    "publish_at_utc": "2027-01-16T15:00:00Z",
+    "publish_at_ist": "2027-01-16 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 18,
+    "date": "2027-01-17",
+    "weekday": "Sun",
+    "format": "short",
+    "publish_at_utc": "2027-01-17T14:00:00Z",
+    "publish_at_ist": "2027-01-17 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 19,
+    "date": "2027-01-18",
+    "weekday": "Mon",
+    "format": "short",
+    "publish_at_utc": "2027-01-18T14:00:00Z",
+    "publish_at_ist": "2027-01-18 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 19,
+    "date": "2027-01-18",
+    "weekday": "Mon",
+    "format": "long",
+    "publish_at_utc": "2027-01-18T15:00:00Z",
+    "publish_at_ist": "2027-01-18 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 20,
+    "date": "2027-01-19",
+    "weekday": "Tue",
+    "format": "short",
+    "publish_at_utc": "2027-01-19T14:00:00Z",
+    "publish_at_ist": "2027-01-19 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 21,
+    "date": "2027-01-20",
+    "weekday": "Wed",
+    "format": "short",
+    "publish_at_utc": "2027-01-20T14:00:00Z",
+    "publish_at_ist": "2027-01-20 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 21,
+    "date": "2027-01-20",
+    "weekday": "Wed",
+    "format": "long",
+    "publish_at_utc": "2027-01-20T15:00:00Z",
+    "publish_at_ist": "2027-01-20 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 22,
+    "date": "2027-01-21",
+    "weekday": "Thu",
+    "format": "short",
+    "publish_at_utc": "2027-01-21T14:00:00Z",
+    "publish_at_ist": "2027-01-21 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 23,
+    "date": "2027-01-22",
+    "weekday": "Fri",
+    "format": "short",
+    "publish_at_utc": "2027-01-22T14:00:00Z",
+    "publish_at_ist": "2027-01-22 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 23,
+    "date": "2027-01-22",
+    "weekday": "Fri",
+    "format": "long",
+    "publish_at_utc": "2027-01-22T15:00:00Z",
+    "publish_at_ist": "2027-01-22 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 24,
+    "date": "2027-01-23",
+    "weekday": "Sat",
+    "format": "short",
+    "publish_at_utc": "2027-01-23T14:00:00Z",
+    "publish_at_ist": "2027-01-23 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 25,
+    "date": "2027-01-24",
+    "weekday": "Sun",
+    "format": "short",
+    "publish_at_utc": "2027-01-24T14:00:00Z",
+    "publish_at_ist": "2027-01-24 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 25,
+    "date": "2027-01-24",
+    "weekday": "Sun",
+    "format": "long",
+    "publish_at_utc": "2027-01-24T15:00:00Z",
+    "publish_at_ist": "2027-01-24 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 26,
+    "date": "2027-01-25",
+    "weekday": "Mon",
+    "format": "short",
+    "publish_at_utc": "2027-01-25T14:00:00Z",
+    "publish_at_ist": "2027-01-25 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 27,
+    "date": "2027-01-26",
+    "weekday": "Tue",
+    "format": "short",
+    "publish_at_utc": "2027-01-26T14:00:00Z",
+    "publish_at_ist": "2027-01-26 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 27,
+    "date": "2027-01-26",
+    "weekday": "Tue",
+    "format": "long",
+    "publish_at_utc": "2027-01-26T15:00:00Z",
+    "publish_at_ist": "2027-01-26 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 28,
+    "date": "2027-01-27",
+    "weekday": "Wed",
+    "format": "short",
+    "publish_at_utc": "2027-01-27T14:00:00Z",
+    "publish_at_ist": "2027-01-27 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 29,
+    "date": "2027-01-28",
+    "weekday": "Thu",
+    "format": "short",
+    "publish_at_utc": "2027-01-28T14:00:00Z",
+    "publish_at_ist": "2027-01-28 19:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 29,
+    "date": "2027-01-28",
+    "weekday": "Thu",
+    "format": "long",
+    "publish_at_utc": "2027-01-28T15:00:00Z",
+    "publish_at_ist": "2027-01-28 20:30 IST",
+    "status": "scheduled_cloud"
+  },
+  {
+    "day": 30,
+    "date": "2027-01-29",
+    "weekday": "Fri",
+    "format": "short",
+    "publish_at_utc": "2027-01-29T14:00:00Z",
+    "publish_at_ist": "2027-01-29 19:30 IST",
+    "status": "scheduled_cloud"
+  }
+]
