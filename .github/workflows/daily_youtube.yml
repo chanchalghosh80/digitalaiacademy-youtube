@@ -2,9 +2,10 @@ name: Daily YouTube Auto-Publish (DigitalAIAcademy)
 
 on:
   schedule:
-    # Runs daily at 14:00 UTC (7:30 PM IST), even when your PC is turned off.
-    # To post only Mon/Wed/Fri/Sat instead, change to: '0 14 * * 1,3,5,6'
+    # Shorts: EVERY day at 14:00 UTC (7:30 PM IST)
     - cron: '0 14 * * *'
+    # Long-form: checked daily at 15:00 UTC (8:30 PM IST), runs every ALTERNATE day (true 48h cadence)
+    - cron: '0 15 * * *'
   workflow_dispatch:
     inputs:
       format:
@@ -37,29 +38,62 @@ concurrency:
 jobs:
   build-and-upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
 
     steps:
+      - name: Determine scheduled video format
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          INPUT_FORMAT: ${{ github.event.inputs.format }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            echo "format=${INPUT_FORMAT:-short}" >> "$GITHUB_OUTPUT"
+          elif [ "$SCHEDULE_CRON" = "0 14 * * *" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            echo "format=short" >> "$GITHUB_OUTPUT"
+          elif [ "$SCHEDULE_CRON" = "0 15 * * *" ]; then
+            EPOCH_DAY=$(( $(date -u +%s) / 86400 ))
+            if [ $(( EPOCH_DAY % 2 )) -eq 0 ]; then
+              echo "should_run=true" >> "$GITHUB_OUTPUT"
+              echo "format=long" >> "$GITHUB_OUTPUT"
+            else
+              echo "Skipping long-form today (alternate-day schedule)."
+              echo "should_run=false" >> "$GITHUB_OUTPUT"
+              echo "format=long" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            echo "format=short" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout repository
+        if: steps.plan.outputs.should_run == 'true'
         uses: actions/checkout@v4
 
       - name: Set up Python 3.11
+        if: steps.plan.outputs.should_run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: "pip"
 
       - name: Install FFmpeg and fonts
+        if: steps.plan.outputs.should_run == 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
 
       - name: Install Python dependencies
+        if: steps.plan.outputs.should_run == 'true'
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: Write YouTube OAuth credentials from secrets
+        if: steps.plan.outputs.should_run == 'true'
         env:
           YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
@@ -77,24 +111,26 @@ jobs:
           printf '%s' "$YOUTUBE_TOKEN_JSON" > credentials/token.json
 
       - name: Build and publish video to YouTube
+        if: steps.plan.outputs.should_run == 'true'
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           YOUTUBE_CLIENT_SECRETS: credentials/client_secrets.json
           YOUTUBE_TOKEN_FILE: credentials/token.json
-          INPUT_FORMAT: ${{ github.event.inputs.format || 'short' }}
+          RUN_FORMAT: ${{ steps.plan.outputs.format }}
           INPUT_PRIVACY: ${{ github.event.inputs.privacy || 'public' }}
           INPUT_TOPIC: ${{ github.event.inputs.topic || '' }}
         run: |
+          echo "Running format=$RUN_FORMAT privacy=$INPUT_PRIVACY"
           if [ -n "$INPUT_TOPIC" ]; then
-            python cli.py run --format "$INPUT_FORMAT" --backend auto --privacy "$INPUT_PRIVACY" --topic "$INPUT_TOPIC"
+            python cli.py run --format "$RUN_FORMAT" --backend auto --privacy "$INPUT_PRIVACY" --topic "$INPUT_TOPIC"
           else
-            python cli.py run --format "$INPUT_FORMAT" --backend auto --privacy "$INPUT_PRIVACY"
+            python cli.py run --format "$RUN_FORMAT" --backend auto --privacy "$INPUT_PRIVACY"
           fi
 
       - name: Save build summary artifacts
-        if: always()
+        if: always() && steps.plan.outputs.should_run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: youtube-build-${{ github.run_number }}
@@ -107,5 +143,5 @@ jobs:
           retention-days: 14
 
       - name: Clean up OAuth credentials
-        if: always()
+        if: always() && steps.plan.outputs.should_run == 'true'
         run: rm -rf credentials/client_secrets.json credentials/token.json
