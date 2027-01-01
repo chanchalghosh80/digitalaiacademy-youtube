@@ -269,7 +269,7 @@ def load_or_refresh_research(
     sources = cfg.get("sources", {})
     yt_cfg = sources.get("youtube_research", {})
     refresh_days = max(1, int(yt_cfg.get("refresh_every_days", 7)))
-    target_days = int(days_back if days_back is not None else yt_cfg.get("days_back", 60))
+    target_days = int(days_back if days_back is not None else yt_cfg.get("days_back", 10))
 
     if not force_refresh and RESEARCH_CACHE_PATH.exists():
         try:

@@ -243,7 +243,7 @@ def _parse_iso_duration_sec(iso_dur: str) -> int:
 def fetch_trending_videos(
     queries: list[str],
     video_format: str = "short",
-    days_back: int = 60,
+    days_back: int = 10,
     max_results_per_query: int = 12,
     max_queries: int = 2,
     max_duration_sec: int = 90,
@@ -381,7 +381,7 @@ def fetch_trending_videos(
 
 def fetch_trending_shorts(
     queries: list[str],
-    days_back: int = 60,
+    days_back: int = 10,
     max_results_per_query: int = 12,
     max_queries: int = 2,
     max_duration_sec: int = 90,
