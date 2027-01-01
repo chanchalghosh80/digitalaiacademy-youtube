@@ -29,12 +29,20 @@ def _extract_json_object(raw: str) -> dict[str, Any]:
 
 def _build_prompt(topic: str, summary: str, video_format: str, scene_count: int, channel_name: str) -> str:
     if video_format == "short":
-        length_guide = "40 to 55 seconds total spoken narration (~110-140 words across all scenes). Punchy, fast hook in scene 1."
+        length_guide = (
+            "40 to 55 seconds total spoken narration (~110-140 words across all scenes). "
+            "Open Scene 1 with an irresistible 2-second curiosity hook. "
+            "In the final scene, give a crisp value-based subscribe CTA (e.g. 'Subscribe for tomorrow's free AI workflow') "
+            "AND a 1-word comment trigger (e.g. 'Comment TOOLS below')."
+        )
     else:
         length_guide = (
             f"6 to 8 minutes total spoken narration (STRICTLY 1,050 to 1,350 words total across all {scene_count} scenes; "
             "write 90 to 120 spoken words inside EVERY scene's 'narration' field!). "
             "Explain deeply with concrete tool names, step-by-step workflows, real examples, pros/cons, and mistakes to avoid. "
+            "Around Scene 5 or 6 (right after delivering a major tip), weave in one natural 1-sentence subscribe reminder "
+            "explaining the value viewers get by subscribing to future deep dives. "
+            "In the final scene, give a clear subscribe + next-video teaser and a specific question for the comments. "
             "Never rush or write short 1-sentence narrations."
         )
 
@@ -52,7 +60,8 @@ Return ONLY valid JSON with this exact schema:
   "tags": ["8-12 concise tags"],
   "thumbnail_badge": "2 words max e.g. NEW AI",
   "thumbnail_text": "3-5 words punchy headline",
-  "cta": "Short subscribe/comment call to action",
+  "cta": "Short value-based subscribe call to action",
+  "comment_prompt": "Short engaging first comment question (or 1-word trigger) to spark replies",
   "scenes": [
     {{
       "scene_number": 1,
@@ -390,6 +399,17 @@ def generate_script(
     default_tags = list(channel.get("default_tags", []))
     tags = list(dict.fromkeys([t.strip() for t in (data.get("tags") or []) + default_tags if t and t.strip()]))[:15]
 
+    sub_url = str(channel.get("subscribe_url") or "").strip()
+    description = str(data.get("description", topic)).strip()
+    if sub_url and sub_url not in description:
+        description = (
+            f"{description}\n\n"
+            f"Subscribe to {channel_name} for daily free AI tools & tutorials:\n{sub_url}"
+        )
+    comment_prompt = str(data.get("comment_prompt") or "").strip() or (
+        f"Which AI tool or tip from this video will you try first? Comment below — and subscribe to {channel_name} for tomorrow's breakdown!"
+    )
+
     return {
         "id": script_id,
         "format": video_format,
@@ -397,11 +417,13 @@ def generate_script(
         "backend": used_backend,
         "created_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "title": title,
-        "description": str(data.get("description", topic)).strip(),
+        "description": description,
         "tags": tags,
         "thumbnail_badge": str(data.get("thumbnail_badge", "TECH & AI")).strip()[:18],
         "thumbnail_text": str(data.get("thumbnail_text", topic[:28])).strip(),
         "cta": str(data.get("cta", "")).strip(),
+        "comment_prompt": comment_prompt,
+        "subscribe_url": sub_url,
         "category_id": str(channel.get("category_id", "28")),
         "made_for_kids": bool(channel.get("made_for_kids", False)),
         "contains_synthetic_media": bool(channel.get("contains_synthetic_media", True)),

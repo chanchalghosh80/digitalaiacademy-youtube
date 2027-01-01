@@ -90,10 +90,15 @@ def upload_video(
     if publish_at_utc:
         status_body["publishAt"] = publish_at_utc
 
+    description = str(meta["description"])
+    sub_url = str(meta.get("subscribe_url") or "").strip()
+    if sub_url and sub_url not in description:
+        description = f"{description.strip()}\n\nSubscribe for daily free AI tools & tutorials:\n{sub_url}"
+
     body = {
         "snippet": {
             "title": str(meta["title"])[:100],
-            "description": str(meta["description"])[:5000],
+            "description": description[:5000],
             "tags": list(meta.get("tags", []))[:15],
             "categoryId": str(meta.get("category_id", "28")),
         },
@@ -157,6 +162,25 @@ def upload_video(
         ).execute()
         print(f"[youtube] Added video to playlist {playlist_id}.")
 
+    # Post first engagement comment to spark early replies & boost algorithm push
+    comment_text = str(meta.get("comment_prompt") or "").strip()
+    if comment_text:
+        try:
+            youtube.commentThreads().insert(
+                part="snippet",
+                body={
+                    "snippet": {
+                        "videoId": video_id,
+                        "topLevelComment": {
+                            "snippet": {"textOriginal": comment_text[:1000]}
+                        },
+                    }
+                },
+            ).execute()
+            print("[youtube] First engagement comment posted.")
+        except Exception as exc:
+            print(f"[youtube] Note: engagement comment skipped ({exc})")
+
     return {
         "video_id": video_id,
         "url": f"https://youtube.com/watch?v={video_id}",
@@ -181,6 +205,25 @@ def fetch_analytics(days: int = 28) -> dict[str, Any]:
     headers = [h["name"] for h in resp.get("columnHeaders", [])]
     rows = resp.get("rows", [])
     summary = dict(zip(headers, rows[0])) if rows else {}
+    # Post first engagement comment to spark early replies & boost algorithm push
+    comment_text = str(meta.get("comment_prompt") or "").strip()
+    if comment_text:
+        try:
+            youtube.commentThreads().insert(
+                part="snippet",
+                body={
+                    "snippet": {
+                        "videoId": video_id,
+                        "topLevelComment": {
+                            "snippet": {"textOriginal": comment_text[:1000]}
+                        },
+                    }
+                },
+            ).execute()
+            print("[youtube] First engagement comment posted.")
+        except Exception as exc:
+            print(f"[youtube] Note: engagement comment skipped ({exc})")
+
     return {
         "period_start": start_date.isoformat(),
         "period_end": end_date.isoformat(),

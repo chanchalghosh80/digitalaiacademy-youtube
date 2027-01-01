@@ -297,6 +297,8 @@ def build_video(
         "title": script["title"],
         "description": description,
         "tags": script.get("tags", []),
+        "comment_prompt": script.get("comment_prompt", ""),
+        "subscribe_url": script.get("subscribe_url", ""),
         "category_id": script.get("category_id", "28"),
         "made_for_kids": script.get("made_for_kids", False),
         "contains_synthetic_media": script.get("contains_synthetic_media", True),

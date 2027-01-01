@@ -504,6 +504,35 @@ def render_tech_slide(
             draw.text((panel_x1 + 44, panel_y1 + 38), "AI SIGNAL // LIVE", font=hud_label_font, fill=(*accent1, 220))
             draw.text((panel_x1 + 44, panel_y2 - 74), f"MODULE {scene_index + 1:02d}", font=hud_label_font, fill=(*text_muted, 220))
 
+    # Visual SUBSCRIBE CTA button on the closing / CTA scene
+    role = str(scene.get("role") or "").lower()
+    if role == "cta" or scene_index == total_scenes - 1:
+        sub_font = _load_font(font_bold_path, 38 if is_short else 30)
+        sub_label = f"SUBSCRIBE  •  {channel_name.upper()}" if not is_short else "SUBSCRIBE FOR MORE AI"
+        sb = draw.textbbox((0, 0), sub_label, font=sub_font)
+        sw = (sb[2] - sb[0]) + 110
+        sh = (sb[3] - sb[1]) + 42
+        if is_short:
+            sx1 = (width - sw) // 2
+            sy1 = min(max(y_cursor + 24, 980), height - 620)
+        else:
+            sx1 = pad_x
+            sy1 = min(max(y_cursor + 22, 680), height - 200)
+        sx2 = sx1 + sw
+        sy2 = sy1 + sh
+        # Soft red glow behind button
+        sub_glow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        sgdraw = ImageDraw.Draw(sub_glow)
+        sgdraw.rounded_rectangle([sx1 - 6, sy1 - 6, sx2 + 6, sy2 + 6], radius=(sh + 12) // 2, fill=(239, 68, 68, 120))
+        sub_glow = sub_glow.filter(ImageFilter.GaussianBlur(radius=14))
+        canvas = Image.alpha_composite(canvas, sub_glow)
+        draw.rounded_rectangle([sx1, sy1, sx2, sy2], radius=sh // 2, fill=(220, 38, 38, 250), outline=(255, 255, 255, 215), width=3)
+        # Play triangle icon
+        tri_cx = sx1 + 36
+        tri_cy = (sy1 + sy2) // 2
+        draw.polygon([(tri_cx - 8, tri_cy - 12), (tri_cx - 8, tri_cy + 12), (tri_cx + 12, tri_cy)], fill=(255, 255, 255, 255))
+        draw.text((sx1 + 66, tri_cy), sub_label, font=sub_font, fill=(255, 255, 255, 255), anchor="lm")
+
     # Bottom progress bar
     bar_h = 12 if is_short else 10
     bar_y = height - (60 if is_short else 32)
