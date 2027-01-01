@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Why AI Agents Are Replacing Traditional Apps in 2026",
+    "summary": "Multi-step AI agents can browse, code, call APIs, and finish full workflows instead of just chatting.",
+    "source": "Curated Tech & AI Bank",
+    "category": "AI Agents",
+    "url": ""
+  },
+  {
+    "title": "How Local LLMs Run Fast on Everyday Laptops",
+    "summary": "Quantization, smaller architectures, and NPU acceleration now let you run capable AI privately offline.",
+    "source": "Curated Tech & AI Bank",
+    "category": "Local AI",
+    "url": ""
+  },
+  {
+    "title": "3 Free AI Tools That Save Developers Hours Every Week",
+    "summary": "From coding assistants to automated transcription and local voice synthesis, free stacks rival paid tools.",
+    "source": "Curated Tech & AI Bank",
+    "category": "Developer Tools",
+    "url": ""
+  },
+  {
+    "title": "The Hidden Architecture Behind Real-Time Voice AI",
+    "summary": "Low-latency streaming audio models combine speech detection, token streaming, and neural synthesis.",
+    "source": "Curated Tech & AI Bank",
+    "category": "Voice AI",
+    "url": ""
+  },
+  {
+    "title": "RAG vs Long Context: Which AI Memory Wins?",
+    "summary": "Retrieval-augmented generation cuts cost and grounds answers, while huge context windows handle whole repos.",
+    "source": "Curated Tech & AI Bank",
+    "category": "AI Engineering",
+    "url": ""
+  },
+  {
+    "title": "How Open-Source AI Models Caught Up to Frontier Labs",
+    "summary": "Synthetic data, efficient post-training, and community benchmarks dramatically lowered the training barrier.",
+    "source": "Curated Tech & AI Bank",
+    "category": "Open Source AI",
+    "url": ""
+  },
+  {
+    "title": "AI Chips Explained: GPU vs TPU vs NPU in Plain English",
+    "summary": "Why matrix math throughput and memory bandwidth matter more than raw CPU clock speed for AI workloads.",
+    "source": "Curated Tech & AI Bank",
+    "category": "Hardware",
+    "url": ""
+  },
+  {
+    "title": "5 Prompting Mistakes That Ruin Your AI Coding Output",
+    "summary": "Missing constraints, skipping verification criteria, and huge vague asks lead to hallucinated code.",
+    "source": "Curated Tech & AI Bank",
+    "category": "Productivity",
+    "url": ""
+  }
+]

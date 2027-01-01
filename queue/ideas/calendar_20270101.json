@@ -1,0 +1,62 @@
+[
+  {
+    "date": "2027-01-02",
+    "weekday": "Sat",
+    "format": "short",
+    "publish_at_ist": "2027-01-02 19:30 IST",
+    "publish_at_utc": "2027-01-02T14:00:00Z",
+    "topic": "Why AI Agents Are Replacing Traditional Apps in 2026",
+    "source": "Curated Tech & AI Bank",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-02",
+    "weekday": "Sat",
+    "format": "long",
+    "publish_at_ist": "2027-01-02 20:30 IST",
+    "publish_at_utc": "2027-01-02T15:00:00Z",
+    "topic": "How Local LLMs Run Fast on Everyday Laptops",
+    "source": "Curated Tech & AI Bank",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-03",
+    "weekday": "Sun",
+    "format": "short",
+    "publish_at_ist": "2027-01-03 19:30 IST",
+    "publish_at_utc": "2027-01-03T14:00:00Z",
+    "topic": "How Local LLMs Run Fast on Everyday Laptops",
+    "source": "Curated Tech & AI Bank",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-04",
+    "weekday": "Mon",
+    "format": "short",
+    "publish_at_ist": "2027-01-04 19:30 IST",
+    "publish_at_utc": "2027-01-04T14:00:00Z",
+    "topic": "3 Free AI Tools That Save Developers Hours Every Week",
+    "source": "Curated Tech & AI Bank",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-04",
+    "weekday": "Mon",
+    "format": "long",
+    "publish_at_ist": "2027-01-04 20:30 IST",
+    "publish_at_utc": "2027-01-04T15:00:00Z",
+    "topic": "The Hidden Architecture Behind Real-Time Voice AI",
+    "source": "Curated Tech & AI Bank",
+    "status": "planned"
+  },
+  {
+    "date": "2027-01-05",
+    "weekday": "Tue",
+    "format": "short",
+    "publish_at_ist": "2027-01-05 19:30 IST",
+    "publish_at_utc": "2027-01-05T14:00:00Z",
+    "topic": "The Hidden Architecture Behind Real-Time Voice AI",
+    "source": "Curated Tech & AI Bank",
+    "status": "planned"
+  }
+]
