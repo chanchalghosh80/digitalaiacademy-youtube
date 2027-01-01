@@ -190,7 +190,7 @@ def cmd_batch(args: argparse.Namespace) -> None:
 
 
 def cmd_run(args: argparse.Namespace) -> None:
-    from src.youtube_manager import fetch_recent_titles, upload_video
+    from src.youtube_manager import fetch_recent_titles, get_or_create_playlist, upload_video
 
     cfg = load_config()
     topic = args.topic
@@ -218,13 +218,29 @@ def cmd_run(args: argparse.Namespace) -> None:
     if script_path.exists() and script_path.parent.name == "drafts":
         script_path = move_queue_item(script_path, "ready")
 
+    playlist_id = args.playlist_id
+    if not playlist_id and not getattr(args, "no_playlist", False):
+        ch = cfg.get("channel", {})
+        pl_title = ch.get(
+            "long_playlist_title" if args.format == "long" else "short_playlist_title",
+            f"AI & Tech {'Tutorials' if args.format == 'long' else 'Shorts'} | {ch.get('name', 'DigitalAIAcademy')}",
+        )
+        pl_desc = (
+            f"Automated {'in-depth AI & Tech tutorials' if args.format == 'long' else 'daily bite-sized AI & Tech Shorts'} "
+            f"by {ch.get('name', 'DigitalAIAcademy')}."
+        )
+        try:
+            playlist_id = get_or_create_playlist(pl_title, pl_desc, privacy_status="public")
+        except Exception as exc:
+            console.print(f"[yellow]Note: playlist lookup skipped ({exc})[/yellow]")
+
     console.print(f"[bold green]Build complete![/bold green] Uploading as [yellow]{args.privacy}[/yellow]...")
     meta_path = OUTPUT_DIR / meta["id"] / "metadata.json"
     res = upload_video(
         metadata_path=meta_path,
         privacy_status=args.privacy,
         publish_at_utc=args.publish_at,
-        playlist_id=args.playlist_id,
+        playlist_id=playlist_id,
     )
     if script_path.exists() and script_path.parent.name == "ready":
         move_queue_item(script_path, "published")
@@ -510,6 +526,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--privacy", choices=["private", "unlisted", "public"], default="public")
     p_run.add_argument("--publish-at", default=None, help="ISO UTC schedule e.g. 2026-12-31T14:00:00Z")
     p_run.add_argument("--playlist-id", default=None)
+    p_run.add_argument("--no-playlist", action="store_true")
     p_run.set_defaults(func=cmd_run)
 
     p_up = sub.add_parser("upload", help="Upload built video via YouTube Data API v3")

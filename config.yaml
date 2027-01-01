@@ -5,6 +5,8 @@ channel:
   logo_icon_path: "assets/logo_icon.jpg"
   logo_path: "assets/logo.png"
   logo_enabled: true
+  short_playlist_title: "AI & Tech Shorts | DigitalAIAcademy"
+  long_playlist_title: "AI & Tech Tutorials | DigitalAIAcademy"
   niche: "Tech & AI"
   language: "en"
   default_privacy: "private" # private | unlisted | public (keep private/unlisted for review!)
