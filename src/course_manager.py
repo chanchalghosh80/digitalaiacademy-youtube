@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import IST, ROOT_DIR, now_ist, slugify
-from .script_generator import _generate_with_gemini, _generate_with_ollama
+from .script_generator import _expand_long_script_if_short, _generate_with_gemini, _generate_with_ollama
 
 CURRICULUM_DIR = ROOT_DIR / "curriculum"
 COURSE_PATH = CURRICULUM_DIR / "ml_course.json"
@@ -198,9 +198,10 @@ def _build_tutorial_prompt(
         structure_guide = "Scene 1: Hook question, Scene 2: Clear definition, Scene 3: Core rule/formula/code, Scene 4: Real example, Scene 5: Quick takeaway + next lesson CTA."
     else:
         length_guide = (
-            f"6 to 8 minutes total spoken narration (STRICTLY 1,050 to 1,350 words total across all {scene_count} scenes; "
-            "write 90 to 120 spoken words in EVERY scene's narration!). "
-            "Teach step-by-step like a clear, engaging computer science instructor with concrete examples and intuition."
+            f"11 to 13 minutes total spoken narration (STRICTLY 1,800 to 2,200 words total across all {scene_count} scenes; "
+            "write 115 to 140 spoken words in EVERY scene's narration!). "
+            "Teach step-by-step like a clear, engaging computer science instructor with concrete examples, intuition, "
+            "diagrams, Python code snippets, and step-by-step mathematical derivations whenever applicable."
         )
         if is_project:
             structure_guide = (
@@ -248,7 +249,9 @@ Return ONLY valid JSON with this exact schema:
       "headline": "On-screen headline (3-7 words)",
       "bullets": ["Concise study note 1", "Concise study note 2", "Concise study note 3"],
       "key_formula": "Optional clean plain-text equation or empty string",
-      "code_snippet": "Optional 4-7 line Python snippet using \\n newlines or empty string",
+      "math_derivation": ["Optional step 1 equation", "Optional step 2 equation", "Optional step 3 equation"],
+      "code_snippet": "Optional 4-9 line Python snippet using \\n newlines or empty string",
+      "diagram": {{"type": "flow|layers|comparison", "title": "Short diagram title", "nodes": ["Step 1", "Step 2", "Step 3", "Step 4"]}},
       "narration": "Natural spoken teacher voiceover (no markdown, no stage directions, spell out symbols smoothly)",
       "visual_query": "2-4 word tech education phrase"
     }}
@@ -478,6 +481,10 @@ def generate_course_script(
         data = _generate_with_gemini(prompt)
         if data:
             used_backend = "gemini"
+            if fmt == "long":
+                min_sec = int(fmt_cfg.get("min_duration_sec", 630))
+                min_words = max(1680, int(min_sec * 2.65))
+                data = _expand_long_script_if_short(data, lesson["topic"], channel_name, min_words=min_words)
 
     if data is None and backend in ("auto", "ollama"):
         data = _generate_with_ollama(prompt)

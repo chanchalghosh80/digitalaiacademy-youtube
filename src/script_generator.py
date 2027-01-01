@@ -37,10 +37,15 @@ def _build_prompt(topic: str, summary: str, video_format: str, scene_count: int,
         )
     else:
         length_guide = (
-            f"6 to 8 minutes total spoken narration (STRICTLY 1,050 to 1,350 words total across all {scene_count} scenes; "
-            "write 90 to 120 spoken words inside EVERY scene's 'narration' field!). "
+            f"11 to 13 minutes total spoken narration (STRICTLY 1,800 to 2,200 words total across all {scene_count} scenes; "
+            "write 115 to 140 spoken words inside EVERY scene's 'narration' field!). "
             "Explain deeply with concrete tool names, step-by-step workflows, real examples, pros/cons, and mistakes to avoid. "
-            "Around Scene 5 or 6 (right after delivering a major tip), weave in one natural 1-sentence subscribe reminder "
+            "Whenever applicable to the topic, populate: "
+            "'diagram' (flow/layers/comparison diagram object), "
+            "'code_snippet' (clean 5-10 line Python example), "
+            "'key_formula' (plain-text/Unicode equation), and "
+            "'math_derivation' (3-5 step plain-text/Unicode derivation list). "
+            "Around Scene 7 or 8 (right after delivering a major tip), weave in one natural 1-sentence subscribe reminder "
             "explaining the value viewers get by subscribing to future deep dives. "
             "In the final scene, give a clear subscribe + next-video teaser and a specific question for the comments. "
             "Never rush or write short 1-sentence narrations."
@@ -69,6 +74,10 @@ Return ONLY valid JSON with this exact schema:
       "chapter": "Short chapter title",
       "headline": "On-screen headline (3-7 words)",
       "bullets": ["Short card line 1", "Short card line 2"],
+      "key_formula": "Optional clean plain-text/Unicode formula or empty string",
+      "math_derivation": ["Optional step 1 equation", "Optional step 2 equation"],
+      "code_snippet": "Optional 5-10 line Python example using \\n newlines or empty string",
+      "diagram": {{"type": "flow|layers|comparison", "title": "Short diagram title", "nodes": ["Step 1", "Step 2", "Step 3", "Step 4"]}},
       "narration": "Natural spoken voiceover text (no markdown, no stage directions)",
       "visual_query": "2-4 word stock video search phrase"
     }}
@@ -326,25 +335,42 @@ def _expand_long_script_if_short(
     data: dict[str, Any],
     topic: str,
     channel_name: str,
-    min_words: int = 860,
+    min_words: int = 1680,
 ) -> dict[str, Any]:
-    """Run one Gemini expansion pass when a long-form script would render under 5 minutes."""
+    """Expand long-form scenes in batches so total narration reliably exceeds 10 minutes."""
     current_words = _count_narration_words(data)
     if current_words >= min_words or not get_env("GEMINI_API_KEY"):
         return data
 
-    expand_prompt = (
-        f"You are editing a long-form YouTube script for '{channel_name}' on: {topic}.\n"
-        f"The current script only has {current_words} spoken words (~{round(current_words / 2.45 / 60, 1)} min), "
-        "which is TOO SHORT (must be strictly over 5 minutes).\n"
-        "Expand the 'narration' field of EVERY scene to 95-120 rich, clear, spoken English words "
-        "(adding real examples, step-by-step tips, analogies, and comparisons — zero fluff). "
-        "Keep the exact same JSON schema, title, and number of scenes. Return ONLY valid JSON.\n\n"
-        f"Current JSON:\n{json.dumps(data, ensure_ascii=False)}"
-    )
-    expanded = _generate_with_gemini(expand_prompt)
-    if expanded and _count_narration_words(expanded) > current_words:
-        return expanded
+    scenes = list(data.get("scenes") or [])
+    if not scenes:
+        return data
+
+    # Expand in batches of 8 scenes so Gemini never truncates long JSON output
+    target_per_scene = max(115, int(min_words / max(len(scenes), 1)) + 12)
+    updated_scenes: list[dict[str, Any]] = []
+    batch_size = 8
+    for start in range(0, len(scenes), batch_size):
+        chunk = scenes[start : start + batch_size]
+        expand_prompt = (
+            f"You are expanding a section of a 12-minute YouTube tutorial for '{channel_name}' on: {topic}.\n"
+            f"Expand ONLY the 'narration' field of each scene below to {target_per_scene}-{target_per_scene + 25} rich, "
+            "clear, natural spoken English words (concrete examples, step-by-step explanations, intuition, pros/cons, and pitfalls). "
+            "Keep all other fields (headline, bullets, key_formula, math_derivation, code_snippet, diagram, chapter, role) intact. "
+            "Return ONLY valid JSON: {\"scenes\": [...]}\n\n"
+            f"{json.dumps({'scenes': chunk}, ensure_ascii=False)}"
+        )
+        res = _generate_with_gemini(expand_prompt)
+        new_chunk = (res or {}).get("scenes") if isinstance(res, dict) else None
+        if isinstance(new_chunk, list) and len(new_chunk) == len(chunk):
+            updated_scenes.extend(new_chunk)
+        else:
+            updated_scenes.extend(chunk)
+
+    candidate = dict(data)
+    candidate["scenes"] = updated_scenes
+    if _count_narration_words(candidate) > current_words:
+        return candidate
     return data
 
 
@@ -374,9 +400,9 @@ def generate_script(
         if data:
             used_backend = "gemini"
             if video_format == "long":
-                min_sec = int(fmt_cfg.get("min_duration_sec", 320))
-                # ~2.6 words/sec at edge-tts +6% rate -> require enough words to clear min_duration_sec safely
-                min_words = max(860, int(min_sec * 2.65))
+                min_sec = int(fmt_cfg.get("min_duration_sec", 630))
+                # ~2.65 words/sec at edge-tts +6% rate -> require enough words to clear 10+ minutes safely
+                min_words = max(1680, int(min_sec * 2.65))
                 data = _expand_long_script_if_short(data, topic, channel_name, min_words=min_words)
 
     if data is None and backend in ("auto", "ollama"):
