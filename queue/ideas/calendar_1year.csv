@@ -1,0 +1,549 @@
+day,date,weekday,format,publish_at_ist,publish_at_utc,research_refresh,topic_source,status
+1,2027-01-02,Sat,short,2027-01-02 19:30 IST,2027-01-02T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+1,2027-01-02,Sat,long,2027-01-02 20:30 IST,2027-01-02T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+2,2027-01-03,Sun,short,2027-01-03 19:30 IST,2027-01-03T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+3,2027-01-04,Mon,short,2027-01-04 19:30 IST,2027-01-04T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+3,2027-01-04,Mon,long,2027-01-04 20:30 IST,2027-01-04T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+4,2027-01-05,Tue,short,2027-01-05 19:30 IST,2027-01-05T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+5,2027-01-06,Wed,short,2027-01-06 19:30 IST,2027-01-06T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+5,2027-01-06,Wed,long,2027-01-06 20:30 IST,2027-01-06T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+6,2027-01-07,Thu,short,2027-01-07 19:30 IST,2027-01-07T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+7,2027-01-08,Fri,short,2027-01-08 19:30 IST,2027-01-08T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+7,2027-01-08,Fri,long,2027-01-08 20:30 IST,2027-01-08T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+8,2027-01-09,Sat,short,2027-01-09 19:30 IST,2027-01-09T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+9,2027-01-10,Sun,short,2027-01-10 19:30 IST,2027-01-10T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+9,2027-01-10,Sun,long,2027-01-10 20:30 IST,2027-01-10T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+10,2027-01-11,Mon,short,2027-01-11 19:30 IST,2027-01-11T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+11,2027-01-12,Tue,short,2027-01-12 19:30 IST,2027-01-12T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+11,2027-01-12,Tue,long,2027-01-12 20:30 IST,2027-01-12T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+12,2027-01-13,Wed,short,2027-01-13 19:30 IST,2027-01-13T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+13,2027-01-14,Thu,short,2027-01-14 19:30 IST,2027-01-14T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+13,2027-01-14,Thu,long,2027-01-14 20:30 IST,2027-01-14T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+14,2027-01-15,Fri,short,2027-01-15 19:30 IST,2027-01-15T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+15,2027-01-16,Sat,short,2027-01-16 19:30 IST,2027-01-16T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+15,2027-01-16,Sat,long,2027-01-16 20:30 IST,2027-01-16T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+16,2027-01-17,Sun,short,2027-01-17 19:30 IST,2027-01-17T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+17,2027-01-18,Mon,short,2027-01-18 19:30 IST,2027-01-18T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+17,2027-01-18,Mon,long,2027-01-18 20:30 IST,2027-01-18T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+18,2027-01-19,Tue,short,2027-01-19 19:30 IST,2027-01-19T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+19,2027-01-20,Wed,short,2027-01-20 19:30 IST,2027-01-20T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+19,2027-01-20,Wed,long,2027-01-20 20:30 IST,2027-01-20T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+20,2027-01-21,Thu,short,2027-01-21 19:30 IST,2027-01-21T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+21,2027-01-22,Fri,short,2027-01-22 19:30 IST,2027-01-22T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+21,2027-01-22,Fri,long,2027-01-22 20:30 IST,2027-01-22T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+22,2027-01-23,Sat,short,2027-01-23 19:30 IST,2027-01-23T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+23,2027-01-24,Sun,short,2027-01-24 19:30 IST,2027-01-24T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+23,2027-01-24,Sun,long,2027-01-24 20:30 IST,2027-01-24T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+24,2027-01-25,Mon,short,2027-01-25 19:30 IST,2027-01-25T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+25,2027-01-26,Tue,short,2027-01-26 19:30 IST,2027-01-26T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+25,2027-01-26,Tue,long,2027-01-26 20:30 IST,2027-01-26T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+26,2027-01-27,Wed,short,2027-01-27 19:30 IST,2027-01-27T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+27,2027-01-28,Thu,short,2027-01-28 19:30 IST,2027-01-28T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+27,2027-01-28,Thu,long,2027-01-28 20:30 IST,2027-01-28T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+28,2027-01-29,Fri,short,2027-01-29 19:30 IST,2027-01-29T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+29,2027-01-30,Sat,short,2027-01-30 19:30 IST,2027-01-30T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+29,2027-01-30,Sat,long,2027-01-30 20:30 IST,2027-01-30T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+30,2027-01-31,Sun,short,2027-01-31 19:30 IST,2027-01-31T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+31,2027-02-01,Mon,short,2027-02-01 19:30 IST,2027-02-01T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+31,2027-02-01,Mon,long,2027-02-01 20:30 IST,2027-02-01T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+32,2027-02-02,Tue,short,2027-02-02 19:30 IST,2027-02-02T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+33,2027-02-03,Wed,short,2027-02-03 19:30 IST,2027-02-03T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+33,2027-02-03,Wed,long,2027-02-03 20:30 IST,2027-02-03T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+34,2027-02-04,Thu,short,2027-02-04 19:30 IST,2027-02-04T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+35,2027-02-05,Fri,short,2027-02-05 19:30 IST,2027-02-05T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+35,2027-02-05,Fri,long,2027-02-05 20:30 IST,2027-02-05T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+36,2027-02-06,Sat,short,2027-02-06 19:30 IST,2027-02-06T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+37,2027-02-07,Sun,short,2027-02-07 19:30 IST,2027-02-07T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+37,2027-02-07,Sun,long,2027-02-07 20:30 IST,2027-02-07T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+38,2027-02-08,Mon,short,2027-02-08 19:30 IST,2027-02-08T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+39,2027-02-09,Tue,short,2027-02-09 19:30 IST,2027-02-09T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+39,2027-02-09,Tue,long,2027-02-09 20:30 IST,2027-02-09T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+40,2027-02-10,Wed,short,2027-02-10 19:30 IST,2027-02-10T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+41,2027-02-11,Thu,short,2027-02-11 19:30 IST,2027-02-11T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+41,2027-02-11,Thu,long,2027-02-11 20:30 IST,2027-02-11T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+42,2027-02-12,Fri,short,2027-02-12 19:30 IST,2027-02-12T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+43,2027-02-13,Sat,short,2027-02-13 19:30 IST,2027-02-13T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+43,2027-02-13,Sat,long,2027-02-13 20:30 IST,2027-02-13T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+44,2027-02-14,Sun,short,2027-02-14 19:30 IST,2027-02-14T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+45,2027-02-15,Mon,short,2027-02-15 19:30 IST,2027-02-15T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+45,2027-02-15,Mon,long,2027-02-15 20:30 IST,2027-02-15T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+46,2027-02-16,Tue,short,2027-02-16 19:30 IST,2027-02-16T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+47,2027-02-17,Wed,short,2027-02-17 19:30 IST,2027-02-17T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+47,2027-02-17,Wed,long,2027-02-17 20:30 IST,2027-02-17T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+48,2027-02-18,Thu,short,2027-02-18 19:30 IST,2027-02-18T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+49,2027-02-19,Fri,short,2027-02-19 19:30 IST,2027-02-19T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+49,2027-02-19,Fri,long,2027-02-19 20:30 IST,2027-02-19T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+50,2027-02-20,Sat,short,2027-02-20 19:30 IST,2027-02-20T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+51,2027-02-21,Sun,short,2027-02-21 19:30 IST,2027-02-21T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+51,2027-02-21,Sun,long,2027-02-21 20:30 IST,2027-02-21T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+52,2027-02-22,Mon,short,2027-02-22 19:30 IST,2027-02-22T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+53,2027-02-23,Tue,short,2027-02-23 19:30 IST,2027-02-23T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+53,2027-02-23,Tue,long,2027-02-23 20:30 IST,2027-02-23T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+54,2027-02-24,Wed,short,2027-02-24 19:30 IST,2027-02-24T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+55,2027-02-25,Thu,short,2027-02-25 19:30 IST,2027-02-25T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+55,2027-02-25,Thu,long,2027-02-25 20:30 IST,2027-02-25T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+56,2027-02-26,Fri,short,2027-02-26 19:30 IST,2027-02-26T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+57,2027-02-27,Sat,short,2027-02-27 19:30 IST,2027-02-27T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+57,2027-02-27,Sat,long,2027-02-27 20:30 IST,2027-02-27T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+58,2027-02-28,Sun,short,2027-02-28 19:30 IST,2027-02-28T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+59,2027-03-01,Mon,short,2027-03-01 19:30 IST,2027-03-01T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+59,2027-03-01,Mon,long,2027-03-01 20:30 IST,2027-03-01T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+60,2027-03-02,Tue,short,2027-03-02 19:30 IST,2027-03-02T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+61,2027-03-03,Wed,short,2027-03-03 19:30 IST,2027-03-03T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+61,2027-03-03,Wed,long,2027-03-03 20:30 IST,2027-03-03T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+62,2027-03-04,Thu,short,2027-03-04 19:30 IST,2027-03-04T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+63,2027-03-05,Fri,short,2027-03-05 19:30 IST,2027-03-05T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+63,2027-03-05,Fri,long,2027-03-05 20:30 IST,2027-03-05T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+64,2027-03-06,Sat,short,2027-03-06 19:30 IST,2027-03-06T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+65,2027-03-07,Sun,short,2027-03-07 19:30 IST,2027-03-07T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+65,2027-03-07,Sun,long,2027-03-07 20:30 IST,2027-03-07T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+66,2027-03-08,Mon,short,2027-03-08 19:30 IST,2027-03-08T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+67,2027-03-09,Tue,short,2027-03-09 19:30 IST,2027-03-09T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+67,2027-03-09,Tue,long,2027-03-09 20:30 IST,2027-03-09T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+68,2027-03-10,Wed,short,2027-03-10 19:30 IST,2027-03-10T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+69,2027-03-11,Thu,short,2027-03-11 19:30 IST,2027-03-11T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+69,2027-03-11,Thu,long,2027-03-11 20:30 IST,2027-03-11T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+70,2027-03-12,Fri,short,2027-03-12 19:30 IST,2027-03-12T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+71,2027-03-13,Sat,short,2027-03-13 19:30 IST,2027-03-13T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+71,2027-03-13,Sat,long,2027-03-13 20:30 IST,2027-03-13T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+72,2027-03-14,Sun,short,2027-03-14 19:30 IST,2027-03-14T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+73,2027-03-15,Mon,short,2027-03-15 19:30 IST,2027-03-15T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+73,2027-03-15,Mon,long,2027-03-15 20:30 IST,2027-03-15T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+74,2027-03-16,Tue,short,2027-03-16 19:30 IST,2027-03-16T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+75,2027-03-17,Wed,short,2027-03-17 19:30 IST,2027-03-17T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+75,2027-03-17,Wed,long,2027-03-17 20:30 IST,2027-03-17T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+76,2027-03-18,Thu,short,2027-03-18 19:30 IST,2027-03-18T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+77,2027-03-19,Fri,short,2027-03-19 19:30 IST,2027-03-19T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+77,2027-03-19,Fri,long,2027-03-19 20:30 IST,2027-03-19T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+78,2027-03-20,Sat,short,2027-03-20 19:30 IST,2027-03-20T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+79,2027-03-21,Sun,short,2027-03-21 19:30 IST,2027-03-21T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+79,2027-03-21,Sun,long,2027-03-21 20:30 IST,2027-03-21T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+80,2027-03-22,Mon,short,2027-03-22 19:30 IST,2027-03-22T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+81,2027-03-23,Tue,short,2027-03-23 19:30 IST,2027-03-23T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+81,2027-03-23,Tue,long,2027-03-23 20:30 IST,2027-03-23T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+82,2027-03-24,Wed,short,2027-03-24 19:30 IST,2027-03-24T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+83,2027-03-25,Thu,short,2027-03-25 19:30 IST,2027-03-25T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+83,2027-03-25,Thu,long,2027-03-25 20:30 IST,2027-03-25T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+84,2027-03-26,Fri,short,2027-03-26 19:30 IST,2027-03-26T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+85,2027-03-27,Sat,short,2027-03-27 19:30 IST,2027-03-27T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+85,2027-03-27,Sat,long,2027-03-27 20:30 IST,2027-03-27T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+86,2027-03-28,Sun,short,2027-03-28 19:30 IST,2027-03-28T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+87,2027-03-29,Mon,short,2027-03-29 19:30 IST,2027-03-29T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+87,2027-03-29,Mon,long,2027-03-29 20:30 IST,2027-03-29T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+88,2027-03-30,Tue,short,2027-03-30 19:30 IST,2027-03-30T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+89,2027-03-31,Wed,short,2027-03-31 19:30 IST,2027-03-31T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+89,2027-03-31,Wed,long,2027-03-31 20:30 IST,2027-03-31T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+90,2027-04-01,Thu,short,2027-04-01 19:30 IST,2027-04-01T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+91,2027-04-02,Fri,short,2027-04-02 19:30 IST,2027-04-02T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+91,2027-04-02,Fri,long,2027-04-02 20:30 IST,2027-04-02T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+92,2027-04-03,Sat,short,2027-04-03 19:30 IST,2027-04-03T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+93,2027-04-04,Sun,short,2027-04-04 19:30 IST,2027-04-04T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+93,2027-04-04,Sun,long,2027-04-04 20:30 IST,2027-04-04T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+94,2027-04-05,Mon,short,2027-04-05 19:30 IST,2027-04-05T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+95,2027-04-06,Tue,short,2027-04-06 19:30 IST,2027-04-06T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+95,2027-04-06,Tue,long,2027-04-06 20:30 IST,2027-04-06T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+96,2027-04-07,Wed,short,2027-04-07 19:30 IST,2027-04-07T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+97,2027-04-08,Thu,short,2027-04-08 19:30 IST,2027-04-08T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+97,2027-04-08,Thu,long,2027-04-08 20:30 IST,2027-04-08T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+98,2027-04-09,Fri,short,2027-04-09 19:30 IST,2027-04-09T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+99,2027-04-10,Sat,short,2027-04-10 19:30 IST,2027-04-10T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+99,2027-04-10,Sat,long,2027-04-10 20:30 IST,2027-04-10T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+100,2027-04-11,Sun,short,2027-04-11 19:30 IST,2027-04-11T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+101,2027-04-12,Mon,short,2027-04-12 19:30 IST,2027-04-12T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+101,2027-04-12,Mon,long,2027-04-12 20:30 IST,2027-04-12T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+102,2027-04-13,Tue,short,2027-04-13 19:30 IST,2027-04-13T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+103,2027-04-14,Wed,short,2027-04-14 19:30 IST,2027-04-14T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+103,2027-04-14,Wed,long,2027-04-14 20:30 IST,2027-04-14T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+104,2027-04-15,Thu,short,2027-04-15 19:30 IST,2027-04-15T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+105,2027-04-16,Fri,short,2027-04-16 19:30 IST,2027-04-16T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+105,2027-04-16,Fri,long,2027-04-16 20:30 IST,2027-04-16T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+106,2027-04-17,Sat,short,2027-04-17 19:30 IST,2027-04-17T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+107,2027-04-18,Sun,short,2027-04-18 19:30 IST,2027-04-18T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+107,2027-04-18,Sun,long,2027-04-18 20:30 IST,2027-04-18T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+108,2027-04-19,Mon,short,2027-04-19 19:30 IST,2027-04-19T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+109,2027-04-20,Tue,short,2027-04-20 19:30 IST,2027-04-20T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+109,2027-04-20,Tue,long,2027-04-20 20:30 IST,2027-04-20T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+110,2027-04-21,Wed,short,2027-04-21 19:30 IST,2027-04-21T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+111,2027-04-22,Thu,short,2027-04-22 19:30 IST,2027-04-22T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+111,2027-04-22,Thu,long,2027-04-22 20:30 IST,2027-04-22T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+112,2027-04-23,Fri,short,2027-04-23 19:30 IST,2027-04-23T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+113,2027-04-24,Sat,short,2027-04-24 19:30 IST,2027-04-24T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+113,2027-04-24,Sat,long,2027-04-24 20:30 IST,2027-04-24T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+114,2027-04-25,Sun,short,2027-04-25 19:30 IST,2027-04-25T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+115,2027-04-26,Mon,short,2027-04-26 19:30 IST,2027-04-26T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+115,2027-04-26,Mon,long,2027-04-26 20:30 IST,2027-04-26T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+116,2027-04-27,Tue,short,2027-04-27 19:30 IST,2027-04-27T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+117,2027-04-28,Wed,short,2027-04-28 19:30 IST,2027-04-28T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+117,2027-04-28,Wed,long,2027-04-28 20:30 IST,2027-04-28T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+118,2027-04-29,Thu,short,2027-04-29 19:30 IST,2027-04-29T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+119,2027-04-30,Fri,short,2027-04-30 19:30 IST,2027-04-30T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+119,2027-04-30,Fri,long,2027-04-30 20:30 IST,2027-04-30T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+120,2027-05-01,Sat,short,2027-05-01 19:30 IST,2027-05-01T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+121,2027-05-02,Sun,short,2027-05-02 19:30 IST,2027-05-02T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+121,2027-05-02,Sun,long,2027-05-02 20:30 IST,2027-05-02T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+122,2027-05-03,Mon,short,2027-05-03 19:30 IST,2027-05-03T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+123,2027-05-04,Tue,short,2027-05-04 19:30 IST,2027-05-04T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+123,2027-05-04,Tue,long,2027-05-04 20:30 IST,2027-05-04T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+124,2027-05-05,Wed,short,2027-05-05 19:30 IST,2027-05-05T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+125,2027-05-06,Thu,short,2027-05-06 19:30 IST,2027-05-06T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+125,2027-05-06,Thu,long,2027-05-06 20:30 IST,2027-05-06T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+126,2027-05-07,Fri,short,2027-05-07 19:30 IST,2027-05-07T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+127,2027-05-08,Sat,short,2027-05-08 19:30 IST,2027-05-08T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+127,2027-05-08,Sat,long,2027-05-08 20:30 IST,2027-05-08T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+128,2027-05-09,Sun,short,2027-05-09 19:30 IST,2027-05-09T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+129,2027-05-10,Mon,short,2027-05-10 19:30 IST,2027-05-10T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+129,2027-05-10,Mon,long,2027-05-10 20:30 IST,2027-05-10T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+130,2027-05-11,Tue,short,2027-05-11 19:30 IST,2027-05-11T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+131,2027-05-12,Wed,short,2027-05-12 19:30 IST,2027-05-12T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+131,2027-05-12,Wed,long,2027-05-12 20:30 IST,2027-05-12T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+132,2027-05-13,Thu,short,2027-05-13 19:30 IST,2027-05-13T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+133,2027-05-14,Fri,short,2027-05-14 19:30 IST,2027-05-14T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+133,2027-05-14,Fri,long,2027-05-14 20:30 IST,2027-05-14T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+134,2027-05-15,Sat,short,2027-05-15 19:30 IST,2027-05-15T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+135,2027-05-16,Sun,short,2027-05-16 19:30 IST,2027-05-16T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+135,2027-05-16,Sun,long,2027-05-16 20:30 IST,2027-05-16T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+136,2027-05-17,Mon,short,2027-05-17 19:30 IST,2027-05-17T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+137,2027-05-18,Tue,short,2027-05-18 19:30 IST,2027-05-18T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+137,2027-05-18,Tue,long,2027-05-18 20:30 IST,2027-05-18T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+138,2027-05-19,Wed,short,2027-05-19 19:30 IST,2027-05-19T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+139,2027-05-20,Thu,short,2027-05-20 19:30 IST,2027-05-20T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+139,2027-05-20,Thu,long,2027-05-20 20:30 IST,2027-05-20T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+140,2027-05-21,Fri,short,2027-05-21 19:30 IST,2027-05-21T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+141,2027-05-22,Sat,short,2027-05-22 19:30 IST,2027-05-22T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+141,2027-05-22,Sat,long,2027-05-22 20:30 IST,2027-05-22T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+142,2027-05-23,Sun,short,2027-05-23 19:30 IST,2027-05-23T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+143,2027-05-24,Mon,short,2027-05-24 19:30 IST,2027-05-24T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+143,2027-05-24,Mon,long,2027-05-24 20:30 IST,2027-05-24T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+144,2027-05-25,Tue,short,2027-05-25 19:30 IST,2027-05-25T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+145,2027-05-26,Wed,short,2027-05-26 19:30 IST,2027-05-26T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+145,2027-05-26,Wed,long,2027-05-26 20:30 IST,2027-05-26T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+146,2027-05-27,Thu,short,2027-05-27 19:30 IST,2027-05-27T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+147,2027-05-28,Fri,short,2027-05-28 19:30 IST,2027-05-28T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+147,2027-05-28,Fri,long,2027-05-28 20:30 IST,2027-05-28T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+148,2027-05-29,Sat,short,2027-05-29 19:30 IST,2027-05-29T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+149,2027-05-30,Sun,short,2027-05-30 19:30 IST,2027-05-30T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+149,2027-05-30,Sun,long,2027-05-30 20:30 IST,2027-05-30T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+150,2027-05-31,Mon,short,2027-05-31 19:30 IST,2027-05-31T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+151,2027-06-01,Tue,short,2027-06-01 19:30 IST,2027-06-01T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+151,2027-06-01,Tue,long,2027-06-01 20:30 IST,2027-06-01T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+152,2027-06-02,Wed,short,2027-06-02 19:30 IST,2027-06-02T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+153,2027-06-03,Thu,short,2027-06-03 19:30 IST,2027-06-03T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+153,2027-06-03,Thu,long,2027-06-03 20:30 IST,2027-06-03T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+154,2027-06-04,Fri,short,2027-06-04 19:30 IST,2027-06-04T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+155,2027-06-05,Sat,short,2027-06-05 19:30 IST,2027-06-05T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+155,2027-06-05,Sat,long,2027-06-05 20:30 IST,2027-06-05T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+156,2027-06-06,Sun,short,2027-06-06 19:30 IST,2027-06-06T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+157,2027-06-07,Mon,short,2027-06-07 19:30 IST,2027-06-07T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+157,2027-06-07,Mon,long,2027-06-07 20:30 IST,2027-06-07T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+158,2027-06-08,Tue,short,2027-06-08 19:30 IST,2027-06-08T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+159,2027-06-09,Wed,short,2027-06-09 19:30 IST,2027-06-09T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+159,2027-06-09,Wed,long,2027-06-09 20:30 IST,2027-06-09T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+160,2027-06-10,Thu,short,2027-06-10 19:30 IST,2027-06-10T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+161,2027-06-11,Fri,short,2027-06-11 19:30 IST,2027-06-11T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+161,2027-06-11,Fri,long,2027-06-11 20:30 IST,2027-06-11T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+162,2027-06-12,Sat,short,2027-06-12 19:30 IST,2027-06-12T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+163,2027-06-13,Sun,short,2027-06-13 19:30 IST,2027-06-13T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+163,2027-06-13,Sun,long,2027-06-13 20:30 IST,2027-06-13T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+164,2027-06-14,Mon,short,2027-06-14 19:30 IST,2027-06-14T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+165,2027-06-15,Tue,short,2027-06-15 19:30 IST,2027-06-15T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+165,2027-06-15,Tue,long,2027-06-15 20:30 IST,2027-06-15T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+166,2027-06-16,Wed,short,2027-06-16 19:30 IST,2027-06-16T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+167,2027-06-17,Thu,short,2027-06-17 19:30 IST,2027-06-17T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+167,2027-06-17,Thu,long,2027-06-17 20:30 IST,2027-06-17T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+168,2027-06-18,Fri,short,2027-06-18 19:30 IST,2027-06-18T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+169,2027-06-19,Sat,short,2027-06-19 19:30 IST,2027-06-19T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+169,2027-06-19,Sat,long,2027-06-19 20:30 IST,2027-06-19T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+170,2027-06-20,Sun,short,2027-06-20 19:30 IST,2027-06-20T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+171,2027-06-21,Mon,short,2027-06-21 19:30 IST,2027-06-21T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+171,2027-06-21,Mon,long,2027-06-21 20:30 IST,2027-06-21T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+172,2027-06-22,Tue,short,2027-06-22 19:30 IST,2027-06-22T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+173,2027-06-23,Wed,short,2027-06-23 19:30 IST,2027-06-23T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+173,2027-06-23,Wed,long,2027-06-23 20:30 IST,2027-06-23T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+174,2027-06-24,Thu,short,2027-06-24 19:30 IST,2027-06-24T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+175,2027-06-25,Fri,short,2027-06-25 19:30 IST,2027-06-25T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+175,2027-06-25,Fri,long,2027-06-25 20:30 IST,2027-06-25T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+176,2027-06-26,Sat,short,2027-06-26 19:30 IST,2027-06-26T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+177,2027-06-27,Sun,short,2027-06-27 19:30 IST,2027-06-27T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+177,2027-06-27,Sun,long,2027-06-27 20:30 IST,2027-06-27T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+178,2027-06-28,Mon,short,2027-06-28 19:30 IST,2027-06-28T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+179,2027-06-29,Tue,short,2027-06-29 19:30 IST,2027-06-29T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+179,2027-06-29,Tue,long,2027-06-29 20:30 IST,2027-06-29T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+180,2027-06-30,Wed,short,2027-06-30 19:30 IST,2027-06-30T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+181,2027-07-01,Thu,short,2027-07-01 19:30 IST,2027-07-01T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+181,2027-07-01,Thu,long,2027-07-01 20:30 IST,2027-07-01T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+182,2027-07-02,Fri,short,2027-07-02 19:30 IST,2027-07-02T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+183,2027-07-03,Sat,short,2027-07-03 19:30 IST,2027-07-03T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+183,2027-07-03,Sat,long,2027-07-03 20:30 IST,2027-07-03T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+184,2027-07-04,Sun,short,2027-07-04 19:30 IST,2027-07-04T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+185,2027-07-05,Mon,short,2027-07-05 19:30 IST,2027-07-05T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+185,2027-07-05,Mon,long,2027-07-05 20:30 IST,2027-07-05T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+186,2027-07-06,Tue,short,2027-07-06 19:30 IST,2027-07-06T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+187,2027-07-07,Wed,short,2027-07-07 19:30 IST,2027-07-07T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+187,2027-07-07,Wed,long,2027-07-07 20:30 IST,2027-07-07T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+188,2027-07-08,Thu,short,2027-07-08 19:30 IST,2027-07-08T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+189,2027-07-09,Fri,short,2027-07-09 19:30 IST,2027-07-09T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+189,2027-07-09,Fri,long,2027-07-09 20:30 IST,2027-07-09T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+190,2027-07-10,Sat,short,2027-07-10 19:30 IST,2027-07-10T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+191,2027-07-11,Sun,short,2027-07-11 19:30 IST,2027-07-11T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+191,2027-07-11,Sun,long,2027-07-11 20:30 IST,2027-07-11T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+192,2027-07-12,Mon,short,2027-07-12 19:30 IST,2027-07-12T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+193,2027-07-13,Tue,short,2027-07-13 19:30 IST,2027-07-13T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+193,2027-07-13,Tue,long,2027-07-13 20:30 IST,2027-07-13T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+194,2027-07-14,Wed,short,2027-07-14 19:30 IST,2027-07-14T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+195,2027-07-15,Thu,short,2027-07-15 19:30 IST,2027-07-15T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+195,2027-07-15,Thu,long,2027-07-15 20:30 IST,2027-07-15T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+196,2027-07-16,Fri,short,2027-07-16 19:30 IST,2027-07-16T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+197,2027-07-17,Sat,short,2027-07-17 19:30 IST,2027-07-17T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+197,2027-07-17,Sat,long,2027-07-17 20:30 IST,2027-07-17T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+198,2027-07-18,Sun,short,2027-07-18 19:30 IST,2027-07-18T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+199,2027-07-19,Mon,short,2027-07-19 19:30 IST,2027-07-19T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+199,2027-07-19,Mon,long,2027-07-19 20:30 IST,2027-07-19T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+200,2027-07-20,Tue,short,2027-07-20 19:30 IST,2027-07-20T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+201,2027-07-21,Wed,short,2027-07-21 19:30 IST,2027-07-21T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+201,2027-07-21,Wed,long,2027-07-21 20:30 IST,2027-07-21T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+202,2027-07-22,Thu,short,2027-07-22 19:30 IST,2027-07-22T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+203,2027-07-23,Fri,short,2027-07-23 19:30 IST,2027-07-23T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+203,2027-07-23,Fri,long,2027-07-23 20:30 IST,2027-07-23T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+204,2027-07-24,Sat,short,2027-07-24 19:30 IST,2027-07-24T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+205,2027-07-25,Sun,short,2027-07-25 19:30 IST,2027-07-25T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+205,2027-07-25,Sun,long,2027-07-25 20:30 IST,2027-07-25T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+206,2027-07-26,Mon,short,2027-07-26 19:30 IST,2027-07-26T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+207,2027-07-27,Tue,short,2027-07-27 19:30 IST,2027-07-27T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+207,2027-07-27,Tue,long,2027-07-27 20:30 IST,2027-07-27T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+208,2027-07-28,Wed,short,2027-07-28 19:30 IST,2027-07-28T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+209,2027-07-29,Thu,short,2027-07-29 19:30 IST,2027-07-29T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+209,2027-07-29,Thu,long,2027-07-29 20:30 IST,2027-07-29T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+210,2027-07-30,Fri,short,2027-07-30 19:30 IST,2027-07-30T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+211,2027-07-31,Sat,short,2027-07-31 19:30 IST,2027-07-31T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+211,2027-07-31,Sat,long,2027-07-31 20:30 IST,2027-07-31T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+212,2027-08-01,Sun,short,2027-08-01 19:30 IST,2027-08-01T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+213,2027-08-02,Mon,short,2027-08-02 19:30 IST,2027-08-02T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+213,2027-08-02,Mon,long,2027-08-02 20:30 IST,2027-08-02T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+214,2027-08-03,Tue,short,2027-08-03 19:30 IST,2027-08-03T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+215,2027-08-04,Wed,short,2027-08-04 19:30 IST,2027-08-04T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+215,2027-08-04,Wed,long,2027-08-04 20:30 IST,2027-08-04T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+216,2027-08-05,Thu,short,2027-08-05 19:30 IST,2027-08-05T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+217,2027-08-06,Fri,short,2027-08-06 19:30 IST,2027-08-06T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+217,2027-08-06,Fri,long,2027-08-06 20:30 IST,2027-08-06T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+218,2027-08-07,Sat,short,2027-08-07 19:30 IST,2027-08-07T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+219,2027-08-08,Sun,short,2027-08-08 19:30 IST,2027-08-08T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+219,2027-08-08,Sun,long,2027-08-08 20:30 IST,2027-08-08T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+220,2027-08-09,Mon,short,2027-08-09 19:30 IST,2027-08-09T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+221,2027-08-10,Tue,short,2027-08-10 19:30 IST,2027-08-10T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+221,2027-08-10,Tue,long,2027-08-10 20:30 IST,2027-08-10T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+222,2027-08-11,Wed,short,2027-08-11 19:30 IST,2027-08-11T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+223,2027-08-12,Thu,short,2027-08-12 19:30 IST,2027-08-12T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+223,2027-08-12,Thu,long,2027-08-12 20:30 IST,2027-08-12T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+224,2027-08-13,Fri,short,2027-08-13 19:30 IST,2027-08-13T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+225,2027-08-14,Sat,short,2027-08-14 19:30 IST,2027-08-14T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+225,2027-08-14,Sat,long,2027-08-14 20:30 IST,2027-08-14T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+226,2027-08-15,Sun,short,2027-08-15 19:30 IST,2027-08-15T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+227,2027-08-16,Mon,short,2027-08-16 19:30 IST,2027-08-16T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+227,2027-08-16,Mon,long,2027-08-16 20:30 IST,2027-08-16T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+228,2027-08-17,Tue,short,2027-08-17 19:30 IST,2027-08-17T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+229,2027-08-18,Wed,short,2027-08-18 19:30 IST,2027-08-18T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+229,2027-08-18,Wed,long,2027-08-18 20:30 IST,2027-08-18T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+230,2027-08-19,Thu,short,2027-08-19 19:30 IST,2027-08-19T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+231,2027-08-20,Fri,short,2027-08-20 19:30 IST,2027-08-20T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+231,2027-08-20,Fri,long,2027-08-20 20:30 IST,2027-08-20T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+232,2027-08-21,Sat,short,2027-08-21 19:30 IST,2027-08-21T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+233,2027-08-22,Sun,short,2027-08-22 19:30 IST,2027-08-22T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+233,2027-08-22,Sun,long,2027-08-22 20:30 IST,2027-08-22T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+234,2027-08-23,Mon,short,2027-08-23 19:30 IST,2027-08-23T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+235,2027-08-24,Tue,short,2027-08-24 19:30 IST,2027-08-24T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+235,2027-08-24,Tue,long,2027-08-24 20:30 IST,2027-08-24T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+236,2027-08-25,Wed,short,2027-08-25 19:30 IST,2027-08-25T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+237,2027-08-26,Thu,short,2027-08-26 19:30 IST,2027-08-26T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+237,2027-08-26,Thu,long,2027-08-26 20:30 IST,2027-08-26T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+238,2027-08-27,Fri,short,2027-08-27 19:30 IST,2027-08-27T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+239,2027-08-28,Sat,short,2027-08-28 19:30 IST,2027-08-28T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+239,2027-08-28,Sat,long,2027-08-28 20:30 IST,2027-08-28T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+240,2027-08-29,Sun,short,2027-08-29 19:30 IST,2027-08-29T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+241,2027-08-30,Mon,short,2027-08-30 19:30 IST,2027-08-30T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+241,2027-08-30,Mon,long,2027-08-30 20:30 IST,2027-08-30T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+242,2027-08-31,Tue,short,2027-08-31 19:30 IST,2027-08-31T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+243,2027-09-01,Wed,short,2027-09-01 19:30 IST,2027-09-01T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+243,2027-09-01,Wed,long,2027-09-01 20:30 IST,2027-09-01T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+244,2027-09-02,Thu,short,2027-09-02 19:30 IST,2027-09-02T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+245,2027-09-03,Fri,short,2027-09-03 19:30 IST,2027-09-03T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+245,2027-09-03,Fri,long,2027-09-03 20:30 IST,2027-09-03T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+246,2027-09-04,Sat,short,2027-09-04 19:30 IST,2027-09-04T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+247,2027-09-05,Sun,short,2027-09-05 19:30 IST,2027-09-05T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+247,2027-09-05,Sun,long,2027-09-05 20:30 IST,2027-09-05T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+248,2027-09-06,Mon,short,2027-09-06 19:30 IST,2027-09-06T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+249,2027-09-07,Tue,short,2027-09-07 19:30 IST,2027-09-07T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+249,2027-09-07,Tue,long,2027-09-07 20:30 IST,2027-09-07T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+250,2027-09-08,Wed,short,2027-09-08 19:30 IST,2027-09-08T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+251,2027-09-09,Thu,short,2027-09-09 19:30 IST,2027-09-09T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+251,2027-09-09,Thu,long,2027-09-09 20:30 IST,2027-09-09T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+252,2027-09-10,Fri,short,2027-09-10 19:30 IST,2027-09-10T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+253,2027-09-11,Sat,short,2027-09-11 19:30 IST,2027-09-11T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+253,2027-09-11,Sat,long,2027-09-11 20:30 IST,2027-09-11T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+254,2027-09-12,Sun,short,2027-09-12 19:30 IST,2027-09-12T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+255,2027-09-13,Mon,short,2027-09-13 19:30 IST,2027-09-13T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+255,2027-09-13,Mon,long,2027-09-13 20:30 IST,2027-09-13T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+256,2027-09-14,Tue,short,2027-09-14 19:30 IST,2027-09-14T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+257,2027-09-15,Wed,short,2027-09-15 19:30 IST,2027-09-15T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+257,2027-09-15,Wed,long,2027-09-15 20:30 IST,2027-09-15T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+258,2027-09-16,Thu,short,2027-09-16 19:30 IST,2027-09-16T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+259,2027-09-17,Fri,short,2027-09-17 19:30 IST,2027-09-17T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+259,2027-09-17,Fri,long,2027-09-17 20:30 IST,2027-09-17T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+260,2027-09-18,Sat,short,2027-09-18 19:30 IST,2027-09-18T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+261,2027-09-19,Sun,short,2027-09-19 19:30 IST,2027-09-19T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+261,2027-09-19,Sun,long,2027-09-19 20:30 IST,2027-09-19T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+262,2027-09-20,Mon,short,2027-09-20 19:30 IST,2027-09-20T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+263,2027-09-21,Tue,short,2027-09-21 19:30 IST,2027-09-21T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+263,2027-09-21,Tue,long,2027-09-21 20:30 IST,2027-09-21T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+264,2027-09-22,Wed,short,2027-09-22 19:30 IST,2027-09-22T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+265,2027-09-23,Thu,short,2027-09-23 19:30 IST,2027-09-23T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+265,2027-09-23,Thu,long,2027-09-23 20:30 IST,2027-09-23T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+266,2027-09-24,Fri,short,2027-09-24 19:30 IST,2027-09-24T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+267,2027-09-25,Sat,short,2027-09-25 19:30 IST,2027-09-25T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+267,2027-09-25,Sat,long,2027-09-25 20:30 IST,2027-09-25T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+268,2027-09-26,Sun,short,2027-09-26 19:30 IST,2027-09-26T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+269,2027-09-27,Mon,short,2027-09-27 19:30 IST,2027-09-27T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+269,2027-09-27,Mon,long,2027-09-27 20:30 IST,2027-09-27T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+270,2027-09-28,Tue,short,2027-09-28 19:30 IST,2027-09-28T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+271,2027-09-29,Wed,short,2027-09-29 19:30 IST,2027-09-29T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+271,2027-09-29,Wed,long,2027-09-29 20:30 IST,2027-09-29T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+272,2027-09-30,Thu,short,2027-09-30 19:30 IST,2027-09-30T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+273,2027-10-01,Fri,short,2027-10-01 19:30 IST,2027-10-01T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+273,2027-10-01,Fri,long,2027-10-01 20:30 IST,2027-10-01T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+274,2027-10-02,Sat,short,2027-10-02 19:30 IST,2027-10-02T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+275,2027-10-03,Sun,short,2027-10-03 19:30 IST,2027-10-03T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+275,2027-10-03,Sun,long,2027-10-03 20:30 IST,2027-10-03T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+276,2027-10-04,Mon,short,2027-10-04 19:30 IST,2027-10-04T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+277,2027-10-05,Tue,short,2027-10-05 19:30 IST,2027-10-05T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+277,2027-10-05,Tue,long,2027-10-05 20:30 IST,2027-10-05T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+278,2027-10-06,Wed,short,2027-10-06 19:30 IST,2027-10-06T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+279,2027-10-07,Thu,short,2027-10-07 19:30 IST,2027-10-07T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+279,2027-10-07,Thu,long,2027-10-07 20:30 IST,2027-10-07T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+280,2027-10-08,Fri,short,2027-10-08 19:30 IST,2027-10-08T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+281,2027-10-09,Sat,short,2027-10-09 19:30 IST,2027-10-09T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+281,2027-10-09,Sat,long,2027-10-09 20:30 IST,2027-10-09T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+282,2027-10-10,Sun,short,2027-10-10 19:30 IST,2027-10-10T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+283,2027-10-11,Mon,short,2027-10-11 19:30 IST,2027-10-11T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+283,2027-10-11,Mon,long,2027-10-11 20:30 IST,2027-10-11T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+284,2027-10-12,Tue,short,2027-10-12 19:30 IST,2027-10-12T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+285,2027-10-13,Wed,short,2027-10-13 19:30 IST,2027-10-13T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+285,2027-10-13,Wed,long,2027-10-13 20:30 IST,2027-10-13T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+286,2027-10-14,Thu,short,2027-10-14 19:30 IST,2027-10-14T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+287,2027-10-15,Fri,short,2027-10-15 19:30 IST,2027-10-15T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+287,2027-10-15,Fri,long,2027-10-15 20:30 IST,2027-10-15T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+288,2027-10-16,Sat,short,2027-10-16 19:30 IST,2027-10-16T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+289,2027-10-17,Sun,short,2027-10-17 19:30 IST,2027-10-17T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+289,2027-10-17,Sun,long,2027-10-17 20:30 IST,2027-10-17T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+290,2027-10-18,Mon,short,2027-10-18 19:30 IST,2027-10-18T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+291,2027-10-19,Tue,short,2027-10-19 19:30 IST,2027-10-19T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+291,2027-10-19,Tue,long,2027-10-19 20:30 IST,2027-10-19T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+292,2027-10-20,Wed,short,2027-10-20 19:30 IST,2027-10-20T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+293,2027-10-21,Thu,short,2027-10-21 19:30 IST,2027-10-21T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+293,2027-10-21,Thu,long,2027-10-21 20:30 IST,2027-10-21T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+294,2027-10-22,Fri,short,2027-10-22 19:30 IST,2027-10-22T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+295,2027-10-23,Sat,short,2027-10-23 19:30 IST,2027-10-23T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+295,2027-10-23,Sat,long,2027-10-23 20:30 IST,2027-10-23T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+296,2027-10-24,Sun,short,2027-10-24 19:30 IST,2027-10-24T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+297,2027-10-25,Mon,short,2027-10-25 19:30 IST,2027-10-25T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+297,2027-10-25,Mon,long,2027-10-25 20:30 IST,2027-10-25T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+298,2027-10-26,Tue,short,2027-10-26 19:30 IST,2027-10-26T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+299,2027-10-27,Wed,short,2027-10-27 19:30 IST,2027-10-27T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+299,2027-10-27,Wed,long,2027-10-27 20:30 IST,2027-10-27T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+300,2027-10-28,Thu,short,2027-10-28 19:30 IST,2027-10-28T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+301,2027-10-29,Fri,short,2027-10-29 19:30 IST,2027-10-29T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+301,2027-10-29,Fri,long,2027-10-29 20:30 IST,2027-10-29T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+302,2027-10-30,Sat,short,2027-10-30 19:30 IST,2027-10-30T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+303,2027-10-31,Sun,short,2027-10-31 19:30 IST,2027-10-31T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+303,2027-10-31,Sun,long,2027-10-31 20:30 IST,2027-10-31T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+304,2027-11-01,Mon,short,2027-11-01 19:30 IST,2027-11-01T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+305,2027-11-02,Tue,short,2027-11-02 19:30 IST,2027-11-02T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+305,2027-11-02,Tue,long,2027-11-02 20:30 IST,2027-11-02T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+306,2027-11-03,Wed,short,2027-11-03 19:30 IST,2027-11-03T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+307,2027-11-04,Thu,short,2027-11-04 19:30 IST,2027-11-04T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+307,2027-11-04,Thu,long,2027-11-04 20:30 IST,2027-11-04T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+308,2027-11-05,Fri,short,2027-11-05 19:30 IST,2027-11-05T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+309,2027-11-06,Sat,short,2027-11-06 19:30 IST,2027-11-06T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+309,2027-11-06,Sat,long,2027-11-06 20:30 IST,2027-11-06T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+310,2027-11-07,Sun,short,2027-11-07 19:30 IST,2027-11-07T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+311,2027-11-08,Mon,short,2027-11-08 19:30 IST,2027-11-08T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+311,2027-11-08,Mon,long,2027-11-08 20:30 IST,2027-11-08T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+312,2027-11-09,Tue,short,2027-11-09 19:30 IST,2027-11-09T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+313,2027-11-10,Wed,short,2027-11-10 19:30 IST,2027-11-10T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+313,2027-11-10,Wed,long,2027-11-10 20:30 IST,2027-11-10T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+314,2027-11-11,Thu,short,2027-11-11 19:30 IST,2027-11-11T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+315,2027-11-12,Fri,short,2027-11-12 19:30 IST,2027-11-12T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+315,2027-11-12,Fri,long,2027-11-12 20:30 IST,2027-11-12T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+316,2027-11-13,Sat,short,2027-11-13 19:30 IST,2027-11-13T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+317,2027-11-14,Sun,short,2027-11-14 19:30 IST,2027-11-14T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+317,2027-11-14,Sun,long,2027-11-14 20:30 IST,2027-11-14T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+318,2027-11-15,Mon,short,2027-11-15 19:30 IST,2027-11-15T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+319,2027-11-16,Tue,short,2027-11-16 19:30 IST,2027-11-16T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+319,2027-11-16,Tue,long,2027-11-16 20:30 IST,2027-11-16T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+320,2027-11-17,Wed,short,2027-11-17 19:30 IST,2027-11-17T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+321,2027-11-18,Thu,short,2027-11-18 19:30 IST,2027-11-18T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+321,2027-11-18,Thu,long,2027-11-18 20:30 IST,2027-11-18T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+322,2027-11-19,Fri,short,2027-11-19 19:30 IST,2027-11-19T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+323,2027-11-20,Sat,short,2027-11-20 19:30 IST,2027-11-20T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+323,2027-11-20,Sat,long,2027-11-20 20:30 IST,2027-11-20T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+324,2027-11-21,Sun,short,2027-11-21 19:30 IST,2027-11-21T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+325,2027-11-22,Mon,short,2027-11-22 19:30 IST,2027-11-22T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+325,2027-11-22,Mon,long,2027-11-22 20:30 IST,2027-11-22T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+326,2027-11-23,Tue,short,2027-11-23 19:30 IST,2027-11-23T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+327,2027-11-24,Wed,short,2027-11-24 19:30 IST,2027-11-24T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+327,2027-11-24,Wed,long,2027-11-24 20:30 IST,2027-11-24T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+328,2027-11-25,Thu,short,2027-11-25 19:30 IST,2027-11-25T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+329,2027-11-26,Fri,short,2027-11-26 19:30 IST,2027-11-26T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+329,2027-11-26,Fri,long,2027-11-26 20:30 IST,2027-11-26T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+330,2027-11-27,Sat,short,2027-11-27 19:30 IST,2027-11-27T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+331,2027-11-28,Sun,short,2027-11-28 19:30 IST,2027-11-28T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+331,2027-11-28,Sun,long,2027-11-28 20:30 IST,2027-11-28T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+332,2027-11-29,Mon,short,2027-11-29 19:30 IST,2027-11-29T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+333,2027-11-30,Tue,short,2027-11-30 19:30 IST,2027-11-30T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+333,2027-11-30,Tue,long,2027-11-30 20:30 IST,2027-11-30T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+334,2027-12-01,Wed,short,2027-12-01 19:30 IST,2027-12-01T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+335,2027-12-02,Thu,short,2027-12-02 19:30 IST,2027-12-02T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+335,2027-12-02,Thu,long,2027-12-02 20:30 IST,2027-12-02T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+336,2027-12-03,Fri,short,2027-12-03 19:30 IST,2027-12-03T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+337,2027-12-04,Sat,short,2027-12-04 19:30 IST,2027-12-04T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+337,2027-12-04,Sat,long,2027-12-04 20:30 IST,2027-12-04T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+338,2027-12-05,Sun,short,2027-12-05 19:30 IST,2027-12-05T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+339,2027-12-06,Mon,short,2027-12-06 19:30 IST,2027-12-06T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+339,2027-12-06,Mon,long,2027-12-06 20:30 IST,2027-12-06T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+340,2027-12-07,Tue,short,2027-12-07 19:30 IST,2027-12-07T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+341,2027-12-08,Wed,short,2027-12-08 19:30 IST,2027-12-08T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+341,2027-12-08,Wed,long,2027-12-08 20:30 IST,2027-12-08T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+342,2027-12-09,Thu,short,2027-12-09 19:30 IST,2027-12-09T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+343,2027-12-10,Fri,short,2027-12-10 19:30 IST,2027-12-10T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+343,2027-12-10,Fri,long,2027-12-10 20:30 IST,2027-12-10T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+344,2027-12-11,Sat,short,2027-12-11 19:30 IST,2027-12-11T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+345,2027-12-12,Sun,short,2027-12-12 19:30 IST,2027-12-12T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+345,2027-12-12,Sun,long,2027-12-12 20:30 IST,2027-12-12T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+346,2027-12-13,Mon,short,2027-12-13 19:30 IST,2027-12-13T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+347,2027-12-14,Tue,short,2027-12-14 19:30 IST,2027-12-14T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+347,2027-12-14,Tue,long,2027-12-14 20:30 IST,2027-12-14T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+348,2027-12-15,Wed,short,2027-12-15 19:30 IST,2027-12-15T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+349,2027-12-16,Thu,short,2027-12-16 19:30 IST,2027-12-16T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+349,2027-12-16,Thu,long,2027-12-16 20:30 IST,2027-12-16T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+350,2027-12-17,Fri,short,2027-12-17 19:30 IST,2027-12-17T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+351,2027-12-18,Sat,short,2027-12-18 19:30 IST,2027-12-18T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+351,2027-12-18,Sat,long,2027-12-18 20:30 IST,2027-12-18T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+352,2027-12-19,Sun,short,2027-12-19 19:30 IST,2027-12-19T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+353,2027-12-20,Mon,short,2027-12-20 19:30 IST,2027-12-20T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+353,2027-12-20,Mon,long,2027-12-20 20:30 IST,2027-12-20T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+354,2027-12-21,Tue,short,2027-12-21 19:30 IST,2027-12-21T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+355,2027-12-22,Wed,short,2027-12-22 19:30 IST,2027-12-22T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+355,2027-12-22,Wed,long,2027-12-22 20:30 IST,2027-12-22T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+356,2027-12-23,Thu,short,2027-12-23 19:30 IST,2027-12-23T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+357,2027-12-24,Fri,short,2027-12-24 19:30 IST,2027-12-24T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+357,2027-12-24,Fri,long,2027-12-24 20:30 IST,2027-12-24T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+358,2027-12-25,Sat,short,2027-12-25 19:30 IST,2027-12-25T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+359,2027-12-26,Sun,short,2027-12-26 19:30 IST,2027-12-26T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+359,2027-12-26,Sun,long,2027-12-26 20:30 IST,2027-12-26T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+360,2027-12-27,Mon,short,2027-12-27 19:30 IST,2027-12-27T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+361,2027-12-28,Tue,short,2027-12-28 19:30 IST,2027-12-28T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+361,2027-12-28,Tue,long,2027-12-28 20:30 IST,2027-12-28T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+362,2027-12-29,Wed,short,2027-12-29 19:30 IST,2027-12-29T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+363,2027-12-30,Thu,short,2027-12-30 19:30 IST,2027-12-30T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+363,2027-12-30,Thu,long,2027-12-30 20:30 IST,2027-12-30T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
+364,2027-12-31,Fri,short,2027-12-31 19:30 IST,2027-12-31T14:00:00Z,False,"YT Research (60d Shorts, 7-day cache)",scheduled_cloud
+365,2028-01-01,Sat,short,2028-01-01 19:30 IST,2028-01-01T14:00:00Z,True,"YT Research (60d Shorts, 7-day cache) [REFRESH RESEARCH]",scheduled_cloud
+365,2028-01-01,Sat,long,2028-01-01 20:30 IST,2028-01-01T15:00:00Z,False,"YT Research (60d Long, 7-day cache)",scheduled_cloud
