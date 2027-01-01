@@ -256,6 +256,78 @@ def _load_local_used_titles() -> list[str]:
     return used
 
 
+RESEARCH_CACHE_PATH = QUEUE_DIR / "ideas" / "research_cache.json"
+
+
+def load_or_refresh_research(
+    cfg: dict[str, Any],
+    force_refresh: bool = False,
+    days_back: int | None = None,
+) -> tuple[dict[str, Any], bool]:
+    """Return (research_payload, refreshed_now) using a 7-day cache to save YouTube API quota."""
+    ensure_directories()
+    sources = cfg.get("sources", {})
+    yt_cfg = sources.get("youtube_research", {})
+    refresh_days = max(1, int(yt_cfg.get("refresh_every_days", 7)))
+    target_days = int(days_back if days_back is not None else yt_cfg.get("days_back", 60))
+
+    if not force_refresh and RESEARCH_CACHE_PATH.exists():
+        try:
+            cached = json.loads(RESEARCH_CACHE_PATH.read_text(encoding="utf-8"))
+            updated_raw = str(cached.get("updated_at_utc") or "")
+            if updated_raw:
+                updated_dt = datetime.fromisoformat(updated_raw.replace("Z", "+00:00"))
+                age_days = (datetime.now(timezone.utc) - updated_dt).total_seconds() / 86400.0
+                if age_days < refresh_days and int(cached.get("days_back", target_days)) == target_days:
+                    return cached, False
+        except Exception:
+            pass
+
+    from .youtube_manager import fetch_trending_videos
+
+    short_queries = list(yt_cfg.get("queries", []))
+    long_queries = list(yt_cfg.get("long_queries", [])) or short_queries
+    max_per_q = int(yt_cfg.get("max_results_per_query", 12))
+    max_q = int(yt_cfg.get("max_queries_per_run", 2))
+    max_short_dur = int(yt_cfg.get("max_duration_sec", 90))
+    min_long_dur = int(yt_cfg.get("min_long_duration_sec", 180))
+
+    shorts = fetch_trending_videos(
+        queries=short_queries,
+        video_format="short",
+        days_back=target_days,
+        max_results_per_query=max_per_q,
+        max_queries=max_q,
+        max_duration_sec=max_short_dur,
+    )
+    longs = fetch_trending_videos(
+        queries=long_queries,
+        video_format="long",
+        days_back=target_days,
+        max_results_per_query=max_per_q,
+        max_queries=max_q,
+        min_long_duration_sec=min_long_dur,
+    )
+    seeds = list(sources.get("autocomplete_seeds", []))
+    trends = fetch_youtube_autocomplete(seeds, limit_per_seed=4) if seeds else []
+
+    now_utc = datetime.now(timezone.utc)
+    now_local = now_ist()
+    next_due_ist = now_local + timedelta(days=refresh_days)
+    payload = {
+        "updated_at_utc": now_utc.isoformat().replace("+00:00", "Z"),
+        "updated_at_ist": now_local.strftime("%Y-%m-%d %H:%M IST"),
+        "next_refresh_ist": next_due_ist.strftime("%Y-%m-%d %H:%M IST"),
+        "refresh_every_days": refresh_days,
+        "days_back": target_days,
+        "short": shorts,
+        "long": longs,
+        "search_trends": trends,
+    }
+    RESEARCH_CACHE_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    return payload, True
+
+
 def discover_topics(
     cfg: dict[str, Any],
     limit: int = 12,
@@ -285,26 +357,15 @@ def discover_topics(
 
     sources = cfg.get("sources", {})
 
-    # 1. YouTube Data API v3: breakout Shorts or Long-form videos from the last N days
+    # 1. YouTube Data API v3: breakout Shorts or Long-form videos (cached for 7 days)
     yt_res_cfg = sources.get("youtube_research", {})
     if use_youtube_research and yt_res_cfg.get("enabled", True):
         try:
-            from .youtube_manager import fetch_trending_videos
-
             fmt = video_format.lower()
-            q_list = list(yt_res_cfg.get("long_queries" if fmt == "long" else "queries", []))
-            if not q_list:
-                q_list = list(yt_res_cfg.get("queries", []))
-            yt_videos = fetch_trending_videos(
-                queries=q_list,
-                video_format=fmt,
-                days_back=int(yt_res_cfg.get("days_back", 60)),
-                max_results_per_query=int(yt_res_cfg.get("max_results_per_query", 12)),
-                max_queries=int(yt_res_cfg.get("max_queries_per_run", 2)),
-                max_duration_sec=int(yt_res_cfg.get("max_duration_sec", 90)),
-                min_long_duration_sec=int(yt_res_cfg.get("min_long_duration_sec", 180)),
-            )
-            _add(yt_videos)
+            cache, _refreshed = load_or_refresh_research(cfg)
+            _add(list(cache.get(fmt, [])))
+            if len(discovered) < limit:
+                _add(list(cache.get("search_trends", [])))
         except Exception as exc:
             print(f"[research] YouTube {video_format} research skipped ({exc})")
 

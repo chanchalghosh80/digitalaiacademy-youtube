@@ -25,30 +25,43 @@ console = Console()
 
 
 def cmd_research(args: argparse.Namespace) -> None:
-    from src.config import now_ist
-    from src.content_workflow import fetch_youtube_autocomplete
+    from src.content_workflow import (
+        RESEARCH_CACHE_PATH,
+        fetch_youtube_autocomplete,
+        load_or_refresh_research,
+    )
     from src.youtube_manager import fetch_trending_videos
 
     cfg = load_config()
     sources = cfg.get("sources", {})
     yt_cfg = sources.get("youtube_research", {})
     formats = ["short", "long"] if args.format == "both" else [args.format]
-    saved_payload: dict[str, Any] = {}
 
+    if args.query:
+        saved_payload: dict[str, Any] = {}
+        for fmt in formats:
+            saved_payload[fmt] = fetch_trending_videos(
+                queries=[args.query],
+                video_format=fmt,
+                days_back=args.days,
+                max_results_per_query=int(yt_cfg.get("max_results_per_query", 12)),
+                max_queries=1,
+                max_duration_sec=int(yt_cfg.get("max_duration_sec", 90)),
+                min_long_duration_sec=int(yt_cfg.get("min_long_duration_sec", 180)),
+            )
+        saved_payload["search_trends"] = fetch_youtube_autocomplete([args.query], limit_per_seed=4)
+        status_note = f"Live custom query: '{args.query}' (cache untouched)"
+    else:
+        saved_payload, refreshed = load_or_refresh_research(cfg, force_refresh=args.refresh, days_back=args.days)
+        tag = "Refreshed from YouTube API" if refreshed else "Loaded from 7-day cache (0 quota)"
+        status_note = (
+            f"{tag} | Updated: {saved_payload.get('updated_at_ist', '-')} | "
+            f"Next refresh: {saved_payload.get('next_refresh_ist', '-')}"
+        )
+
+    console.print(f"[dim]{status_note}[/dim]")
     for fmt in formats:
-        default_q = yt_cfg.get("long_queries" if fmt == "long" else "queries", []) or yt_cfg.get("queries", [])
-        queries = [args.query] if args.query else list(default_q)
-        videos = fetch_trending_videos(
-            queries=queries,
-            video_format=fmt,
-            days_back=args.days,
-            max_results_per_query=int(yt_cfg.get("max_results_per_query", 12)),
-            max_queries=1 if args.query else int(yt_cfg.get("max_queries_per_run", 2)),
-            max_duration_sec=int(yt_cfg.get("max_duration_sec", 90)),
-            min_long_duration_sec=int(yt_cfg.get("min_long_duration_sec", 180)),
-        )[: args.limit]
-        saved_payload[fmt] = videos
-
+        videos = list(saved_payload.get(fmt, []))[: args.limit]
         label = "Shorts" if fmt == "short" else "Long-Form"
         table = Table(title=f"YouTube {label} Research (Last {args.days} Days — Ranked by Views/Day)")
         table.add_column("#", style="cyan", width=3)
@@ -68,9 +81,7 @@ def cmd_research(args: argparse.Namespace) -> None:
             )
         console.print(table)
 
-    seeds = [args.query] if args.query else list(sources.get("autocomplete_seeds", []))
-    trends = fetch_youtube_autocomplete(seeds, limit_per_seed=4)
-    saved_payload["search_trends"] = trends
+    trends = list(saved_payload.get("search_trends", []))
     if trends:
         t_table = Table(title="Rising YouTube Search Queries (Autocomplete)")
         t_table.add_column("#", style="cyan", width=3)
@@ -79,10 +90,8 @@ def cmd_research(args: argparse.Namespace) -> None:
             t_table.add_row(str(idx), t["title"])
         console.print(t_table)
 
-    stamp = now_ist().strftime("%Y%m%d")
-    out = QUEUE_DIR / "ideas" / f"yt_research_{stamp}.json"
-    out.write_text(json.dumps(saved_payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    console.print(f"[dim]Saved research to: {out}[/dim]")
+    if not args.query:
+        console.print(f"[dim]Cache file: {RESEARCH_CACHE_PATH}[/dim]")
 
 
 def cmd_ideas(args: argparse.Namespace) -> None:
@@ -453,11 +462,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Free Tech & AI YouTube Automation CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_res = sub.add_parser("research", help="Pull breakout Shorts & Long-form videos (last 60 days) + YT search trends")
+    p_res = sub.add_parser("research", help="Pull breakout Shorts & Long-form videos (last 60 days, 7-day cache)")
     p_res.add_argument("--format", choices=["short", "long", "both"], default="both")
     p_res.add_argument("--days", type=int, default=60)
     p_res.add_argument("--query", default="", help="Optional single query override")
     p_res.add_argument("--limit", type=int, default=10)
+    p_res.add_argument("--refresh", action="store_true", help="Force-refresh the 7-day research cache now")
     p_res.set_defaults(func=cmd_research)
 
     p_ideas = sub.add_parser("ideas", help="Discover trending Tech & AI topic ideas")

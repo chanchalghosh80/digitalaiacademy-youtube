@@ -34,6 +34,9 @@ on:
         default: ""
         type: string
 
+permissions:
+  contents: write
+
 concurrency:
   group: youtube-auto-publish
   cancel-in-progress: false
@@ -130,6 +133,19 @@ jobs:
             python cli.py run --format "$RUN_FORMAT" --backend auto --privacy "$INPUT_PRIVACY" --topic "$INPUT_TOPIC"
           else
             python cli.py run --format "$RUN_FORMAT" --backend auto --privacy "$INPUT_PRIVACY"
+          fi
+
+      - name: Commit refreshed 7-day research cache
+        if: success() && steps.plan.outputs.should_run == 'true'
+        run: |
+          if [ -f queue/ideas/research_cache.json ]; then
+            git config user.name "DigitalAIAcademy Bot"
+            git config user.email "digitalaiacademy@users.noreply.github.com"
+            git add queue/ideas/research_cache.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: refresh 7-day YouTube research cache [skip ci]"
+              git push
+            fi
           fi
 
       - name: Save build summary artifacts
