@@ -70,6 +70,23 @@ formats:
     title_suffix: ""
 
 sources:
+  youtube_research:
+    enabled: true
+    days_back: 30
+    max_results_per_query: 12
+    max_queries_per_run: 2
+    max_duration_sec: 90
+    queries:
+      - "AI tools tutorial"
+      - "AI agents automation"
+      - "machine learning explained"
+      - "free AI apps productivity"
+      - "ChatGPT Gemini AI tips"
+  autocomplete_seeds:
+    - "ai tools"
+    - "machine learning"
+    - "ai automation"
+    - "how to use ai"
   rss_feeds:
     - name: "TechCrunch AI"
       url: "https://techcrunch.com/category/artificial-intelligence/feed/"

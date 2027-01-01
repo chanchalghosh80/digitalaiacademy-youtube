@@ -126,6 +126,47 @@ def _parse_feed_xml(xml_text: str, source_name: str, limit: int = 8) -> list[dic
     return items
 
 
+def fetch_youtube_autocomplete(seeds: list[str], limit_per_seed: int = 4) -> list[dict[str, Any]]:
+    """Fetch rising YouTube search suggestions for free (0 API quota)."""
+    topics: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    headers = {"User-Agent": "Mozilla/5.0"}
+    for seed in seeds:
+        try:
+            r = requests.get(
+                "https://suggestqueries.google.com/complete/search",
+                params={"client": "firefox", "ds": "yt", "q": seed},
+                headers=headers,
+                timeout=6,
+            )
+            if not r.ok:
+                continue
+            payload = r.json()
+            suggestions = payload[1] if isinstance(payload, list) and len(payload) > 1 else []
+            added = 0
+            for raw in suggestions:
+                phrase = str(raw).strip()
+                key = phrase.lower()
+                if not phrase or key == seed.strip().lower() or key in seen:
+                    continue
+                if len(phrase.split()) < 3:
+                    continue
+                seen.add(key)
+                topics.append({
+                    "title": phrase.title(),
+                    "summary": f"Rising YouTube search query related to '{seed}'. Teach it clearly in under 60 seconds.",
+                    "source": "YT Search Trends",
+                    "category": "Search Trend",
+                    "url": "",
+                })
+                added += 1
+                if added >= limit_per_seed:
+                    break
+        except Exception:
+            continue
+    return topics
+
+
 def fetch_hacker_news_topics(limit: int = 12) -> list[dict[str, Any]]:
     """Fetch top Tech & AI stories from the free public Hacker News API."""
     topics: list[dict[str, Any]] = []
@@ -220,8 +261,9 @@ def discover_topics(
     limit: int = 12,
     save_to_queue: bool = True,
     exclude_titles: list[str] | None = None,
+    use_youtube_research: bool = True,
 ) -> list[dict[str, Any]]:
-    """Discover fresh Tech & AI topics from RSS + Hacker News, skipping previously used ones."""
+    """Discover fresh Tech & AI topics: YT 30d Shorts Research → YT Search Trends → RSS → HN → Curated."""
     ensure_directories()
     discovered: list[dict[str, Any]] = []
     seen_titles: set[str] = set()
@@ -240,21 +282,50 @@ def discover_topics(
             seen_titles.add(key)
             discovered.append(item)
 
-    feeds = cfg.get("sources", {}).get("rss_feeds", [])
-    headers = {"User-Agent": "DigitalAIAcademyAutomation/1.0"}
-    for feed in feeds:
-        try:
-            r = requests.get(feed["url"], headers=headers, timeout=7)
-            if r.ok:
-                _add(_parse_feed_xml(r.text, feed["name"], limit=10))
-        except Exception:
-            continue
+    sources = cfg.get("sources", {})
 
-    try:
-        hn_limit = int(cfg.get("sources", {}).get("hacker_news_limit", 15))
-        _add(fetch_hacker_news_topics(limit=hn_limit))
-    except Exception:
-        pass
+    # 1. YouTube Data API v3: breakout Shorts from the last 30 days (like Studio Research tab)
+    yt_res_cfg = sources.get("youtube_research", {})
+    if use_youtube_research and yt_res_cfg.get("enabled", True):
+        try:
+            from .youtube_manager import fetch_trending_shorts
+
+            yt_shorts = fetch_trending_shorts(
+                queries=list(yt_res_cfg.get("queries", [])),
+                days_back=int(yt_res_cfg.get("days_back", 30)),
+                max_results_per_query=int(yt_res_cfg.get("max_results_per_query", 12)),
+                max_queries=int(yt_res_cfg.get("max_queries_per_run", 2)),
+                max_duration_sec=int(yt_res_cfg.get("max_duration_sec", 90)),
+            )
+            _add(yt_shorts)
+        except Exception as exc:
+            print(f"[research] YouTube 30d Shorts lookup skipped ({exc})")
+
+    # 2. YouTube search autocomplete (free, 0 quota)
+    if len(discovered) < limit:
+        seeds = list(sources.get("autocomplete_seeds", []))
+        if seeds:
+            _add(fetch_youtube_autocomplete(seeds, limit_per_seed=3))
+
+    # 3. RSS feeds
+    feeds = sources.get("rss_feeds", [])
+    headers = {"User-Agent": "DigitalAIAcademyAutomation/1.0"}
+    if len(discovered) < limit:
+        for feed in feeds:
+            try:
+                r = requests.get(feed["url"], headers=headers, timeout=7)
+                if r.ok:
+                    _add(_parse_feed_xml(r.text, feed["name"], limit=10))
+            except Exception:
+                continue
+
+    # 4. Hacker News
+    if len(discovered) < limit:
+        try:
+            hn_limit = int(sources.get("hacker_news_limit", 15))
+            _add(fetch_hacker_news_topics(limit=hn_limit))
+        except Exception:
+            pass
 
     # Guarantee we always have useful Tech & AI ideas even offline
     if len(discovered) < limit:
@@ -265,7 +336,7 @@ def discover_topics(
 
     final_topics = discovered[:limit]
     if save_to_queue:
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
+        stamp = now_ist().strftime("%Y%m%d")
         ideas_file = QUEUE_DIR / "ideas" / f"ideas_{stamp}.json"
         ideas_file.write_text(json.dumps(final_topics, indent=2, ensure_ascii=False), encoding="utf-8")
 

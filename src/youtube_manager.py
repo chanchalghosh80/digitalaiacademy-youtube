@@ -227,6 +227,142 @@ def get_or_create_playlist(
     return str(created["id"])
 
 
+def _parse_iso_duration_sec(iso_dur: str) -> int:
+    """Convert YouTube ISO 8601 duration (e.g. PT58S, PT1M12S) to total seconds."""
+    import re
+
+    m = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", (iso_dur or "").strip())
+    if not m:
+        return 0
+    hours = int(m.group(1) or 0)
+    mins = int(m.group(2) or 0)
+    secs = int(m.group(3) or 0)
+    return hours * 3600 + mins * 60 + secs
+
+
+def fetch_trending_shorts(
+    queries: list[str],
+    days_back: int = 30,
+    max_results_per_query: int = 12,
+    max_queries: int = 2,
+    max_duration_sec: int = 90,
+) -> list[dict[str, Any]]:
+    """Find top-performing recent YouTube Shorts (like Studio Research: Shorts, Last 30 days).
+
+    Uses ~100 quota units per query (search.list) + 1 unit (videos.list).
+    Rotates queries daily by IST date so daily automated runs stay lightweight on quota.
+    """
+    import re
+
+    from .config import now_ist
+
+    if not queries:
+        return []
+    youtube = _youtube_client()
+    now_utc = datetime.now(timezone.utc)
+    published_after = (now_utc - timedelta(days=max(1, days_back))).isoformat().replace("+00:00", "Z")
+
+    # Rotate which queries run each day so every topic angle gets fresh coverage
+    day_index = now_ist().date().toordinal()
+    q_count = min(max(1, max_queries), len(queries))
+    chosen_queries = [queries[(day_index + i) % len(queries)] for i in range(q_count)]
+
+    video_ids: list[str] = []
+    seen_ids: set[str] = set()
+    query_by_id: dict[str, str] = {}
+
+    for query in chosen_queries:
+        resp = youtube.search().list(
+            part="id",
+            q=query,
+            type="video",
+            videoDuration="short",
+            order="viewCount",
+            publishedAfter=published_after,
+            relevanceLanguage="en",
+            maxResults=min(max_results_per_query, 25),
+        ).execute()
+        for item in resp.get("items", []):
+            vid = item.get("id", {}).get("videoId")
+            if vid and vid not in seen_ids:
+                seen_ids.add(vid)
+                video_ids.append(vid)
+                query_by_id[vid] = query
+
+    if not video_ids:
+        return []
+
+    results: list[dict[str, Any]] = []
+    for start in range(0, len(video_ids), 50):
+        batch = video_ids[start : start + 50]
+        v_resp = youtube.videos().list(
+            part="snippet,statistics,contentDetails",
+            id=",".join(batch),
+        ).execute()
+        for v in v_resp.get("items", []):
+            snippet = v.get("snippet", {})
+            stats = v.get("statistics", {})
+            details = v.get("contentDetails", {})
+            dur_sec = _parse_iso_duration_sec(details.get("duration", ""))
+            raw_title = (snippet.get("title") or "").strip()
+            if not raw_title:
+                continue
+            if dur_sec and dur_sec > max_duration_sec and "#short" not in raw_title.lower():
+                continue
+
+            # Keep English titles only (relevanceLanguage alone allows some non-English hits)
+            audio_lang = (snippet.get("defaultAudioLanguage") or snippet.get("defaultLanguage") or "").lower()
+            if audio_lang and not audio_lang.startswith("en"):
+                continue
+            ascii_letters = sum(1 for ch in raw_title if "a" <= ch.lower() <= "z")
+            non_latin = sum(1 for ch in raw_title if ord(ch) > 0x024F and not (0x2000 <= ord(ch) <= 0x2BFF) and ord(ch) < 0x1F000)
+            if ascii_letters < 6 or non_latin > 0:
+                continue
+            # Also skip common non-English Latin markers (French/Spanish/Portuguese accents)
+            if re.search(r"[àâäéèêëîïôöùûüçñãõ]", raw_title.lower()):
+                continue
+
+            views = int(stats.get("viewCount") or 0)
+            likes = int(stats.get("likeCount") or 0)
+            pub_str = snippet.get("publishedAt") or ""
+            age_days = 1.0
+            if pub_str:
+                try:
+                    pub_dt = datetime.fromisoformat(pub_str.replace("Z", "+00:00"))
+                    age_days = max(1.0, (now_utc - pub_dt).total_seconds() / 86400.0)
+                except Exception:
+                    pass
+            views_per_day = round(views / age_days, 1)
+
+            # Strip hashtags, @mentions, and creator-name suffixes so Gemini produces an original angle
+            clean_title = re.sub(r"#\w+|@\w+", " ", raw_title)
+            clean_title = re.sub(r"\s*\|\s*[^|]*$", "", clean_title)
+            clean_title = re.sub(r"\s+", " ", clean_title).strip(" -|:,")
+            if len(clean_title) < 12:
+                continue
+
+            results.append({
+                "title": clean_title,
+                "summary": (
+                    f"Trending YouTube Short ({views:,} views, ~{views_per_day:,.0f} views/day, "
+                    f"{dur_sec}s, query: {query_by_id.get(v['id'], '')}). "
+                    "Create an original educational angle inspired by this audience interest."
+                ),
+                "source": "YT Research (30d Shorts)",
+                "category": "Breakout Short",
+                "url": f"https://youtube.com/shorts/{v['id']}",
+                "views": views,
+                "likes": likes,
+                "duration_sec": dur_sec,
+                "views_per_day": views_per_day,
+                "published_at": pub_str,
+                "query": query_by_id.get(v["id"], ""),
+            })
+
+    results.sort(key=lambda x: (x["views_per_day"], x["views"]), reverse=True)
+    return results
+
+
 def fetch_recent_titles(max_results: int = 50) -> list[str]:
     """Fetch recent uploaded video titles from the authenticated channel (2 quota units)."""
     youtube = _youtube_client()

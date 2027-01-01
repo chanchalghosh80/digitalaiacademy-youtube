@@ -24,6 +24,55 @@ from src.video_renderer import build_video
 console = Console()
 
 
+def cmd_research(args: argparse.Namespace) -> None:
+    from src.config import now_ist
+    from src.content_workflow import fetch_youtube_autocomplete
+    from src.youtube_manager import fetch_trending_shorts
+
+    cfg = load_config()
+    sources = cfg.get("sources", {})
+    yt_cfg = sources.get("youtube_research", {})
+    queries = [args.query] if args.query else list(yt_cfg.get("queries", []))
+    shorts = fetch_trending_shorts(
+        queries=queries,
+        days_back=args.days,
+        max_results_per_query=int(yt_cfg.get("max_results_per_query", 12)),
+        max_queries=1 if args.query else int(yt_cfg.get("max_queries_per_run", 2)),
+        max_duration_sec=int(yt_cfg.get("max_duration_sec", 90)),
+    )[: args.limit]
+
+    table = Table(title=f"YouTube Shorts Research (Last {args.days} Days — Ranked by Views/Day)")
+    table.add_column("#", style="cyan", width=3)
+    table.add_column("Views", justify="right", width=10)
+    table.add_column("Views/Day", style="green", justify="right", width=10)
+    table.add_column("Sec", justify="right", width=4)
+    table.add_column("Topic")
+    for idx, item in enumerate(shorts, 1):
+        table.add_row(
+            str(idx),
+            f"{item['views']:,}",
+            f"{item['views_per_day']:,.0f}",
+            str(item["duration_sec"]),
+            item["title"],
+        )
+    console.print(table)
+
+    seeds = [args.query] if args.query else list(sources.get("autocomplete_seeds", []))
+    trends = fetch_youtube_autocomplete(seeds, limit_per_seed=4)
+    if trends:
+        t_table = Table(title="Rising YouTube Search Queries (Autocomplete)")
+        t_table.add_column("#", style="cyan", width=3)
+        t_table.add_column("Search Topic")
+        for idx, t in enumerate(trends[: args.limit], 1):
+            t_table.add_row(str(idx), t["title"])
+        console.print(t_table)
+
+    stamp = now_ist().strftime("%Y%m%d")
+    out = QUEUE_DIR / "ideas" / f"yt_research_{stamp}.json"
+    out.write_text(json.dumps({"shorts": shorts, "search_trends": trends}, indent=2, ensure_ascii=False), encoding="utf-8")
+    console.print(f"[dim]Saved research to: {out}[/dim]")
+
+
 def cmd_ideas(args: argparse.Namespace) -> None:
     cfg = load_config()
     topics = discover_topics(cfg, limit=args.limit, save_to_queue=True)
@@ -391,6 +440,12 @@ def cmd_status(_args: argparse.Namespace) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Free Tech & AI YouTube Automation CLI")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p_res = sub.add_parser("research", help="Pull breakout Shorts (last 30 days) & rising YT search trends")
+    p_res.add_argument("--days", type=int, default=30)
+    p_res.add_argument("--query", default="", help="Optional single query override")
+    p_res.add_argument("--limit", type=int, default=12)
+    p_res.set_defaults(func=cmd_research)
 
     p_ideas = sub.add_parser("ideas", help="Discover trending Tech & AI topic ideas")
     p_ideas.add_argument("--limit", type=int, default=12)
