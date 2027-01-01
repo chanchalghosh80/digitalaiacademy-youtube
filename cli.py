@@ -27,38 +27,50 @@ console = Console()
 def cmd_research(args: argparse.Namespace) -> None:
     from src.config import now_ist
     from src.content_workflow import fetch_youtube_autocomplete
-    from src.youtube_manager import fetch_trending_shorts
+    from src.youtube_manager import fetch_trending_videos
 
     cfg = load_config()
     sources = cfg.get("sources", {})
     yt_cfg = sources.get("youtube_research", {})
-    queries = [args.query] if args.query else list(yt_cfg.get("queries", []))
-    shorts = fetch_trending_shorts(
-        queries=queries,
-        days_back=args.days,
-        max_results_per_query=int(yt_cfg.get("max_results_per_query", 12)),
-        max_queries=1 if args.query else int(yt_cfg.get("max_queries_per_run", 2)),
-        max_duration_sec=int(yt_cfg.get("max_duration_sec", 90)),
-    )[: args.limit]
+    formats = ["short", "long"] if args.format == "both" else [args.format]
+    saved_payload: dict[str, Any] = {}
 
-    table = Table(title=f"YouTube Shorts Research (Last {args.days} Days — Ranked by Views/Day)")
-    table.add_column("#", style="cyan", width=3)
-    table.add_column("Views", justify="right", width=10)
-    table.add_column("Views/Day", style="green", justify="right", width=10)
-    table.add_column("Sec", justify="right", width=4)
-    table.add_column("Topic")
-    for idx, item in enumerate(shorts, 1):
-        table.add_row(
-            str(idx),
-            f"{item['views']:,}",
-            f"{item['views_per_day']:,.0f}",
-            str(item["duration_sec"]),
-            item["title"],
-        )
-    console.print(table)
+    for fmt in formats:
+        default_q = yt_cfg.get("long_queries" if fmt == "long" else "queries", []) or yt_cfg.get("queries", [])
+        queries = [args.query] if args.query else list(default_q)
+        videos = fetch_trending_videos(
+            queries=queries,
+            video_format=fmt,
+            days_back=args.days,
+            max_results_per_query=int(yt_cfg.get("max_results_per_query", 12)),
+            max_queries=1 if args.query else int(yt_cfg.get("max_queries_per_run", 2)),
+            max_duration_sec=int(yt_cfg.get("max_duration_sec", 90)),
+            min_long_duration_sec=int(yt_cfg.get("min_long_duration_sec", 180)),
+        )[: args.limit]
+        saved_payload[fmt] = videos
+
+        label = "Shorts" if fmt == "short" else "Long-Form"
+        table = Table(title=f"YouTube {label} Research (Last {args.days} Days — Ranked by Views/Day)")
+        table.add_column("#", style="cyan", width=3)
+        table.add_column("Views", justify="right", width=10)
+        table.add_column("Views/Day", style="green", justify="right", width=10)
+        table.add_column("Len", justify="right", width=6)
+        table.add_column("Topic")
+        for idx, item in enumerate(videos, 1):
+            d = item["duration_sec"]
+            dur_str = f"{d}s" if fmt == "short" else f"{d // 60}:{d % 60:02d}"
+            table.add_row(
+                str(idx),
+                f"{item['views']:,}",
+                f"{item['views_per_day']:,.0f}",
+                dur_str,
+                item["title"],
+            )
+        console.print(table)
 
     seeds = [args.query] if args.query else list(sources.get("autocomplete_seeds", []))
     trends = fetch_youtube_autocomplete(seeds, limit_per_seed=4)
+    saved_payload["search_trends"] = trends
     if trends:
         t_table = Table(title="Rising YouTube Search Queries (Autocomplete)")
         t_table.add_column("#", style="cyan", width=3)
@@ -69,7 +81,7 @@ def cmd_research(args: argparse.Namespace) -> None:
 
     stamp = now_ist().strftime("%Y%m%d")
     out = QUEUE_DIR / "ideas" / f"yt_research_{stamp}.json"
-    out.write_text(json.dumps({"shorts": shorts, "search_trends": trends}, indent=2, ensure_ascii=False), encoding="utf-8")
+    out.write_text(json.dumps(saved_payload, indent=2, ensure_ascii=False), encoding="utf-8")
     console.print(f"[dim]Saved research to: {out}[/dim]")
 
 
@@ -125,7 +137,7 @@ def cmd_build(args: argparse.Namespace) -> None:
         topic = args.topic
         summary = args.summary or ""
         if not topic:
-            topics = discover_topics(cfg, limit=1, save_to_queue=True)
+            topics = discover_topics(cfg, limit=1, save_to_queue=True, video_format=args.format)
             topic = topics[0]["title"]
             summary = topics[0].get("summary", "")
         script = generate_script(
@@ -152,7 +164,7 @@ def cmd_build(args: argparse.Namespace) -> None:
 
 def cmd_batch(args: argparse.Namespace) -> None:
     cfg = load_config()
-    topics = discover_topics(cfg, limit=args.count, save_to_queue=True)
+    topics = discover_topics(cfg, limit=args.count, save_to_queue=True, video_format=args.format)
     for idx, topic in enumerate(topics[: args.count], start=1):
         console.rule(f"[cyan]Batch {idx}/{args.count}[/cyan]")
         script = generate_script(
@@ -180,7 +192,7 @@ def cmd_run(args: argparse.Namespace) -> None:
             recent_titles = fetch_recent_titles(max_results=50)
         except Exception as exc:
             console.print(f"[dim]Note: could not check recent YouTube titles for dedupe ({exc})[/dim]")
-        topics = discover_topics(cfg, limit=1, save_to_queue=True, exclude_titles=recent_titles)
+        topics = discover_topics(cfg, limit=1, save_to_queue=True, exclude_titles=recent_titles, video_format=args.format)
         topic = topics[0]["title"]
         summary = topics[0].get("summary", "")
 
@@ -441,10 +453,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Free Tech & AI YouTube Automation CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_res = sub.add_parser("research", help="Pull breakout Shorts (last 30 days) & rising YT search trends")
+    p_res = sub.add_parser("research", help="Pull breakout Shorts & Long-form videos (last 30 days) + YT search trends")
+    p_res.add_argument("--format", choices=["short", "long", "both"], default="both")
     p_res.add_argument("--days", type=int, default=30)
     p_res.add_argument("--query", default="", help="Optional single query override")
-    p_res.add_argument("--limit", type=int, default=12)
+    p_res.add_argument("--limit", type=int, default=10)
     p_res.set_defaults(func=cmd_research)
 
     p_ideas = sub.add_parser("ideas", help="Discover trending Tech & AI topic ideas")

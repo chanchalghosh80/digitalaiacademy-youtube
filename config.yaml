@@ -76,12 +76,19 @@ sources:
     max_results_per_query: 12
     max_queries_per_run: 2
     max_duration_sec: 90
+    min_long_duration_sec: 180
     queries:
       - "AI tools tutorial"
       - "AI agents automation"
       - "machine learning explained"
       - "free AI apps productivity"
       - "ChatGPT Gemini AI tips"
+    long_queries:
+      - "AI agents tutorial full guide"
+      - "machine learning explained course"
+      - "AI automation workflow tutorial"
+      - "free AI tools complete guide"
+      - "build with AI Python tutorial"
   autocomplete_seeds:
     - "ai tools"
     - "machine learning"

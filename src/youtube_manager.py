@@ -240,14 +240,16 @@ def _parse_iso_duration_sec(iso_dur: str) -> int:
     return hours * 3600 + mins * 60 + secs
 
 
-def fetch_trending_shorts(
+def fetch_trending_videos(
     queries: list[str],
+    video_format: str = "short",
     days_back: int = 30,
     max_results_per_query: int = 12,
     max_queries: int = 2,
     max_duration_sec: int = 90,
+    min_long_duration_sec: int = 180,
 ) -> list[dict[str, Any]]:
-    """Find top-performing recent YouTube Shorts (like Studio Research: Shorts, Last 30 days).
+    """Find top-performing recent YouTube Shorts or Long-form videos (like Studio Research, Last 30 days).
 
     Uses ~100 quota units per query (search.list) + 1 unit (videos.list).
     Rotates queries daily by IST date so daily automated runs stay lightweight on quota.
@@ -256,6 +258,9 @@ def fetch_trending_shorts(
 
     from .config import now_ist
 
+    fmt = video_format.lower()
+    if fmt not in ("short", "long"):
+        raise ValueError("video_format must be 'short' or 'long'")
     if not queries:
         return []
     youtube = _youtube_client()
@@ -264,9 +269,12 @@ def fetch_trending_shorts(
 
     # Rotate which queries run each day so every topic angle gets fresh coverage
     day_index = now_ist().date().toordinal()
+    if fmt == "long":
+        day_index += 2
     q_count = min(max(1, max_queries), len(queries))
     chosen_queries = [queries[(day_index + i) % len(queries)] for i in range(q_count)]
 
+    yt_duration = "short" if fmt == "short" else "medium"
     video_ids: list[str] = []
     seen_ids: set[str] = set()
     query_by_id: dict[str, str] = {}
@@ -276,7 +284,7 @@ def fetch_trending_shorts(
             part="id",
             q=query,
             type="video",
-            videoDuration="short",
+            videoDuration=yt_duration,
             order="viewCount",
             publishedAfter=published_after,
             relevanceLanguage="en",
@@ -307,8 +315,12 @@ def fetch_trending_shorts(
             raw_title = (snippet.get("title") or "").strip()
             if not raw_title:
                 continue
-            if dur_sec and dur_sec > max_duration_sec and "#short" not in raw_title.lower():
-                continue
+            if fmt == "short":
+                if dur_sec and dur_sec > max_duration_sec and "#short" not in raw_title.lower():
+                    continue
+            else:
+                if (dur_sec and dur_sec < min_long_duration_sec) or "#short" in raw_title.lower():
+                    continue
 
             # Keep English titles only (relevanceLanguage alone allows some non-English hits)
             audio_lang = (snippet.get("defaultAudioLanguage") or snippet.get("defaultLanguage") or "").lower()
@@ -341,16 +353,20 @@ def fetch_trending_shorts(
             if len(clean_title) < 12:
                 continue
 
+            label = "Shorts" if fmt == "short" else "Long"
+            url = f"https://youtube.com/shorts/{v['id']}" if fmt == "short" else f"https://youtube.com/watch?v={v['id']}"
+            dur_label = f"{dur_sec}s" if fmt == "short" else f"{dur_sec // 60}m{dur_sec % 60:02d}s"
             results.append({
                 "title": clean_title,
+                "format": fmt,
                 "summary": (
-                    f"Trending YouTube Short ({views:,} views, ~{views_per_day:,.0f} views/day, "
-                    f"{dur_sec}s, query: {query_by_id.get(v['id'], '')}). "
+                    f"Trending YouTube {label} video ({views:,} views, ~{views_per_day:,.0f} views/day, "
+                    f"{dur_label}, query: {query_by_id.get(v['id'], '')}). "
                     "Create an original educational angle inspired by this audience interest."
                 ),
-                "source": "YT Research (30d Shorts)",
-                "category": "Breakout Short",
-                "url": f"https://youtube.com/shorts/{v['id']}",
+                "source": f"YT Research (30d {label})",
+                "category": f"Breakout {'Short' if fmt == 'short' else 'Long'}",
+                "url": url,
                 "views": views,
                 "likes": likes,
                 "duration_sec": dur_sec,
@@ -361,6 +377,24 @@ def fetch_trending_shorts(
 
     results.sort(key=lambda x: (x["views_per_day"], x["views"]), reverse=True)
     return results
+
+
+def fetch_trending_shorts(
+    queries: list[str],
+    days_back: int = 30,
+    max_results_per_query: int = 12,
+    max_queries: int = 2,
+    max_duration_sec: int = 90,
+) -> list[dict[str, Any]]:
+    """Backward-compatible helper for 30-day breakout YouTube Shorts."""
+    return fetch_trending_videos(
+        queries=queries,
+        video_format="short",
+        days_back=days_back,
+        max_results_per_query=max_results_per_query,
+        max_queries=max_queries,
+        max_duration_sec=max_duration_sec,
+    )
 
 
 def fetch_recent_titles(max_results: int = 50) -> list[str]:
