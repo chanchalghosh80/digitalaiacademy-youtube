@@ -453,9 +453,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Free Tech & AI YouTube Automation CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_res = sub.add_parser("research", help="Pull breakout Shorts & Long-form videos (last 30 days) + YT search trends")
+    p_res = sub.add_parser("research", help="Pull breakout Shorts & Long-form videos (last 60 days) + YT search trends")
     p_res.add_argument("--format", choices=["short", "long", "both"], default="both")
-    p_res.add_argument("--days", type=int, default=30)
+    p_res.add_argument("--days", type=int, default=60)
     p_res.add_argument("--query", default="", help="Optional single query override")
     p_res.add_argument("--limit", type=int, default=10)
     p_res.set_defaults(func=cmd_research)

@@ -264,7 +264,7 @@ def discover_topics(
     use_youtube_research: bool = True,
     video_format: str = "short",
 ) -> list[dict[str, Any]]:
-    """Discover fresh Tech & AI topics: YT 30d Research (Shorts or Long) → YT Search Trends → RSS → HN → Curated."""
+    """Discover fresh Tech & AI topics: YT Research (Shorts or Long) → YT Search Trends → RSS → HN → Curated."""
     ensure_directories()
     discovered: list[dict[str, Any]] = []
     seen_titles: set[str] = set()
@@ -285,7 +285,7 @@ def discover_topics(
 
     sources = cfg.get("sources", {})
 
-    # 1. YouTube Data API v3: breakout Shorts or Long-form videos from the last 30 days
+    # 1. YouTube Data API v3: breakout Shorts or Long-form videos from the last N days
     yt_res_cfg = sources.get("youtube_research", {})
     if use_youtube_research and yt_res_cfg.get("enabled", True):
         try:
@@ -298,7 +298,7 @@ def discover_topics(
             yt_videos = fetch_trending_videos(
                 queries=q_list,
                 video_format=fmt,
-                days_back=int(yt_res_cfg.get("days_back", 30)),
+                days_back=int(yt_res_cfg.get("days_back", 60)),
                 max_results_per_query=int(yt_res_cfg.get("max_results_per_query", 12)),
                 max_queries=int(yt_res_cfg.get("max_queries_per_run", 2)),
                 max_duration_sec=int(yt_res_cfg.get("max_duration_sec", 90)),
@@ -306,7 +306,7 @@ def discover_topics(
             )
             _add(yt_videos)
         except Exception as exc:
-            print(f"[research] YouTube 30d {video_format} lookup skipped ({exc})")
+            print(f"[research] YouTube {video_format} research skipped ({exc})")
 
     # 2. YouTube search autocomplete (free, 0 quota)
     if len(discovered) < limit:

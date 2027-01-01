@@ -72,7 +72,7 @@ formats:
 sources:
   youtube_research:
     enabled: true
-    days_back: 30
+    days_back: 60
     max_results_per_query: 12
     max_queries_per_run: 2
     max_duration_sec: 90

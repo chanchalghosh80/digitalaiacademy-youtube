@@ -243,13 +243,13 @@ def _parse_iso_duration_sec(iso_dur: str) -> int:
 def fetch_trending_videos(
     queries: list[str],
     video_format: str = "short",
-    days_back: int = 30,
+    days_back: int = 60,
     max_results_per_query: int = 12,
     max_queries: int = 2,
     max_duration_sec: int = 90,
     min_long_duration_sec: int = 180,
 ) -> list[dict[str, Any]]:
-    """Find top-performing recent YouTube Shorts or Long-form videos (like Studio Research, Last 30 days).
+    """Find top-performing recent YouTube Shorts or Long-form videos (like Studio Research, Last N days).
 
     Uses ~100 quota units per query (search.list) + 1 unit (videos.list).
     Rotates queries daily by IST date so daily automated runs stay lightweight on quota.
@@ -364,7 +364,7 @@ def fetch_trending_videos(
                     f"{dur_label}, query: {query_by_id.get(v['id'], '')}). "
                     "Create an original educational angle inspired by this audience interest."
                 ),
-                "source": f"YT Research (30d {label})",
+                "source": f"YT Research ({days_back}d {label})",
                 "category": f"Breakout {'Short' if fmt == 'short' else 'Long'}",
                 "url": url,
                 "views": views,
@@ -381,12 +381,12 @@ def fetch_trending_videos(
 
 def fetch_trending_shorts(
     queries: list[str],
-    days_back: int = 30,
+    days_back: int = 60,
     max_results_per_query: int = 12,
     max_queries: int = 2,
     max_duration_sec: int = 90,
 ) -> list[dict[str, Any]]:
-    """Backward-compatible helper for 30-day breakout YouTube Shorts."""
+    """Backward-compatible helper for breakout YouTube Shorts."""
     return fetch_trending_videos(
         queries=queries,
         video_format="short",
