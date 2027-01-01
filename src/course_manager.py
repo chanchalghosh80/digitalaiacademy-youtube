@@ -198,8 +198,9 @@ def _build_tutorial_prompt(
         structure_guide = "Scene 1: Hook question, Scene 2: Clear definition, Scene 3: Core rule/formula/code, Scene 4: Real example, Scene 5: Quick takeaway + next lesson CTA."
     else:
         length_guide = (
-            "5 to 7 minutes target depth (~750-950 words across all scenes). "
-            "Teach step-by-step like a clear, engaging computer science instructor."
+            f"6 to 8 minutes total spoken narration (STRICTLY 1,050 to 1,350 words total across all {scene_count} scenes; "
+            "write 90 to 120 spoken words in EVERY scene's narration!). "
+            "Teach step-by-step like a clear, engaging computer science instructor with concrete examples and intuition."
         )
         if is_project:
             structure_guide = (

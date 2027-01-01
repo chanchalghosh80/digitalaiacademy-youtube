@@ -31,7 +31,12 @@ def _build_prompt(topic: str, summary: str, video_format: str, scene_count: int,
     if video_format == "short":
         length_guide = "40 to 55 seconds total spoken narration (~110-140 words across all scenes). Punchy, fast hook in scene 1."
     else:
-        length_guide = "6 to 9 minutes target depth (~800-1100 words across all scenes). Clear chapters, concrete examples, strong retention."
+        length_guide = (
+            f"6 to 8 minutes total spoken narration (STRICTLY 1,050 to 1,350 words total across all {scene_count} scenes; "
+            "write 90 to 120 spoken words inside EVERY scene's 'narration' field!). "
+            "Explain deeply with concrete tool names, step-by-step workflows, real examples, pros/cons, and mistakes to avoid. "
+            "Never rush or write short 1-sentence narrations."
+        )
 
     return f"""You are a senior Tech & AI YouTube scriptwriter for the channel "{channel_name}".
 Write an original, high-retention video script in English.
@@ -303,6 +308,37 @@ def _generate_offline_template(
     }
 
 
+def _count_narration_words(data: dict[str, Any]) -> int:
+    scenes = data.get("scenes") or []
+    return sum(len(str(s.get("narration") or "").split()) for s in scenes)
+
+
+def _expand_long_script_if_short(
+    data: dict[str, Any],
+    topic: str,
+    channel_name: str,
+    min_words: int = 860,
+) -> dict[str, Any]:
+    """Run one Gemini expansion pass when a long-form script would render under 5 minutes."""
+    current_words = _count_narration_words(data)
+    if current_words >= min_words or not get_env("GEMINI_API_KEY"):
+        return data
+
+    expand_prompt = (
+        f"You are editing a long-form YouTube script for '{channel_name}' on: {topic}.\n"
+        f"The current script only has {current_words} spoken words (~{round(current_words / 2.45 / 60, 1)} min), "
+        "which is TOO SHORT (must be strictly over 5 minutes).\n"
+        "Expand the 'narration' field of EVERY scene to 95-120 rich, clear, spoken English words "
+        "(adding real examples, step-by-step tips, analogies, and comparisons — zero fluff). "
+        "Keep the exact same JSON schema, title, and number of scenes. Return ONLY valid JSON.\n\n"
+        f"Current JSON:\n{json.dumps(data, ensure_ascii=False)}"
+    )
+    expanded = _generate_with_gemini(expand_prompt)
+    if expanded and _count_narration_words(expanded) > current_words:
+        return expanded
+    return data
+
+
 def generate_script(
     topic: str,
     cfg: dict[str, Any],
@@ -328,6 +364,11 @@ def generate_script(
         data = _generate_with_gemini(prompt)
         if data:
             used_backend = "gemini"
+            if video_format == "long":
+                min_sec = int(fmt_cfg.get("min_duration_sec", 320))
+                # ~2.6 words/sec at edge-tts +6% rate -> require enough words to clear min_duration_sec safely
+                min_words = max(860, int(min_sec * 2.65))
+                data = _expand_long_script_if_short(data, topic, channel_name, min_words=min_words)
 
     if data is None and backend in ("auto", "ollama"):
         data = _generate_with_ollama(prompt)

@@ -62,8 +62,9 @@ formats:
     width: 1920
     height: 1080
     fps: 30
-    target_duration_sec: 480
-    scene_count: 8
+    target_duration_sec: 420
+    min_duration_sec: 320
+    scene_count: 12
     caption_font_size: 46
     caption_margin_v: 72
     caption_words_per_chunk: 7
