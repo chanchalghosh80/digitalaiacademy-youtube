@@ -2,6 +2,7 @@
 credentials/
 *.json
 !config/*.json
+!curriculum/*.json
 !queue/**/*.json
 !output/**/*.json
 __pycache__/

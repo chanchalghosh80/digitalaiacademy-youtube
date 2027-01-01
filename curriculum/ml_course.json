@@ -1,0 +1,2694 @@
+{
+  "course_title": "Machine Learning Full Course (12 Weeks)",
+  "channel": "DigitalAIAcademy",
+  "total_modules": 12,
+  "total_lessons": 130,
+  "modules": [
+    {
+      "module_number": 1,
+      "week": "Week 1",
+      "title": "Introduction to Machine Learning",
+      "description": "Foundations of AI, ML paradigms, and real-world applications",
+      "lesson_count": 9
+    },
+    {
+      "module_number": 2,
+      "week": "Week 2",
+      "title": "Python for Machine Learning",
+      "description": "Core Python programming and the essential data science stack",
+      "lesson_count": 9
+    },
+    {
+      "module_number": 3,
+      "week": "Week 3",
+      "title": "Mathematics and Statistics for ML",
+      "description": "Linear algebra, probability, statistics, and calculus intuition",
+      "lesson_count": 11
+    },
+    {
+      "module_number": 4,
+      "week": "Week 4",
+      "title": "Data Preprocessing and Feature Engineering",
+      "description": "Preparing clean, leak-free features for reliable models",
+      "lesson_count": 11
+    },
+    {
+      "module_number": 5,
+      "week": "Week 5",
+      "title": "Supervised Learning - Regression",
+      "description": "Predicting continuous values and measuring error accurately",
+      "lesson_count": 13
+    },
+    {
+      "module_number": 6,
+      "week": "Week 6",
+      "title": "Supervised Learning - Classification",
+      "description": "Classifying discrete labels and evaluating classifier quality",
+      "lesson_count": 16
+    },
+    {
+      "module_number": 7,
+      "week": "Week 7",
+      "title": "Unsupervised Learning",
+      "description": "Clustering, dimensionality reduction, and pattern discovery",
+      "lesson_count": 10
+    },
+    {
+      "module_number": 8,
+      "week": "Week 8",
+      "title": "Model Optimization and Evaluation",
+      "description": "Generalization, validation, tuning, and ensemble mastery",
+      "lesson_count": 12
+    },
+    {
+      "module_number": 9,
+      "week": "Week 9",
+      "title": "Introduction to Deep Learning",
+      "description": "Neural network building blocks from Perceptron to training",
+      "lesson_count": 10
+    },
+    {
+      "module_number": 10,
+      "week": "Week 10",
+      "title": "Advanced Deep Learning",
+      "description": "Modern architectures for vision, sequences, and transformers",
+      "lesson_count": 11
+    },
+    {
+      "module_number": 11,
+      "week": "Week 11",
+      "title": "Advanced ML Applications",
+      "description": "Real-world AI systems, generative AI, XAI, and deployment",
+      "lesson_count": 10
+    },
+    {
+      "module_number": 12,
+      "week": "Week 12",
+      "title": "Practical Projects",
+      "description": "End-to-end portfolio projects combining every ML skill",
+      "lesson_count": 8
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "module_number": 1,
+      "module_lesson_index": 1,
+      "module_lesson_count": 9,
+      "week": "Week 1",
+      "module_title": "Introduction to Machine Learning",
+      "module_description": "Foundations of AI, ML paradigms, and real-world applications",
+      "topic": "What is Artificial Intelligence?",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": false,
+      "has_math": false,
+      "learning_objectives": [
+        "Define AI and intelligent agents",
+        "Narrow AI vs General AI",
+        "Everyday examples of AI"
+      ]
+    },
+    {
+      "lesson_number": 2,
+      "module_number": 1,
+      "module_lesson_index": 2,
+      "module_lesson_count": 9,
+      "week": "Week 1",
+      "module_title": "Introduction to Machine Learning",
+      "module_description": "Foundations of AI, ML paradigms, and real-world applications",
+      "topic": "AI vs Machine Learning vs Deep Learning",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": false,
+      "has_math": false,
+      "learning_objectives": [
+        "Hierarchy: AI > ML > DL",
+        "When to use rules vs ML vs DL",
+        "Data and compute requirements"
+      ]
+    },
+    {
+      "lesson_number": 3,
+      "module_number": 1,
+      "module_lesson_index": 3,
+      "module_lesson_count": 9,
+      "week": "Week 1",
+      "module_title": "Introduction to Machine Learning",
+      "module_description": "Foundations of AI, ML paradigms, and real-world applications",
+      "topic": "History and Applications of ML",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": false,
+      "has_math": false,
+      "learning_objectives": [
+        "Key milestones from 1950s to today",
+        "Why ML surged with data and GPUs",
+        "Industries transformed by ML"
+      ]
+    },
+    {
+      "lesson_number": 4,
+      "module_number": 1,
+      "module_lesson_index": 4,
+      "module_lesson_count": 9,
+      "week": "Week 1",
+      "module_title": "Introduction to Machine Learning",
+      "module_description": "Foundations of AI, ML paradigms, and real-world applications",
+      "topic": "Supervised Learning",
+      "kind": "lesson",
+      "section": "Types of Machine Learning",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Labeled input-output pairs",
+        "Regression vs Classification",
+        "Common real-world examples"
+      ]
+    },
+    {
+      "lesson_number": 5,
+      "module_number": 1,
+      "module_lesson_index": 5,
+      "module_lesson_count": 9,
+      "week": "Week 1",
+      "module_title": "Introduction to Machine Learning",
+      "module_description": "Foundations of AI, ML paradigms, and real-world applications",
+      "topic": "Unsupervised Learning",
+      "kind": "lesson",
+      "section": "Types of Machine Learning",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Discovering patterns without labels",
+        "Clustering and dimensionality reduction",
+        "Customer segmentation example"
+      ]
+    },
+    {
+      "lesson_number": 6,
+      "module_number": 1,
+      "module_lesson_index": 6,
+      "module_lesson_count": 9,
+      "week": "Week 1",
+      "module_title": "Introduction to Machine Learning",
+      "module_description": "Foundations of AI, ML paradigms, and real-world applications",
+      "topic": "Semi-supervised Learning",
+      "kind": "lesson",
+      "section": "Types of Machine Learning",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Combining small labeled and large unlabeled data",
+        "Pseudo-labeling intuition",
+        "When labeling is expensive"
+      ]
+    },
+    {
+      "lesson_number": 7,
+      "module_number": 1,
+      "module_lesson_index": 7,
+      "module_lesson_count": 9,
+      "week": "Week 1",
+      "module_title": "Introduction to Machine Learning",
+      "module_description": "Foundations of AI, ML paradigms, and real-world applications",
+      "topic": "Reinforcement Learning",
+      "kind": "lesson",
+      "section": "Types of Machine Learning",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Agent, environment, state, action, reward",
+        "Exploration vs exploitation",
+        "Robotics and game-playing examples"
+      ]
+    },
+    {
+      "lesson_number": 8,
+      "module_number": 1,
+      "module_lesson_index": 8,
+      "module_lesson_count": 9,
+      "week": "Week 1",
+      "module_title": "Introduction to Machine Learning",
+      "module_description": "Foundations of AI, ML paradigms, and real-world applications",
+      "topic": "ML Workflow and Applications",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Problem framing to deployment steps",
+        "Data, training, evaluation, monitoring",
+        "Iterative feedback loop"
+      ]
+    },
+    {
+      "lesson_number": 9,
+      "module_number": 1,
+      "module_lesson_index": 9,
+      "module_lesson_count": 9,
+      "week": "Week 1",
+      "module_title": "Introduction to Machine Learning",
+      "module_description": "Foundations of AI, ML paradigms, and real-world applications",
+      "topic": "Real-world ML Use Cases",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": false,
+      "has_math": false,
+      "learning_objectives": [
+        "Healthcare, finance, retail, and vision",
+        "Business impact metrics",
+        "Picking the right ML problem"
+      ]
+    },
+    {
+      "lesson_number": 10,
+      "module_number": 2,
+      "module_lesson_index": 1,
+      "module_lesson_count": 9,
+      "week": "Week 2",
+      "module_title": "Python for Machine Learning",
+      "module_description": "Core Python programming and the essential data science stack",
+      "topic": "Python Fundamentals",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Why Python dominates ML",
+        "Clean syntax and scripts",
+        "Setting up your environment"
+      ]
+    },
+    {
+      "lesson_number": 11,
+      "module_number": 2,
+      "module_lesson_index": 2,
+      "module_lesson_count": 9,
+      "week": "Week 2",
+      "module_title": "Python for Machine Learning",
+      "module_description": "Core Python programming and the essential data science stack",
+      "topic": "Variables, Data Types and Operators",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "int, float, str, bool types",
+        "Arithmetic and logical operators",
+        "Type casting basics"
+      ]
+    },
+    {
+      "lesson_number": 12,
+      "module_number": 2,
+      "module_lesson_index": 3,
+      "module_lesson_count": 9,
+      "week": "Week 2",
+      "module_title": "Python for Machine Learning",
+      "module_description": "Core Python programming and the essential data science stack",
+      "topic": "Conditional Statements and Loops",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "if / elif / else branching",
+        "for and while loops",
+        "List comprehensions for clean data code"
+      ]
+    },
+    {
+      "lesson_number": 13,
+      "module_number": 2,
+      "module_lesson_index": 4,
+      "module_lesson_count": 9,
+      "week": "Week 2",
+      "module_title": "Python for Machine Learning",
+      "module_description": "Core Python programming and the essential data science stack",
+      "topic": "Functions and Modules",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Writing reusable functions with def",
+        "Parameters, defaults, and return values",
+        "Importing standard and ML modules"
+      ]
+    },
+    {
+      "lesson_number": 14,
+      "module_number": 2,
+      "module_lesson_index": 5,
+      "module_lesson_count": 9,
+      "week": "Week 2",
+      "module_title": "Python for Machine Learning",
+      "module_description": "Core Python programming and the essential data science stack",
+      "topic": "Lists, Tuples, Dictionaries and Sets",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Mutable vs immutable collections",
+        "Fast lookups with dicts and sets",
+        "Picking the right structure for data"
+      ]
+    },
+    {
+      "lesson_number": 15,
+      "module_number": 2,
+      "module_lesson_index": 6,
+      "module_lesson_count": 9,
+      "week": "Week 2",
+      "module_title": "Python for Machine Learning",
+      "module_description": "Core Python programming and the essential data science stack",
+      "topic": "NumPy",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "N-dimensional arrays (ndarray)",
+        "Vectorized math vs Python loops",
+        "Shapes, slicing, and broadcasting"
+      ]
+    },
+    {
+      "lesson_number": 16,
+      "module_number": 2,
+      "module_lesson_index": 7,
+      "module_lesson_count": 9,
+      "week": "Week 2",
+      "module_title": "Python for Machine Learning",
+      "module_description": "Core Python programming and the essential data science stack",
+      "topic": "Pandas",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Series and DataFrames",
+        "Loading CSVs, filtering, and groupby",
+        "Quick exploratory data analysis"
+      ]
+    },
+    {
+      "lesson_number": 17,
+      "module_number": 2,
+      "module_lesson_index": 8,
+      "module_lesson_count": 9,
+      "week": "Week 2",
+      "module_title": "Python for Machine Learning",
+      "module_description": "Core Python programming and the essential data science stack",
+      "topic": "Matplotlib and Seaborn",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Histograms, scatter, and line plots",
+        "Correlation heatmaps with Seaborn",
+        "Visualizing distributions before modeling"
+      ]
+    },
+    {
+      "lesson_number": 18,
+      "module_number": 2,
+      "module_lesson_index": 9,
+      "module_lesson_count": 9,
+      "week": "Week 2",
+      "module_title": "Python for Machine Learning",
+      "module_description": "Core Python programming and the essential data science stack",
+      "topic": "Jupyter Notebook and Google Colab",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Interactive cells and Markdown notes",
+        "Free GPU/TPU runtime on Colab",
+        "Saving and sharing reproducible notebooks"
+      ]
+    },
+    {
+      "lesson_number": 19,
+      "module_number": 3,
+      "module_lesson_index": 1,
+      "module_lesson_count": 11,
+      "week": "Week 3",
+      "module_title": "Mathematics and Statistics for ML",
+      "module_description": "Linear algebra, probability, statistics, and calculus intuition",
+      "topic": "Linear Algebra Fundamentals",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Why ML represents data as numbers",
+        "Geometric intuition of vector spaces",
+        "Linear transformations in ML"
+      ]
+    },
+    {
+      "lesson_number": 20,
+      "module_number": 3,
+      "module_lesson_index": 2,
+      "module_lesson_count": 11,
+      "week": "Week 3",
+      "module_title": "Mathematics and Statistics for ML",
+      "module_description": "Linear algebra, probability, statistics, and calculus intuition",
+      "topic": "Vectors and Matrices",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Scalars, vectors, matrices, tensors",
+        "Row/column shapes in datasets",
+        "Dot product and vector norms"
+      ]
+    },
+    {
+      "lesson_number": 21,
+      "module_number": 3,
+      "module_lesson_index": 3,
+      "module_lesson_count": 11,
+      "week": "Week 3",
+      "module_title": "Mathematics and Statistics for ML",
+      "module_description": "Linear algebra, probability, statistics, and calculus intuition",
+      "topic": "Matrix Multiplication and Transpose",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Dimension compatibility rule",
+        "Transpose and identity matrices",
+        "How neural layers multiply weights"
+      ]
+    },
+    {
+      "lesson_number": 22,
+      "module_number": 3,
+      "module_lesson_index": 4,
+      "module_lesson_count": 11,
+      "week": "Week 3",
+      "module_title": "Mathematics and Statistics for ML",
+      "module_description": "Linear algebra, probability, statistics, and calculus intuition",
+      "topic": "Eigenvalues and Eigenvectors",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Directions that only scale under transform",
+        "Characteristic equation intuition",
+        "Link to PCA and variance"
+      ]
+    },
+    {
+      "lesson_number": 23,
+      "module_number": 3,
+      "module_lesson_index": 5,
+      "module_lesson_count": 11,
+      "week": "Week 3",
+      "module_title": "Mathematics and Statistics for ML",
+      "module_description": "Linear algebra, probability, statistics, and calculus intuition",
+      "topic": "Probability Theory",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Sample space, events, and axioms",
+        "Independent vs dependent events",
+        "Role of uncertainty in ML predictions"
+      ]
+    },
+    {
+      "lesson_number": 24,
+      "module_number": 3,
+      "module_lesson_index": 6,
+      "module_lesson_count": 11,
+      "week": "Week 3",
+      "module_title": "Mathematics and Statistics for ML",
+      "module_description": "Linear algebra, probability, statistics, and calculus intuition",
+      "topic": "Conditional Probability and Bayes' Theorem",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "P(A|B) intuition and formula",
+        "Prior, likelihood, posterior",
+        "Foundation of Naive Bayes"
+      ]
+    },
+    {
+      "lesson_number": 25,
+      "module_number": 3,
+      "module_lesson_index": 7,
+      "module_lesson_count": 11,
+      "week": "Week 3",
+      "module_title": "Mathematics and Statistics for ML",
+      "module_description": "Linear algebra, probability, statistics, and calculus intuition",
+      "topic": "Mean, Median and Mode",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Measures of central tendency",
+        "When median beats mean (outliers)",
+        "Summary statistics in EDA"
+      ]
+    },
+    {
+      "lesson_number": 26,
+      "module_number": 3,
+      "module_lesson_index": 8,
+      "module_lesson_count": 11,
+      "week": "Week 3",
+      "module_title": "Mathematics and Statistics for ML",
+      "module_description": "Linear algebra, probability, statistics, and calculus intuition",
+      "topic": "Variance and Standard Deviation",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Measuring data spread",
+        "Population vs sample variance",
+        "Why scaling matters for ML"
+      ]
+    },
+    {
+      "lesson_number": 27,
+      "module_number": 3,
+      "module_lesson_index": 9,
+      "module_lesson_count": 11,
+      "week": "Week 3",
+      "module_title": "Mathematics and Statistics for ML",
+      "module_description": "Linear algebra, probability, statistics, and calculus intuition",
+      "topic": "Correlation and Covariance",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Covariance direction vs Pearson r strength",
+        "Correlation does not imply causation",
+        "Detecting redundant features"
+      ]
+    },
+    {
+      "lesson_number": 28,
+      "module_number": 3,
+      "module_lesson_index": 10,
+      "module_lesson_count": 11,
+      "week": "Week 3",
+      "module_title": "Mathematics and Statistics for ML",
+      "module_description": "Linear algebra, probability, statistics, and calculus intuition",
+      "topic": "Probability Distributions",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Normal (Gaussian), Binomial, Poisson",
+        "PDF, CDF, and z-scores",
+        "Why algorithms assume distributions"
+      ]
+    },
+    {
+      "lesson_number": 29,
+      "module_number": 3,
+      "module_lesson_index": 11,
+      "module_lesson_count": 11,
+      "week": "Week 3",
+      "module_title": "Mathematics and Statistics for ML",
+      "module_description": "Linear algebra, probability, statistics, and calculus intuition",
+      "topic": "Gradient and Partial Derivatives",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Slope in multiple dimensions",
+        "Gradient points uphill, descend opposite",
+        "Core engine behind training ML models"
+      ]
+    },
+    {
+      "lesson_number": 30,
+      "module_number": 4,
+      "module_lesson_index": 1,
+      "module_lesson_count": 11,
+      "week": "Week 4",
+      "module_title": "Data Preprocessing and Feature Engineering",
+      "module_description": "Preparing clean, leak-free features for reliable models",
+      "topic": "Understanding Datasets",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Rows (samples) vs columns (features)",
+        "Numerical, categorical, text, and date types",
+        "Target variable and schema checks"
+      ]
+    },
+    {
+      "lesson_number": 31,
+      "module_number": 4,
+      "module_lesson_index": 2,
+      "module_lesson_count": 11,
+      "week": "Week 4",
+      "module_title": "Data Preprocessing and Feature Engineering",
+      "module_description": "Preparing clean, leak-free features for reliable models",
+      "topic": "Data Cleaning",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Fixing typos, inconsistent casing, bad types",
+        "Handling impossible values",
+        "Building reproducible cleaning pipelines"
+      ]
+    },
+    {
+      "lesson_number": 32,
+      "module_number": 4,
+      "module_lesson_index": 3,
+      "module_lesson_count": 11,
+      "week": "Week 4",
+      "module_title": "Data Preprocessing and Feature Engineering",
+      "module_description": "Preparing clean, leak-free features for reliable models",
+      "topic": "Handling Missing Values",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Drop vs impute (mean, median, mode)",
+        "MCAR, MAR, MNAR intuition",
+        "Adding missing-value indicator flags"
+      ]
+    },
+    {
+      "lesson_number": 33,
+      "module_number": 4,
+      "module_lesson_index": 4,
+      "module_lesson_count": 11,
+      "week": "Week 4",
+      "module_title": "Data Preprocessing and Feature Engineering",
+      "module_description": "Preparing clean, leak-free features for reliable models",
+      "topic": "Duplicate Detection",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Exact vs near-duplicate rows",
+        "Why duplicates bias validation scores",
+        "Using df.duplicated and drop_duplicates"
+      ]
+    },
+    {
+      "lesson_number": 34,
+      "module_number": 4,
+      "module_lesson_index": 5,
+      "module_lesson_count": 11,
+      "week": "Week 4",
+      "module_title": "Data Preprocessing and Feature Engineering",
+      "module_description": "Preparing clean, leak-free features for reliable models",
+      "topic": "Outlier Detection",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "IQR rule and Z-score method",
+        "Visual checks with boxplots",
+        "When to clip, transform, or investigate"
+      ]
+    },
+    {
+      "lesson_number": 35,
+      "module_number": 4,
+      "module_lesson_index": 6,
+      "module_lesson_count": 11,
+      "week": "Week 4",
+      "module_title": "Data Preprocessing and Feature Engineering",
+      "module_description": "Preparing clean, leak-free features for reliable models",
+      "topic": "Data Normalization and Standardization",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Min-Max scaling vs Z-score (StandardScaler)",
+        "RobustScaler for outlier-heavy data",
+        "Algorithms sensitive to feature scale"
+      ]
+    },
+    {
+      "lesson_number": 36,
+      "module_number": 4,
+      "module_lesson_index": 7,
+      "module_lesson_count": 11,
+      "week": "Week 4",
+      "module_title": "Data Preprocessing and Feature Engineering",
+      "module_description": "Preparing clean, leak-free features for reliable models",
+      "topic": "Categorical Encoding",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "One-Hot vs Ordinal vs Target encoding",
+        "Avoiding dummy variable trap",
+        "Handling unseen categories safely"
+      ]
+    },
+    {
+      "lesson_number": 37,
+      "module_number": 4,
+      "module_lesson_index": 8,
+      "module_lesson_count": 11,
+      "week": "Week 4",
+      "module_title": "Data Preprocessing and Feature Engineering",
+      "module_description": "Preparing clean, leak-free features for reliable models",
+      "topic": "Feature Selection",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Filter, wrapper, and embedded methods",
+        "Variance threshold and mutual info",
+        "Reducing overfitting and training time"
+      ]
+    },
+    {
+      "lesson_number": 38,
+      "module_number": 4,
+      "module_lesson_index": 9,
+      "module_lesson_count": 11,
+      "week": "Week 4",
+      "module_title": "Data Preprocessing and Feature Engineering",
+      "module_description": "Preparing clean, leak-free features for reliable models",
+      "topic": "Feature Extraction",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Creating domain-rich derived features",
+        "Date parts, ratios, text TF-IDF",
+        "Extracting compact representations"
+      ]
+    },
+    {
+      "lesson_number": 39,
+      "module_number": 4,
+      "module_lesson_index": 10,
+      "module_lesson_count": 11,
+      "week": "Week 4",
+      "module_title": "Data Preprocessing and Feature Engineering",
+      "module_description": "Preparing clean, leak-free features for reliable models",
+      "topic": "Train-Test Splitting",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Holdout train / val / test sets",
+        "Stratified split for imbalanced classes",
+        "Time-based splits for temporal data"
+      ]
+    },
+    {
+      "lesson_number": 40,
+      "module_number": 4,
+      "module_lesson_index": 11,
+      "module_lesson_count": 11,
+      "week": "Week 4",
+      "module_title": "Data Preprocessing and Feature Engineering",
+      "module_description": "Preparing clean, leak-free features for reliable models",
+      "topic": "Data Leakage Prevention",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Classic leakage traps (scaling before split)",
+        "Using scikit-learn Pipeline correctly",
+        "Target leakage warning signs"
+      ]
+    },
+    {
+      "lesson_number": 41,
+      "module_number": 5,
+      "module_lesson_index": 1,
+      "module_lesson_count": 13,
+      "week": "Week 5",
+      "module_title": "Supervised Learning - Regression",
+      "module_description": "Predicting continuous values and measuring error accurately",
+      "topic": "Simple Linear Regression",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Fitting y = mx + b with least squares",
+        "Interpreting slope and intercept",
+        "Assumptions and residual checks"
+      ]
+    },
+    {
+      "lesson_number": 42,
+      "module_number": 5,
+      "module_lesson_index": 2,
+      "module_lesson_count": 13,
+      "week": "Week 5",
+      "module_title": "Supervised Learning - Regression",
+      "module_description": "Predicting continuous values and measuring error accurately",
+      "topic": "Multiple Linear Regression",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Multiple features weighted together",
+        "Multicollinearity warning signs",
+        "Coefficient interpretation"
+      ]
+    },
+    {
+      "lesson_number": 43,
+      "module_number": 5,
+      "module_lesson_index": 3,
+      "module_lesson_count": 13,
+      "week": "Week 5",
+      "module_title": "Supervised Learning - Regression",
+      "module_description": "Predicting continuous values and measuring error accurately",
+      "topic": "Polynomial Regression",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Capturing nonlinear curves with x^2, x^3",
+        "Choosing polynomial degree carefully",
+        "Overfitting risk at high degrees"
+      ]
+    },
+    {
+      "lesson_number": 44,
+      "module_number": 5,
+      "module_lesson_index": 4,
+      "module_lesson_count": 13,
+      "week": "Week 5",
+      "module_title": "Supervised Learning - Regression",
+      "module_description": "Predicting continuous values and measuring error accurately",
+      "topic": "Ridge Regression",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "L2 regularization penalty",
+        "Shrinking large weights smoothly",
+        "Choosing alpha via CV"
+      ]
+    },
+    {
+      "lesson_number": 45,
+      "module_number": 5,
+      "module_lesson_index": 5,
+      "module_lesson_count": 13,
+      "week": "Week 5",
+      "module_title": "Supervised Learning - Regression",
+      "module_description": "Predicting continuous values and measuring error accurately",
+      "topic": "Lasso Regression",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "L1 regularization penalty",
+        "Driving weak feature weights to zero",
+        "Built-in feature selection"
+      ]
+    },
+    {
+      "lesson_number": 46,
+      "module_number": 5,
+      "module_lesson_index": 6,
+      "module_lesson_count": 13,
+      "week": "Week 5",
+      "module_title": "Supervised Learning - Regression",
+      "module_description": "Predicting continuous values and measuring error accurately",
+      "topic": "Elastic Net Regression",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Combining L1 and L2 penalties",
+        "Handling correlated feature groups",
+        "Tuning l1_ratio and alpha"
+      ]
+    },
+    {
+      "lesson_number": 47,
+      "module_number": 5,
+      "module_lesson_index": 7,
+      "module_lesson_count": 13,
+      "week": "Week 5",
+      "module_title": "Supervised Learning - Regression",
+      "module_description": "Predicting continuous values and measuring error accurately",
+      "topic": "Decision Tree Regression",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Splitting space to minimize MSE",
+        "No scaling needed, interpretable rules",
+        "Preventing deep-tree overfitting"
+      ]
+    },
+    {
+      "lesson_number": 48,
+      "module_number": 5,
+      "module_lesson_index": 8,
+      "module_lesson_count": 13,
+      "week": "Week 5",
+      "module_title": "Supervised Learning - Regression",
+      "module_description": "Predicting continuous values and measuring error accurately",
+      "topic": "Random Forest Regression",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Bagging many diverse regression trees",
+        "Reducing variance via averaging",
+        "Feature importance readout"
+      ]
+    },
+    {
+      "lesson_number": 49,
+      "module_number": 5,
+      "module_lesson_index": 9,
+      "module_lesson_count": 13,
+      "week": "Week 5",
+      "module_title": "Supervised Learning - Regression",
+      "module_description": "Predicting continuous values and measuring error accurately",
+      "topic": "Support Vector Regression",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Epsilon-insensitive tube around fit",
+        "Kernel trick for nonlinear curves",
+        "Scaling requirement and C/gamma tuning"
+      ]
+    },
+    {
+      "lesson_number": 50,
+      "module_number": 5,
+      "module_lesson_index": 10,
+      "module_lesson_count": 13,
+      "week": "Week 5",
+      "module_title": "Supervised Learning - Regression",
+      "module_description": "Predicting continuous values and measuring error accurately",
+      "topic": "MAE (Mean Absolute Error)",
+      "kind": "lesson",
+      "section": "Evaluation Metrics",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Average absolute difference |y - y_hat|",
+        "Same units, robust to outliers",
+        "When to prefer MAE over MSE"
+      ]
+    },
+    {
+      "lesson_number": 51,
+      "module_number": 5,
+      "module_lesson_index": 11,
+      "module_lesson_count": 13,
+      "week": "Week 5",
+      "module_title": "Supervised Learning - Regression",
+      "module_description": "Predicting continuous values and measuring error accurately",
+      "topic": "MSE (Mean Squared Error)",
+      "kind": "lesson",
+      "section": "Evaluation Metrics",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Average squared residuals",
+        "Penalizes large errors heavily",
+        "Smooth derivative for optimization"
+      ]
+    },
+    {
+      "lesson_number": 52,
+      "module_number": 5,
+      "module_lesson_index": 12,
+      "module_lesson_count": 13,
+      "week": "Week 5",
+      "module_title": "Supervised Learning - Regression",
+      "module_description": "Predicting continuous values and measuring error accurately",
+      "topic": "RMSE (Root Mean Squared Error)",
+      "kind": "lesson",
+      "section": "Evaluation Metrics",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Square root of MSE back in target units",
+        "Balances interpretability and outlier sensitivity",
+        "Comparing models on same dataset"
+      ]
+    },
+    {
+      "lesson_number": 53,
+      "module_number": 5,
+      "module_lesson_index": 13,
+      "module_lesson_count": 13,
+      "week": "Week 5",
+      "module_title": "Supervised Learning - Regression",
+      "module_description": "Predicting continuous values and measuring error accurately",
+      "topic": "R² Score",
+      "kind": "lesson",
+      "section": "Evaluation Metrics",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Proportion of variance explained",
+        "Interpreting 1, 0, and negative values",
+        "Adjusted R² for extra features"
+      ]
+    },
+    {
+      "lesson_number": 54,
+      "module_number": 6,
+      "module_lesson_index": 1,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "Logistic Regression",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Sigmoid function maps scores to probabilities",
+        "Decision threshold tuning",
+        "Binary and multiclass softmax"
+      ]
+    },
+    {
+      "lesson_number": 55,
+      "module_number": 6,
+      "module_lesson_index": 2,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "K-Nearest Neighbours (KNN)",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Lazy learning by distance metrics",
+        "Choosing K and feature scaling",
+        "Curse of dimensionality"
+      ]
+    },
+    {
+      "lesson_number": 56,
+      "module_number": 6,
+      "module_lesson_index": 3,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "Naive Bayes",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Applying Bayes theorem with independence assumption",
+        "Gaussian, Multinomial, Bernoulli variants",
+        "Fast baseline for text and spam"
+      ]
+    },
+    {
+      "lesson_number": 57,
+      "module_number": 6,
+      "module_lesson_index": 4,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "Decision Tree",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Gini impurity and entropy/information gain",
+        "Human-readable if-else paths",
+        "Pruning with max_depth"
+      ]
+    },
+    {
+      "lesson_number": 58,
+      "module_number": 6,
+      "module_lesson_index": 5,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "Random Forest",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Bootstrap samples + random feature subsets",
+        "Majority vote improves stability",
+        "Handling tabular datasets reliably"
+      ]
+    },
+    {
+      "lesson_number": 59,
+      "module_number": 6,
+      "module_lesson_index": 6,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "Support Vector Machine (SVM)",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Maximizing the separating margin",
+        "Support vectors and soft-margin C",
+        "Linear vs RBF kernels"
+      ]
+    },
+    {
+      "lesson_number": 60,
+      "module_number": 6,
+      "module_lesson_index": 7,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "Gradient Boosting",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Sequential trees fixing previous residuals",
+        "Learning rate vs n_estimators",
+        "Strong accuracy on tabular data"
+      ]
+    },
+    {
+      "lesson_number": 61,
+      "module_number": 6,
+      "module_lesson_index": 8,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "XGBoost",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Regularized gradient boosting with speed optimizations",
+        "Handling missing values natively",
+        "Why it dominates Kaggle tabular tasks"
+      ]
+    },
+    {
+      "lesson_number": 62,
+      "module_number": 6,
+      "module_lesson_index": 9,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "LightGBM",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Leaf-wise tree growth and histogram binning",
+        "Faster training on huge datasets",
+        "Key params: num_leaves, min_child_samples"
+      ]
+    },
+    {
+      "lesson_number": 63,
+      "module_number": 6,
+      "module_lesson_index": 10,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "Accuracy",
+      "kind": "lesson",
+      "section": "Evaluation Metrics",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Correct predictions divided by total",
+        "Why accuracy misleads on imbalanced data",
+        "Pair with Precision and Recall"
+      ]
+    },
+    {
+      "lesson_number": 64,
+      "module_number": 6,
+      "module_lesson_index": 11,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "Precision",
+      "kind": "lesson",
+      "section": "Evaluation Metrics",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "TP / (TP + FP)",
+        "Minimizing false alarms",
+        "Spam filter and fraud alert examples"
+      ]
+    },
+    {
+      "lesson_number": 65,
+      "module_number": 6,
+      "module_lesson_index": 12,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "Recall",
+      "kind": "lesson",
+      "section": "Evaluation Metrics",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "TP / (TP + FN)",
+        "Catching every true positive case",
+        "Cancer screening example"
+      ]
+    },
+    {
+      "lesson_number": 66,
+      "module_number": 6,
+      "module_lesson_index": 13,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "F1-score",
+      "kind": "lesson",
+      "section": "Evaluation Metrics",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Harmonic mean of Precision and Recall",
+        "Single metric for imbalanced classes",
+        "Macro vs weighted averaging"
+      ]
+    },
+    {
+      "lesson_number": 67,
+      "module_number": 6,
+      "module_lesson_index": 14,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "Confusion Matrix",
+      "kind": "lesson",
+      "section": "Evaluation Metrics",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "TP, TN, FP, FN quadrant layout",
+        "Spotting systematic class errors",
+        "Multiclass heatmap view"
+      ]
+    },
+    {
+      "lesson_number": 68,
+      "module_number": 6,
+      "module_lesson_index": 15,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "ROC Curve",
+      "kind": "lesson",
+      "section": "Evaluation Metrics",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "TPR vs FPR across all thresholds",
+        "Reading trade-offs visually",
+        "Random diagonal baseline"
+      ]
+    },
+    {
+      "lesson_number": 69,
+      "module_number": 6,
+      "module_lesson_index": 16,
+      "module_lesson_count": 16,
+      "week": "Week 6",
+      "module_title": "Supervised Learning - Classification",
+      "module_description": "Classifying discrete labels and evaluating classifier quality",
+      "topic": "AUC (Area Under the Curve)",
+      "kind": "lesson",
+      "section": "Evaluation Metrics",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Ranking quality score from 0.5 to 1.0",
+        "Threshold-independent comparison",
+        "ROC-AUC vs PR-AUC on rare classes"
+      ]
+    },
+    {
+      "lesson_number": 70,
+      "module_number": 7,
+      "module_lesson_index": 1,
+      "module_lesson_count": 10,
+      "week": "Week 7",
+      "module_title": "Unsupervised Learning",
+      "module_description": "Clustering, dimensionality reduction, and pattern discovery",
+      "topic": "Introduction to Clustering",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Grouping similar unlabeled points",
+        "Similarity/distance measures",
+        "Internal evaluation (silhouette score)"
+      ]
+    },
+    {
+      "lesson_number": 71,
+      "module_number": 7,
+      "module_lesson_index": 2,
+      "module_lesson_count": 10,
+      "week": "Week 7",
+      "module_title": "Unsupervised Learning",
+      "module_description": "Clustering, dimensionality reduction, and pattern discovery",
+      "topic": "K-Means Clustering",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Assign and update centroids iteratively",
+        "Elbow method and silhouette for K",
+        "K-Means++ initialization"
+      ]
+    },
+    {
+      "lesson_number": 72,
+      "module_number": 7,
+      "module_lesson_index": 3,
+      "module_lesson_count": 10,
+      "week": "Week 7",
+      "module_title": "Unsupervised Learning",
+      "module_description": "Clustering, dimensionality reduction, and pattern discovery",
+      "topic": "Hierarchical Clustering",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Agglomerative bottom-up merging",
+        "Linkage criteria (Ward, single, complete)",
+        "Reading dendrograms"
+      ]
+    },
+    {
+      "lesson_number": 73,
+      "module_number": 7,
+      "module_lesson_index": 4,
+      "module_lesson_count": 10,
+      "week": "Week 7",
+      "module_title": "Unsupervised Learning",
+      "module_description": "Clustering, dimensionality reduction, and pattern discovery",
+      "topic": "DBSCAN",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Density-based core, border, noise points",
+        "Finds arbitrary shapes and outliers",
+        "Tuning eps and min_samples"
+      ]
+    },
+    {
+      "lesson_number": 74,
+      "module_number": 7,
+      "module_lesson_index": 5,
+      "module_lesson_count": 10,
+      "week": "Week 7",
+      "module_title": "Unsupervised Learning",
+      "module_description": "Clustering, dimensionality reduction, and pattern discovery",
+      "topic": "Fuzzy C-Means",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Soft membership degrees per cluster",
+        "When data belongs to overlapping groups",
+        "Contrasting hard vs fuzzy clustering"
+      ]
+    },
+    {
+      "lesson_number": 75,
+      "module_number": 7,
+      "module_lesson_index": 6,
+      "module_lesson_count": 10,
+      "week": "Week 7",
+      "module_title": "Unsupervised Learning",
+      "module_description": "Clustering, dimensionality reduction, and pattern discovery",
+      "topic": "Gaussian Mixture Models",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Probabilistic elliptical clusters",
+        "EM algorithm (E-step and M-step)",
+        "Choosing components with BIC/AIC"
+      ]
+    },
+    {
+      "lesson_number": 76,
+      "module_number": 7,
+      "module_lesson_index": 7,
+      "module_lesson_count": 10,
+      "week": "Week 7",
+      "module_title": "Unsupervised Learning",
+      "module_description": "Clustering, dimensionality reduction, and pattern discovery",
+      "topic": "Principal Component Analysis (PCA)",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Projecting onto max-variance orthogonal axes",
+        "Explained variance ratio curve",
+        "Speeding up ML and noise reduction"
+      ]
+    },
+    {
+      "lesson_number": 77,
+      "module_number": 7,
+      "module_lesson_index": 8,
+      "module_lesson_count": 10,
+      "week": "Week 7",
+      "module_title": "Unsupervised Learning",
+      "module_description": "Clustering, dimensionality reduction, and pattern discovery",
+      "topic": "t-SNE",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Nonlinear neighborhood embedding for 2D/3D viz",
+        "Role of perplexity parameter",
+        "Do not over-interpret global distances"
+      ]
+    },
+    {
+      "lesson_number": 78,
+      "module_number": 7,
+      "module_lesson_index": 9,
+      "module_lesson_count": 10,
+      "week": "Week 7",
+      "module_title": "Unsupervised Learning",
+      "module_description": "Clustering, dimensionality reduction, and pattern discovery",
+      "topic": "UMAP",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Fast manifold learning preserving local + global structure",
+        "Comparing UMAP vs t-SNE vs PCA",
+        "Visualizing high-dim embeddings"
+      ]
+    },
+    {
+      "lesson_number": 79,
+      "module_number": 7,
+      "module_lesson_index": 10,
+      "module_lesson_count": 10,
+      "week": "Week 7",
+      "module_title": "Unsupervised Learning",
+      "module_description": "Clustering, dimensionality reduction, and pattern discovery",
+      "topic": "Association Rule Mining",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Market basket analysis with Apriori",
+        "Support, confidence, and lift metrics",
+        "Retail cross-sell recommendations"
+      ]
+    },
+    {
+      "lesson_number": 80,
+      "module_number": 8,
+      "module_lesson_index": 1,
+      "module_lesson_count": 12,
+      "week": "Week 8",
+      "module_title": "Model Optimization and Evaluation",
+      "module_description": "Generalization, validation, tuning, and ensemble mastery",
+      "topic": "Bias-Variance Trade-off",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Sources of prediction error",
+        "Balancing simplicity vs flexibility",
+        "Diagnostic learning curves"
+      ]
+    },
+    {
+      "lesson_number": 81,
+      "module_number": 8,
+      "module_lesson_index": 2,
+      "module_lesson_count": 12,
+      "week": "Week 8",
+      "module_title": "Model Optimization and Evaluation",
+      "module_description": "Generalization, validation, tuning, and ensemble mastery",
+      "topic": "Overfitting and Underfitting",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Train vs validation gap signatures",
+        "Fixes for high bias vs high variance",
+        "Early stopping and regularization"
+      ]
+    },
+    {
+      "lesson_number": 82,
+      "module_number": 8,
+      "module_lesson_index": 3,
+      "module_lesson_count": 12,
+      "week": "Week 8",
+      "module_title": "Model Optimization and Evaluation",
+      "module_description": "Generalization, validation, tuning, and ensemble mastery",
+      "topic": "Cross-Validation",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Why a single split can be noisy",
+        "Reliable generalization estimates",
+        "Stratified and Group CV variants"
+      ]
+    },
+    {
+      "lesson_number": 83,
+      "module_number": 8,
+      "module_lesson_index": 4,
+      "module_lesson_count": 12,
+      "week": "Week 8",
+      "module_title": "Model Optimization and Evaluation",
+      "module_description": "Generalization, validation, tuning, and ensemble mastery",
+      "topic": "K-Fold Validation",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Splitting into K rotating validation folds",
+        "Averaging scores and std deviation",
+        "Choosing K=5 or K=10"
+      ]
+    },
+    {
+      "lesson_number": 84,
+      "module_number": 8,
+      "module_lesson_index": 5,
+      "module_lesson_count": 12,
+      "week": "Week 8",
+      "module_title": "Model Optimization and Evaluation",
+      "module_description": "Generalization, validation, tuning, and ensemble mastery",
+      "topic": "Hyperparameter Optimization",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Model parameters vs hyperparameters",
+        "Avoiding validation-set overfitting",
+        "Structured search strategy"
+      ]
+    },
+    {
+      "lesson_number": 85,
+      "module_number": 8,
+      "module_lesson_index": 6,
+      "module_lesson_count": 12,
+      "week": "Week 8",
+      "module_title": "Model Optimization and Evaluation",
+      "module_description": "Generalization, validation, tuning, and ensemble mastery",
+      "topic": "Grid Search",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Exhaustive Cartesian search over params",
+        "Pros, cost, and GridSearchCV usage",
+        "Best for small parameter grids"
+      ]
+    },
+    {
+      "lesson_number": 86,
+      "module_number": 8,
+      "module_lesson_index": 7,
+      "module_lesson_count": 12,
+      "week": "Week 8",
+      "module_title": "Model Optimization and Evaluation",
+      "module_description": "Generalization, validation, tuning, and ensemble mastery",
+      "topic": "Random Search",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Random sampling over distributions",
+        "Often finds better params faster than grid",
+        "Setting budget n_iter"
+      ]
+    },
+    {
+      "lesson_number": 87,
+      "module_number": 8,
+      "module_lesson_index": 8,
+      "module_lesson_count": 12,
+      "week": "Week 8",
+      "module_title": "Model Optimization and Evaluation",
+      "module_description": "Generalization, validation, tuning, and ensemble mastery",
+      "topic": "Bayesian Optimization",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Surrogate model + acquisition function",
+        "Guided search using past trials",
+        "Using Optuna efficiently"
+      ]
+    },
+    {
+      "lesson_number": 88,
+      "module_number": 8,
+      "module_lesson_index": 9,
+      "module_lesson_count": 12,
+      "week": "Week 8",
+      "module_title": "Model Optimization and Evaluation",
+      "module_description": "Generalization, validation, tuning, and ensemble mastery",
+      "topic": "Feature Importance",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Impurity vs permutation importance",
+        "Avoiding high-cardinality bias",
+        "Dropping noisy features safely"
+      ]
+    },
+    {
+      "lesson_number": 89,
+      "module_number": 8,
+      "module_lesson_index": 10,
+      "module_lesson_count": 12,
+      "week": "Week 8",
+      "module_title": "Model Optimization and Evaluation",
+      "module_description": "Generalization, validation, tuning, and ensemble mastery",
+      "topic": "Model Selection",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": false,
+      "has_math": false,
+      "learning_objectives": [
+        "Accuracy vs latency, interpretability, cost",
+        "Simple baselines first principle",
+        "Holdout test check before launch"
+      ]
+    },
+    {
+      "lesson_number": 90,
+      "module_number": 8,
+      "module_lesson_index": 11,
+      "module_lesson_count": 12,
+      "week": "Week 8",
+      "module_title": "Model Optimization and Evaluation",
+      "module_description": "Generalization, validation, tuning, and ensemble mastery",
+      "topic": "Ensemble Learning",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Wisdom of diverse models",
+        "Voting, averaging, and stacking",
+        "Reducing error and variance"
+      ]
+    },
+    {
+      "lesson_number": 91,
+      "module_number": 8,
+      "module_lesson_index": 12,
+      "module_lesson_count": 12,
+      "week": "Week 8",
+      "module_title": "Model Optimization and Evaluation",
+      "module_description": "Generalization, validation, tuning, and ensemble mastery",
+      "topic": "Bagging and Boosting",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Parallel independent trees (bagging)",
+        "Sequential residual learners (boosting)",
+        "Choosing Random Forest vs XGBoost"
+      ]
+    },
+    {
+      "lesson_number": 92,
+      "module_number": 9,
+      "module_lesson_index": 1,
+      "module_lesson_count": 10,
+      "week": "Week 9",
+      "module_title": "Introduction to Deep Learning",
+      "module_description": "Neural network building blocks from Perceptron to training",
+      "topic": "Biological vs Artificial Neural Networks",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": false,
+      "has_math": false,
+      "learning_objectives": [
+        "Inspiration from neurons and synapses",
+        "Key differences from human brains",
+        "Why math layers still work so well"
+      ]
+    },
+    {
+      "lesson_number": 93,
+      "module_number": 9,
+      "module_lesson_index": 2,
+      "module_lesson_count": 10,
+      "week": "Week 9",
+      "module_title": "Introduction to Deep Learning",
+      "module_description": "Neural network building blocks from Perceptron to training",
+      "topic": "Perceptron",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Weighted sum + bias + step activation",
+        "Linear separability limit (XOR problem)",
+        "Perceptron learning rule"
+      ]
+    },
+    {
+      "lesson_number": 94,
+      "module_number": 9,
+      "module_lesson_index": 3,
+      "module_lesson_count": 10,
+      "week": "Week 9",
+      "module_title": "Introduction to Deep Learning",
+      "module_description": "Neural network building blocks from Perceptron to training",
+      "topic": "Multilayer Perceptron (MLP)",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Input, hidden, and output dense layers",
+        "Why depth solves nonlinear problems",
+        "Universal approximation intuition"
+      ]
+    },
+    {
+      "lesson_number": 95,
+      "module_number": 9,
+      "module_lesson_index": 4,
+      "module_lesson_count": 10,
+      "week": "Week 9",
+      "module_title": "Introduction to Deep Learning",
+      "module_description": "Neural network building blocks from Perceptron to training",
+      "topic": "Activation Functions",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "ReLU, Leaky ReLU, Sigmoid, Tanh, Softmax",
+        "Vanishing gradient risk",
+        "Choosing hidden vs output activations"
+      ]
+    },
+    {
+      "lesson_number": 96,
+      "module_number": 9,
+      "module_lesson_index": 5,
+      "module_lesson_count": 10,
+      "week": "Week 9",
+      "module_title": "Introduction to Deep Learning",
+      "module_description": "Neural network building blocks from Perceptron to training",
+      "topic": "Forward Propagation",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Passing inputs layer by layer",
+        "Matrix multiply + bias + activation",
+        "Producing predictions and loss"
+      ]
+    },
+    {
+      "lesson_number": 97,
+      "module_number": 9,
+      "module_lesson_index": 6,
+      "module_lesson_count": 10,
+      "week": "Week 9",
+      "module_title": "Introduction to Deep Learning",
+      "module_description": "Neural network building blocks from Perceptron to training",
+      "topic": "Backpropagation",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Chain rule flowing gradients backward",
+        "Computing weight sensitivities efficiently",
+        "Why autograd makes DL practical"
+      ]
+    },
+    {
+      "lesson_number": 98,
+      "module_number": 9,
+      "module_lesson_index": 7,
+      "module_lesson_count": 10,
+      "week": "Week 9",
+      "module_title": "Introduction to Deep Learning",
+      "module_description": "Neural network building blocks from Perceptron to training",
+      "topic": "Gradient Descent",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Batch, Stochastic, and Mini-batch GD",
+        "Learning rate too high vs too low",
+        "Visualizing loss landscapes"
+      ]
+    },
+    {
+      "lesson_number": 99,
+      "module_number": 9,
+      "module_lesson_index": 8,
+      "module_lesson_count": 10,
+      "week": "Week 9",
+      "module_title": "Introduction to Deep Learning",
+      "module_description": "Neural network building blocks from Perceptron to training",
+      "topic": "Loss Functions",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "MSE/Huber for regression",
+        "Binary and Categorical Cross-Entropy",
+        "Matching loss to task and output"
+      ]
+    },
+    {
+      "lesson_number": 100,
+      "module_number": 9,
+      "module_lesson_index": 9,
+      "module_lesson_count": 10,
+      "week": "Week 9",
+      "module_title": "Introduction to Deep Learning",
+      "module_description": "Neural network building blocks from Perceptron to training",
+      "topic": "Optimizers: SGD, Adam and RMSprop",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Momentum in SGD",
+        "Adaptive learning rates in RMSprop",
+        "Why Adam is the strong default"
+      ]
+    },
+    {
+      "lesson_number": 101,
+      "module_number": 9,
+      "module_lesson_index": 10,
+      "module_lesson_count": 10,
+      "week": "Week 9",
+      "module_title": "Introduction to Deep Learning",
+      "module_description": "Neural network building blocks from Perceptron to training",
+      "topic": "Regularization and Dropout",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "L2 weight decay and early stopping",
+        "How Dropout prevents co-adaptation",
+        "BatchNorm synergy during training"
+      ]
+    },
+    {
+      "lesson_number": 102,
+      "module_number": 10,
+      "module_lesson_index": 1,
+      "module_lesson_count": 11,
+      "week": "Week 10",
+      "module_title": "Advanced Deep Learning",
+      "module_description": "Modern architectures for vision, sequences, and transformers",
+      "topic": "Convolutional Neural Networks (CNN)",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Filters, stride, padding, and pooling",
+        "Hierarchical edge-to-object features",
+        "Why CNNs beat MLPs on images"
+      ]
+    },
+    {
+      "lesson_number": 103,
+      "module_number": 10,
+      "module_lesson_index": 2,
+      "module_lesson_count": 11,
+      "week": "Week 10",
+      "module_title": "Advanced Deep Learning",
+      "module_description": "Modern architectures for vision, sequences, and transformers",
+      "topic": "Recurrent Neural Networks (RNN)",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Hidden state passing through time steps",
+        "Sequence modeling applications",
+        "Vanishing gradient on long sequences"
+      ]
+    },
+    {
+      "lesson_number": 104,
+      "module_number": 10,
+      "module_lesson_index": 3,
+      "module_lesson_count": 11,
+      "week": "Week 10",
+      "module_title": "Advanced Deep Learning",
+      "module_description": "Modern architectures for vision, sequences, and transformers",
+      "topic": "LSTM and GRU",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Forget, input, and output gates",
+        "Solving long-term memory loss",
+        "Simpler faster GRU alternative"
+      ]
+    },
+    {
+      "lesson_number": 105,
+      "module_number": 10,
+      "module_lesson_index": 4,
+      "module_lesson_count": 11,
+      "week": "Week 10",
+      "module_title": "Advanced Deep Learning",
+      "module_description": "Modern architectures for vision, sequences, and transformers",
+      "topic": "Autoencoders",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Encoder-bottleneck-decoder structure",
+        "Reconstruction loss objective",
+        "Denoising and anomaly detection uses"
+      ]
+    },
+    {
+      "lesson_number": 106,
+      "module_number": 10,
+      "module_lesson_index": 5,
+      "module_lesson_count": 11,
+      "week": "Week 10",
+      "module_title": "Advanced Deep Learning",
+      "module_description": "Modern architectures for vision, sequences, and transformers",
+      "topic": "Transfer Learning",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Reusing pretrained ImageNet/LLM backbones",
+        "Feature extraction vs fine-tuning",
+        "Strong accuracy with tiny datasets"
+      ]
+    },
+    {
+      "lesson_number": 107,
+      "module_number": 10,
+      "module_lesson_index": 6,
+      "module_lesson_count": 11,
+      "week": "Week 10",
+      "module_title": "Advanced Deep Learning",
+      "module_description": "Modern architectures for vision, sequences, and transformers",
+      "topic": "ResNet",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Skip/residual connections solving degradation",
+        "Training 50+ to 152+ layer networks",
+        "Iconic vision backbone"
+      ]
+    },
+    {
+      "lesson_number": 108,
+      "module_number": 10,
+      "module_lesson_index": 7,
+      "module_lesson_count": 11,
+      "week": "Week 10",
+      "module_title": "Advanced Deep Learning",
+      "module_description": "Modern architectures for vision, sequences, and transformers",
+      "topic": "VGG",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Uniform stacked 3x3 convolution blocks",
+        "Simple, influential architecture",
+        "High parameter count trade-off"
+      ]
+    },
+    {
+      "lesson_number": 109,
+      "module_number": 10,
+      "module_lesson_index": 8,
+      "module_lesson_count": 11,
+      "week": "Week 10",
+      "module_title": "Advanced Deep Learning",
+      "module_description": "Modern architectures for vision, sequences, and transformers",
+      "topic": "EfficientNet",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Compound scaling of depth, width, resolution",
+        "High accuracy per FLOP",
+        "Great for mobile and edge deployment"
+      ]
+    },
+    {
+      "lesson_number": 110,
+      "module_number": 10,
+      "module_lesson_index": 9,
+      "module_lesson_count": 11,
+      "week": "Week 10",
+      "module_title": "Advanced Deep Learning",
+      "module_description": "Modern architectures for vision, sequences, and transformers",
+      "topic": "Attention Mechanisms",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Query, Key, Value weighted focus",
+        "Solving sequence bottleneck problem",
+        "Interpreting attention weights"
+      ]
+    },
+    {
+      "lesson_number": 111,
+      "module_number": 10,
+      "module_lesson_index": 10,
+      "module_lesson_count": 11,
+      "week": "Week 10",
+      "module_title": "Advanced Deep Learning",
+      "module_description": "Modern architectures for vision, sequences, and transformers",
+      "topic": "Transformers",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Self-attention and positional encoding",
+        "Parallel training replacing recurrence",
+        "Encoder, decoder, and LLM foundations"
+      ]
+    },
+    {
+      "lesson_number": 112,
+      "module_number": 10,
+      "module_lesson_index": 11,
+      "module_lesson_count": 11,
+      "week": "Week 10",
+      "module_title": "Advanced Deep Learning",
+      "module_description": "Modern architectures for vision, sequences, and transformers",
+      "topic": "Introduction to Vision Transformers",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Splitting images into patch tokens",
+        "Self-attention across visual patches",
+        "When ViT beats CNNs (large data)"
+      ]
+    },
+    {
+      "lesson_number": 113,
+      "module_number": 11,
+      "module_lesson_index": 1,
+      "module_lesson_count": 10,
+      "week": "Week 11",
+      "module_title": "Advanced ML Applications",
+      "module_description": "Real-world AI systems, generative AI, XAI, and deployment",
+      "topic": "Natural Language Processing",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Tokenization, embeddings, and semantics",
+        "Classic pipelines vs pretrained LLMs",
+        "Core NLP tasks overview"
+      ]
+    },
+    {
+      "lesson_number": 114,
+      "module_number": 11,
+      "module_lesson_index": 2,
+      "module_lesson_count": 10,
+      "week": "Week 11",
+      "module_title": "Advanced ML Applications",
+      "module_description": "Real-world AI systems, generative AI, XAI, and deployment",
+      "topic": "Sentiment Analysis",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Positive, neutral, negative polarity",
+        "TF-IDF vs Transformer classifiers",
+        "Handling sarcasm and negation"
+      ]
+    },
+    {
+      "lesson_number": 115,
+      "module_number": 11,
+      "module_lesson_index": 3,
+      "module_lesson_count": 10,
+      "week": "Week 11",
+      "module_title": "Advanced ML Applications",
+      "module_description": "Real-world AI systems, generative AI, XAI, and deployment",
+      "topic": "Text Classification",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Topic tagging, intent, and routing",
+        "Evaluation with macro F1",
+        "Using Hugging Face pipelines"
+      ]
+    },
+    {
+      "lesson_number": 116,
+      "module_number": 11,
+      "module_lesson_index": 4,
+      "module_lesson_count": 10,
+      "week": "Week 11",
+      "module_title": "Advanced ML Applications",
+      "module_description": "Real-world AI systems, generative AI, XAI, and deployment",
+      "topic": "Recommendation Systems",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Content-based vs collaborative filtering",
+        "Matrix factorization and cold start",
+        "Precision@K and ranking metrics"
+      ]
+    },
+    {
+      "lesson_number": 117,
+      "module_number": 11,
+      "module_lesson_index": 5,
+      "module_lesson_count": 10,
+      "week": "Week 11",
+      "module_title": "Advanced ML Applications",
+      "module_description": "Real-world AI systems, generative AI, XAI, and deployment",
+      "topic": "Anomaly Detection",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Isolation Forest, One-Class SVM, Autoencoders",
+        "Extreme imbalance handling",
+        "Fraud and server monitoring examples"
+      ]
+    },
+    {
+      "lesson_number": 118,
+      "module_number": 11,
+      "module_lesson_index": 6,
+      "module_lesson_count": 10,
+      "week": "Week 11",
+      "module_title": "Advanced ML Applications",
+      "module_description": "Real-world AI systems, generative AI, XAI, and deployment",
+      "topic": "Time Series Forecasting",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Trend, seasonality, stationarity",
+        "ARIMA, Prophet, and ML lag features",
+        "Walk-forward validation"
+      ]
+    },
+    {
+      "lesson_number": 119,
+      "module_number": 11,
+      "module_lesson_index": 7,
+      "module_lesson_count": 10,
+      "week": "Week 11",
+      "module_title": "Advanced ML Applications",
+      "module_description": "Real-world AI systems, generative AI, XAI, and deployment",
+      "topic": "Generative AI Fundamentals",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": false,
+      "has_math": false,
+      "learning_objectives": [
+        "Discriminative vs generative models",
+        "LLMs, diffusion models, and RAG",
+        "Prompting and hallucination limits"
+      ]
+    },
+    {
+      "lesson_number": 120,
+      "module_number": 11,
+      "module_lesson_index": 8,
+      "module_lesson_count": 10,
+      "week": "Week 11",
+      "module_title": "Advanced ML Applications",
+      "module_description": "Real-world AI systems, generative AI, XAI, and deployment",
+      "topic": "Explainable AI (SHAP and LIME)",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Global vs local model explanations",
+        "SHAP Shapley values vs LIME surrogates",
+        "Building stakeholder trust"
+      ]
+    },
+    {
+      "lesson_number": 121,
+      "module_number": 11,
+      "module_lesson_index": 9,
+      "module_lesson_count": 10,
+      "week": "Week 11",
+      "module_title": "Advanced ML Applications",
+      "module_description": "Real-world AI systems, generative AI, XAI, and deployment",
+      "topic": "Model Deployment",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Saving artifacts and serving via FastAPI",
+        "Batch vs real-time inference",
+        "Monitoring data drift and latency"
+      ]
+    },
+    {
+      "lesson_number": 122,
+      "module_number": 11,
+      "module_lesson_index": 10,
+      "module_lesson_count": 10,
+      "week": "Week 11",
+      "module_title": "Advanced ML Applications",
+      "module_description": "Real-world AI systems, generative AI, XAI, and deployment",
+      "topic": "ML Ethics and Responsible AI",
+      "kind": "lesson",
+      "section": "",
+      "ml_techniques": "",
+      "has_code": false,
+      "has_math": false,
+      "learning_objectives": [
+        "Bias, fairness, and privacy risks",
+        "Human-in-the-loop safeguards",
+        "Transparency and accountability"
+      ]
+    },
+    {
+      "lesson_number": 123,
+      "module_number": 12,
+      "module_lesson_index": 1,
+      "module_lesson_count": 8,
+      "week": "Week 12",
+      "module_title": "Practical Projects",
+      "module_description": "End-to-end portfolio projects combining every ML skill",
+      "topic": "House Price Prediction",
+      "kind": "project",
+      "section": "Regression",
+      "ml_techniques": "Regression",
+      "has_code": true,
+      "has_math": true,
+      "learning_objectives": [
+        "Feature engineering on housing data",
+        "Compare Linear, Ridge, Random Forest, XGBoost",
+        "Evaluate with RMSE and R²"
+      ]
+    },
+    {
+      "lesson_number": 124,
+      "module_number": 12,
+      "module_lesson_index": 2,
+      "module_lesson_count": 8,
+      "week": "Week 12",
+      "module_title": "Practical Projects",
+      "module_description": "End-to-end portfolio projects combining every ML skill",
+      "topic": "Email Spam Detection",
+      "kind": "project",
+      "section": "Naive Bayes",
+      "ml_techniques": "Naive Bayes",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Text cleaning and TF-IDF vectorization",
+        "Train Multinomial Naive Bayes classifier",
+        "Tune Precision vs Recall threshold"
+      ]
+    },
+    {
+      "lesson_number": 125,
+      "module_number": 12,
+      "module_lesson_index": 3,
+      "module_lesson_count": 8,
+      "week": "Week 12",
+      "module_title": "Practical Projects",
+      "module_description": "End-to-end portfolio projects combining every ML skill",
+      "topic": "Customer Segmentation",
+      "kind": "project",
+      "section": "K-Means",
+      "ml_techniques": "K-Means",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "RFM features and StandardScaler",
+        "Find optimal K with Elbow and Silhouette",
+        "Profile segments for marketing"
+      ]
+    },
+    {
+      "lesson_number": 126,
+      "module_number": 12,
+      "module_lesson_index": 4,
+      "module_lesson_count": 8,
+      "week": "Week 12",
+      "module_title": "Practical Projects",
+      "module_description": "End-to-end portfolio projects combining every ML skill",
+      "topic": "Disease Prediction",
+      "kind": "project",
+      "section": "Classification",
+      "ml_techniques": "Classification",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Handle imbalance and leak-free scaling",
+        "Compare Logistic, RF, SVM, XGBoost",
+        "Prioritize Recall and ROC-AUC"
+      ]
+    },
+    {
+      "lesson_number": 127,
+      "module_number": 12,
+      "module_lesson_index": 5,
+      "module_lesson_count": 8,
+      "week": "Week 12",
+      "module_title": "Practical Projects",
+      "module_description": "End-to-end portfolio projects combining every ML skill",
+      "topic": "Handwritten Digit Recognition",
+      "kind": "project",
+      "section": "CNN",
+      "ml_techniques": "CNN",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Load and normalize MNIST images",
+        "Build 2D Conv-Pool-Dense CNN",
+        "Inspect confusion matrix errors"
+      ]
+    },
+    {
+      "lesson_number": 128,
+      "module_number": 12,
+      "module_lesson_index": 6,
+      "module_lesson_count": 8,
+      "week": "Week 12",
+      "module_title": "Practical Projects",
+      "module_description": "End-to-end portfolio projects combining every ML skill",
+      "topic": "Sentiment Analysis",
+      "kind": "project",
+      "section": "NLP",
+      "ml_techniques": "NLP",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Clean movie/product review dataset",
+        "Baseline TF-IDF vs Transformer model",
+        "Test edge cases like negation"
+      ]
+    },
+    {
+      "lesson_number": 129,
+      "module_number": 12,
+      "module_lesson_index": 7,
+      "module_lesson_count": 8,
+      "week": "Week 12",
+      "module_title": "Practical Projects",
+      "module_description": "End-to-end portfolio projects combining every ML skill",
+      "topic": "Plant Disease Detection",
+      "kind": "project",
+      "section": "CNN / Transfer Learning",
+      "ml_techniques": "CNN / Transfer Learning",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Data augmentation for leaf images",
+        "Fine-tune EfficientNet or ResNet backbone",
+        "Export model for mobile inference"
+      ]
+    },
+    {
+      "lesson_number": 130,
+      "module_number": 12,
+      "module_lesson_index": 8,
+      "module_lesson_count": 8,
+      "week": "Week 12",
+      "module_title": "Practical Projects",
+      "module_description": "End-to-end portfolio projects combining every ML skill",
+      "topic": "Satellite Image Change Detection",
+      "kind": "project",
+      "section": "ML / Deep Learning",
+      "ml_techniques": "ML / Deep Learning",
+      "has_code": true,
+      "has_math": false,
+      "learning_objectives": [
+        "Align before/after multispectral tiles",
+        "Pixel differencing, U-Net, or Siamese CNN",
+        "Measure IoU and F1 on change masks"
+      ]
+    }
+  ]
+}

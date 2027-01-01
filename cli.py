@@ -44,10 +44,10 @@ def cmd_calendar(args: argparse.Namespace) -> None:
     table.add_column("Date", style="cyan")
     table.add_column("Day")
     table.add_column("Format", style="green")
-    table.add_column("Publish (UTC)")
+    table.add_column("Publish (IST)")
     table.add_column("Topic")
     for e in entries:
-        table.add_row(e["date"], e["weekday"], e["format"].upper(), e["publish_at_utc"], e["topic"])
+        table.add_row(e["date"], e["weekday"], e["format"].upper(), e.get("publish_at_ist") or e["publish_at_utc"], e["topic"])
     console.print(table)
     console.print(f"[dim]Saved calendar to: {path}[/dim]")
 
@@ -193,6 +193,186 @@ def cmd_comments(args: argparse.Namespace) -> None:
     console.print(f"[green]Fetched {len(comments)} comments[/green] → {out}")
 
 
+def cmd_course_status(args: argparse.Namespace) -> None:
+    from src.course_manager import course_progress_summary
+
+    load_config()
+    summary = course_progress_summary(module_filter=args.module)
+    table = Table(title=f"{summary['course_title']} — Progress")
+    table.add_column("Mod", style="cyan", width=4)
+    table.add_column("Week", style="magenta", width=8)
+    table.add_column("Module Title")
+    table.add_column("Lessons", justify="right", width=7)
+    table.add_column("Long Done", style="green", justify="right", width=9)
+    table.add_column("Short Done", style="yellow", justify="right", width=10)
+    for r in summary["modules"]:
+        table.add_row(
+            str(r["module_number"]),
+            r["week"],
+            r["title"],
+            str(r["total"]),
+            f"{r['long_done']}/{r['total']}",
+            f"{r['short_done']}/{r['total']}",
+        )
+    console.print(table)
+    console.print(
+        f"[bold]Totals:[/bold] {summary['total_lessons']} lessons | "
+        f"Long published: [green]{summary['long_published']}[/green] | "
+        f"Short published: [yellow]{summary['short_published']}[/yellow]"
+    )
+    if summary["next_long"]:
+        nl = summary["next_long"]
+        console.print(f"  Next Long:  #{nl['lesson_number']:02d} — {nl['topic']} (Module {nl['module_number']}, {nl['week']})")
+    if summary["next_short"]:
+        ns = summary["next_short"]
+        console.print(f"  Next Short: #{ns['lesson_number']:02d} — {ns['topic']} (Module {ns['module_number']}, {ns['week']})")
+
+
+def _resolve_course_lesson(lesson_arg: int | None, module_arg: int | None, fmt: str, remote_titles: list[str] | None = None):
+    from src.course_manager import get_lesson, get_next_lesson
+
+    if lesson_arg is not None:
+        return get_lesson(lesson_arg)
+    return get_next_lesson(video_format=fmt, module_number=module_arg, remote_titles=remote_titles)
+
+
+def cmd_course_build(args: argparse.Namespace) -> None:
+    from src.course_manager import generate_course_script, mark_lesson_built
+
+    cfg = load_config()
+    lesson = _resolve_course_lesson(args.lesson, args.module, args.format)
+    if not lesson:
+        console.print("[green]All lessons in the selected scope are already completed![/green]")
+        return
+
+    script = generate_course_script(lesson, cfg, video_format=args.format, backend=args.backend)
+    script_path = save_script_to_stage(script, stage="drafts")
+    console.print(f"[cyan]Building ML {args.format.upper()}[/cyan]: {script['title']} (backend={script['backend']})")
+    meta = build_video(script, cfg, use_stock=args.use_stock)
+    if script_path.exists() and script_path.parent.name == "drafts":
+        move_queue_item(script_path, "ready")
+    mark_lesson_built(lesson["lesson_number"], args.format, str(OUTPUT_DIR / meta["id"]))
+
+    console.print("[bold green]Tutorial build complete![/bold green]")
+    console.print(f"  Lesson:     #{lesson['lesson_number']:02d} (Module {lesson['module_number']}, {lesson['week']})")
+    console.print(f"  Video:      {meta['video_path']}")
+    console.print(f"  Thumbnail:  {meta['thumbnail_path']}")
+    console.print(f"  Captions:   {meta['captions_srt_path']}")
+    console.print(f"  Duration:   {meta['duration_sec']}s ({meta['resolution']})")
+    console.print(f"  TTS / Vis:  {', '.join(meta['tts_engines'])} / {', '.join(meta['visual_modes'])}")
+
+
+def cmd_course_run(args: argparse.Namespace) -> None:
+    from src.course_manager import (
+        LONG_PLAYLIST_TITLE,
+        SHORT_PLAYLIST_TITLE,
+        generate_course_script,
+        load_state,
+        mark_lesson_published,
+    )
+    from src.youtube_manager import fetch_recent_titles, get_or_create_playlist, upload_video
+
+    cfg = load_config()
+    recent_titles: list[str] = []
+    try:
+        recent_titles = fetch_recent_titles(max_results=50)
+    except Exception as exc:
+        console.print(f"[dim]Note: could not check recent YouTube titles ({exc})[/dim]")
+
+    lesson = _resolve_course_lesson(args.lesson, args.module, args.format, remote_titles=recent_titles)
+    if not lesson:
+        console.print("[green]All lessons in the 12-week ML course are already published for this format![/green]")
+        return
+
+    script = generate_course_script(lesson, cfg, video_format=args.format, backend=args.backend)
+    script_path = save_script_to_stage(script, stage="drafts")
+    console.print(f"[cyan]Building ML {args.format.upper()}[/cyan]: {script['title']} (backend={script['backend']})")
+    meta = build_video(script, cfg, use_stock=args.use_stock)
+    if script_path.exists() and script_path.parent.name == "drafts":
+        script_path = move_queue_item(script_path, "ready")
+
+    playlist_id = args.playlist_id
+    if not playlist_id and not args.no_playlist:
+        state = load_state()
+        playlist_id = state.get("playlists", {}).get(args.format)
+        if not playlist_id:
+            pl_title = LONG_PLAYLIST_TITLE if args.format == "long" else SHORT_PLAYLIST_TITLE
+            pl_desc = (
+                "Complete 12-week Machine Learning study tutorial series by DigitalAIAcademy — "
+                "covering AI/ML foundations, Python, Math & Stats, Preprocessing, Regression, Classification, "
+                "Unsupervised Learning, Optimization, Deep Learning, Transformers, Advanced Apps, and 8 Practical Projects."
+            )
+            try:
+                playlist_id = get_or_create_playlist(pl_title, pl_desc, privacy_status="public")
+            except Exception as exc:
+                console.print(f"[yellow]Note: playlist setup skipped ({exc})[/yellow]")
+
+    console.print(f"[bold green]Build complete![/bold green] Uploading as [yellow]{args.privacy}[/yellow]...")
+    meta_path = OUTPUT_DIR / meta["id"] / "metadata.json"
+    res = upload_video(
+        metadata_path=meta_path,
+        privacy_status=args.privacy,
+        publish_at_utc=args.publish_at,
+        playlist_id=playlist_id,
+    )
+    if script_path.exists() and script_path.parent.name == "ready":
+        move_queue_item(script_path, "published")
+    mark_lesson_published(
+        lesson_number=lesson["lesson_number"],
+        video_format=args.format,
+        video_id=res["video_id"],
+        url=res["url"],
+        title=script["title"],
+        playlist_id=playlist_id,
+    )
+    console.print(f"[bold green]Published Lesson #{lesson['lesson_number']:02d}:[/bold green] {res['url']} (privacy={res['privacy']})")
+
+
+def cmd_course_batch(args: argparse.Namespace) -> None:
+    from src.course_manager import generate_course_script, mark_lesson_built
+
+    cfg = load_config()
+    built_nums: set[int] = set()
+    for i in range(args.count):
+        if args.upload:
+            ns = argparse.Namespace(
+                lesson=None,
+                module=args.module,
+                format=args.format,
+                backend=args.backend,
+                privacy=args.privacy,
+                publish_at=None,
+                playlist_id=None,
+                no_playlist=args.no_playlist,
+                use_stock=args.use_stock,
+            )
+            cmd_course_run(ns)
+        else:
+            from src.course_manager import load_course
+
+            course = load_course()
+            target = None
+            for l in course["lessons"]:
+                if args.module is not None and int(l["module_number"]) != int(args.module):
+                    continue
+                if int(l["lesson_number"]) in built_nums:
+                    continue
+                target = l
+                break
+            if not target:
+                console.print("[green]No more lessons left in selected scope.[/green]")
+                break
+            built_nums.add(int(target["lesson_number"]))
+            console.rule(f"[cyan]Course Batch {i + 1}/{args.count} — Lesson #{target['lesson_number']:02d}[/cyan]")
+            script = generate_course_script(target, cfg, video_format=args.format, backend=args.backend)
+            sp = save_script_to_stage(script, stage="drafts")
+            meta = build_video(script, cfg, use_stock=args.use_stock)
+            if sp.exists() and sp.parent.name == "drafts":
+                move_queue_item(sp, "ready")
+            mark_lesson_built(target["lesson_number"], args.format, str(OUTPUT_DIR / meta["id"]))
+            console.print(f"[green]Built:[/green] {meta['video_path']} ({meta['duration_sec']}s)")
+
+
 def cmd_status(_args: argparse.Namespace) -> None:
     load_config()
     st = queue_status()
@@ -268,6 +448,41 @@ def build_parser() -> argparse.ArgumentParser:
     p_cm = sub.add_parser("comments", help="Fetch recent channel comments to queue/ideas/")
     p_cm.add_argument("--max", type=int, default=20)
     p_cm.set_defaults(func=cmd_comments)
+
+    p_cs = sub.add_parser("course-status", help="Show 12-week ML tutorial course progress")
+    p_cs.add_argument("--module", type=int, default=None, help="Filter to module 1-12")
+    p_cs.set_defaults(func=cmd_course_status)
+
+    p_cb = sub.add_parser("course-build", help="Build a 12-week ML tutorial lesson (no upload)")
+    p_cb.add_argument("--lesson", type=int, default=None, help="Specific lesson number (1-130)")
+    p_cb.add_argument("--module", type=int, default=None, help="Next lesson inside module (1-12)")
+    p_cb.add_argument("--format", choices=["long", "short"], default="long")
+    p_cb.add_argument("--backend", choices=["auto", "gemini", "ollama", "template"], default="auto")
+    p_cb.add_argument("--use-stock", action="store_true", help="Overlay Pexels stock footage instead of educational slides")
+    p_cb.set_defaults(func=cmd_course_build)
+
+    p_cr = sub.add_parser("course-run", help="Build and upload the next ML tutorial lesson to YouTube")
+    p_cr.add_argument("--lesson", type=int, default=None, help="Specific lesson number (1-130)")
+    p_cr.add_argument("--module", type=int, default=None, help="Next lesson inside module (1-12)")
+    p_cr.add_argument("--format", choices=["long", "short"], default="long")
+    p_cr.add_argument("--backend", choices=["auto", "gemini", "ollama", "template"], default="auto")
+    p_cr.add_argument("--privacy", choices=["private", "unlisted", "public"], default="public")
+    p_cr.add_argument("--publish-at", default=None, help="ISO UTC schedule e.g. 2027-01-01T14:00:00Z")
+    p_cr.add_argument("--playlist-id", default=None)
+    p_cr.add_argument("--no-playlist", action="store_true")
+    p_cr.add_argument("--use-stock", action="store_true")
+    p_cr.set_defaults(func=cmd_course_run)
+
+    p_cbt = sub.add_parser("course-batch", help="Batch-build (and optionally upload) multiple ML lessons")
+    p_cbt.add_argument("--count", type=int, default=3)
+    p_cbt.add_argument("--module", type=int, default=None, help="Limit to module 1-12")
+    p_cbt.add_argument("--format", choices=["long", "short"], default="long")
+    p_cbt.add_argument("--backend", choices=["auto", "gemini", "ollama", "template"], default="auto")
+    p_cbt.add_argument("--upload", action="store_true")
+    p_cbt.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private")
+    p_cbt.add_argument("--no-playlist", action="store_true")
+    p_cbt.add_argument("--use-stock", action="store_true")
+    p_cbt.set_defaults(func=cmd_course_batch)
 
     p_st = sub.add_parser("status", help="Show queue and output build status")
     p_st.set_defaults(func=cmd_status)

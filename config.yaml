@@ -82,8 +82,9 @@ sources:
   hacker_news_limit: 12
 
 schedule:
-  shorts_per_week: 4
-  longs_per_week: 2
-  short_days: ["Mon", "Wed", "Fri", "Sat"]
-  long_days: ["Tue", "Thu"]
+  timezone: "Asia/Kolkata"
+  shorts_per_week: 7
+  long_every_n_days: 2
+  short_publish_time_ist: "19:30" # 7:30 PM IST (14:00 UTC)
+  long_publish_time_ist: "20:30"  # 8:30 PM IST (15:00 UTC)
   publish_hour_utc: 14

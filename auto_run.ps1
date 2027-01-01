@@ -7,7 +7,7 @@ if (-not (Test-Path $LogDir)) {
     New-Item -ItemType Directory -Path $LogDir | Out-Null
 }
 $LogFile = Join-Path $LogDir "auto_publish.log"
-$Timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+$Timestamp = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') IST"
 
 "===== [$Timestamp] Starting automated Short build & public upload =====" | Out-File -FilePath $LogFile -Append -Encoding utf8
 

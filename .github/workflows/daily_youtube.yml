@@ -1,5 +1,8 @@
 name: Daily YouTube Auto-Publish (DigitalAIAcademy)
 
+env:
+  TZ: Asia/Kolkata
+
 on:
   schedule:
     # Shorts: EVERY day at 14:00 UTC (7:30 PM IST)
@@ -55,12 +58,12 @@ jobs:
             echo "should_run=true" >> "$GITHUB_OUTPUT"
             echo "format=short" >> "$GITHUB_OUTPUT"
           elif [ "$SCHEDULE_CRON" = "0 15 * * *" ]; then
-            EPOCH_DAY=$(( $(date -u +%s) / 86400 ))
-            if [ $(( EPOCH_DAY % 2 )) -eq 0 ]; then
+            IST_EPOCH_DAY=$(( ($(date -u +%s) + 19800) / 86400 ))
+            if [ $(( IST_EPOCH_DAY % 2 )) -eq 0 ]; then
               echo "should_run=true" >> "$GITHUB_OUTPUT"
               echo "format=long" >> "$GITHUB_OUTPUT"
             else
-              echo "Skipping long-form today (alternate-day schedule)."
+              echo "[$(date '+%Y-%m-%d %H:%M:%S IST')] Skipping long-form today (alternate-day IST schedule)."
               echo "should_run=false" >> "$GITHUB_OUTPUT"
               echo "format=long" >> "$GITHUB_OUTPUT"
             fi
@@ -122,7 +125,7 @@ jobs:
           INPUT_PRIVACY: ${{ github.event.inputs.privacy || 'public' }}
           INPUT_TOPIC: ${{ github.event.inputs.topic || '' }}
         run: |
-          echo "Running format=$RUN_FORMAT privacy=$INPUT_PRIVACY"
+          echo "[$(date '+%Y-%m-%d %H:%M:%S IST')] Running format=$RUN_FORMAT privacy=$INPUT_PRIVACY"
           if [ -n "$INPUT_TOPIC" ]; then
             python cli.py run --format "$RUN_FORMAT" --backend auto --privacy "$INPUT_PRIVACY" --topic "$INPUT_TOPIC"
           else

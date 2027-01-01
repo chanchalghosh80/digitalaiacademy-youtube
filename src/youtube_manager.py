@@ -188,6 +188,45 @@ def fetch_analytics(days: int = 28) -> dict[str, Any]:
     }
 
 
+def get_or_create_playlist(
+    title: str,
+    description: str = "",
+    privacy_status: str = "public",
+) -> str:
+    """Return existing playlist ID matching title, or create a new YouTube playlist."""
+    youtube = _youtube_client()
+    page_token = None
+    while True:
+        resp = youtube.playlists().list(
+            part="snippet",
+            mine=True,
+            maxResults=50,
+            pageToken=page_token,
+        ).execute()
+        for item in resp.get("items", []):
+            existing = (item.get("snippet", {}).get("title") or "").strip()
+            if existing.lower() == title.strip().lower():
+                return str(item["id"])
+        page_token = resp.get("nextPageToken")
+        if not page_token:
+            break
+
+    created = youtube.playlists().insert(
+        part="snippet,status",
+        body={
+            "snippet": {
+                "title": title[:150],
+                "description": description[:5000],
+            },
+            "status": {
+                "privacyStatus": privacy_status,
+            },
+        },
+    ).execute()
+    print(f"[youtube] Created playlist: {title} ({created['id']})")
+    return str(created["id"])
+
+
 def fetch_recent_titles(max_results: int = 50) -> list[str]:
     """Fetch recent uploaded video titles from the authenticated channel (2 quota units)."""
     youtube = _youtube_client()

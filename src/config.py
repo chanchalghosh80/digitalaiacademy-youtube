@@ -4,11 +4,19 @@ from __future__ import annotations
 
 import os
 import re
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 import yaml
 from dotenv import load_dotenv
+
+IST = timezone(timedelta(hours=5, minutes=30), name="IST")
+
+
+def now_ist() -> datetime:
+    """Return current datetime in Indian Standard Time (UTC+05:30)."""
+    return datetime.now(IST)
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT_DIR / "config.yaml"

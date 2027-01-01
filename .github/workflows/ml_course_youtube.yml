@@ -1,0 +1,171 @@
+name: 12-Week ML Tutorial Course (DigitalAIAcademy)
+
+env:
+  TZ: Asia/Kolkata
+
+on:
+  # Uncomment these schedule lines when ready to switch from news Shorts to the 12-Week ML Course
+  # (disable daily_youtube.yml first so you don't run both schedules at the same time):
+  # schedule:
+  #   - cron: '0 14 * * *'   # Daily 60s revision Short (7:30 PM IST)
+  #   - cron: '0 15 * * *'   # Alternate-day full tutorial Long (8:30 PM IST)
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "Tutorial format"
+        required: false
+        default: "long"
+        type: choice
+        options:
+          - long
+          - short
+      lesson:
+        description: "Specific lesson number 1-130 (blank = next unpublished)"
+        required: false
+        default: ""
+        type: string
+      module:
+        description: "Restrict to module 1-12 (blank = sequential across course)"
+        required: false
+        default: ""
+        type: string
+      privacy:
+        description: "YouTube privacy status"
+        required: false
+        default: "public"
+        type: choice
+        options:
+          - public
+          - unlisted
+          - private
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-ml-course
+  cancel-in-progress: false
+
+jobs:
+  publish-ml-lesson:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Determine format
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          INPUT_FORMAT: ${{ github.event.inputs.format }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            echo "format=${INPUT_FORMAT:-long}" >> "$GITHUB_OUTPUT"
+          elif [ "$SCHEDULE_CRON" = "0 14 * * *" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            echo "format=short" >> "$GITHUB_OUTPUT"
+          elif [ "$SCHEDULE_CRON" = "0 15 * * *" ]; then
+            IST_EPOCH_DAY=$(( ($(date -u +%s) + 19800) / 86400 ))
+            if [ $(( IST_EPOCH_DAY % 2 )) -eq 0 ]; then
+              echo "should_run=true" >> "$GITHUB_OUTPUT"
+              echo "format=long" >> "$GITHUB_OUTPUT"
+            else
+              echo "[$(date '+%Y-%m-%d %H:%M:%S IST')] Skipping long-form today (alternate-day IST schedule)."
+              echo "should_run=false" >> "$GITHUB_OUTPUT"
+              echo "format=long" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+      - name: Checkout repository
+        if: steps.plan.outputs.should_run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        if: steps.plan.outputs.should_run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install FFmpeg and fonts
+        if: steps.plan.outputs.should_run == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+
+      - name: Install Python dependencies
+        if: steps.plan.outputs.should_run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Write YouTube OAuth credentials from secrets
+        if: steps.plan.outputs.should_run == 'true'
+        env:
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          mkdir -p credentials
+          if [ -z "$YOUTUBE_CLIENT_SECRETS_JSON" ]; then
+            echo "::error::Missing GitHub Secret: YOUTUBE_CLIENT_SECRETS_JSON"
+            exit 1
+          fi
+          if [ -z "$YOUTUBE_TOKEN_JSON" ]; then
+            echo "::error::Missing GitHub Secret: YOUTUBE_TOKEN_JSON"
+            exit 1
+          fi
+          printf '%s' "$YOUTUBE_CLIENT_SECRETS_JSON" > credentials/client_secrets.json
+          printf '%s' "$YOUTUBE_TOKEN_JSON" > credentials/token.json
+
+      - name: Build and publish next ML tutorial lesson
+        if: steps.plan.outputs.should_run == 'true'
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          YOUTUBE_CLIENT_SECRETS: credentials/client_secrets.json
+          YOUTUBE_TOKEN_FILE: credentials/token.json
+          RUN_FORMAT: ${{ steps.plan.outputs.format }}
+          INPUT_LESSON: ${{ github.event.inputs.lesson || '' }}
+          INPUT_MODULE: ${{ github.event.inputs.module || '' }}
+          INPUT_PRIVACY: ${{ github.event.inputs.privacy || 'public' }}
+        run: |
+          ARGS=(course-run --format "$RUN_FORMAT" --backend auto --privacy "$INPUT_PRIVACY")
+          if [ -n "$INPUT_LESSON" ]; then
+            ARGS+=(--lesson "$INPUT_LESSON")
+          fi
+          if [ -n "$INPUT_MODULE" ]; then
+            ARGS+=(--module "$INPUT_MODULE")
+          fi
+          python cli.py "${ARGS[@]}"
+
+      - name: Commit updated course progress state
+        if: success() && steps.plan.outputs.should_run == 'true'
+        run: |
+          if [ -f curriculum/course_state.json ]; then
+            git config user.name "DigitalAIAcademy Bot"
+            git config user.email "digitalaiacademy@users.noreply.github.com"
+            git add curriculum/course_state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: update ML course progress [skip ci]"
+              git push
+            fi
+          fi
+
+      - name: Save lesson artifacts
+        if: always() && steps.plan.outputs.should_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ml-course-build-${{ github.run_number }}
+          path: |
+            output/*/metadata.json
+            output/*/thumbnail.png
+            output/*/captions.srt
+            output/*/chapters.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Clean up OAuth credentials
+        if: always() && steps.plan.outputs.should_run == 'true'
+        run: rm -rf credentials/client_secrets.json credentials/token.json

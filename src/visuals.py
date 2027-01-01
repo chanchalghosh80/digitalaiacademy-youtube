@@ -123,6 +123,21 @@ def ensure_logo_png(cfg: dict[str, Any], out_path: Path | None = None, force: bo
     return out_path
 
 
+def _resolve_mono_font() -> str:
+    """Return an existing monospace font path for code/formula rendering."""
+    candidates = [
+        "C:/Windows/Fonts/consolab.ttf",
+        "C:/Windows/Fonts/consola.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+    ]
+    for path in candidates:
+        if Path(path).exists():
+            return path
+    return ""
+
+
 def _load_font(path: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     try:
         if path:
@@ -339,16 +354,22 @@ def render_tech_slide(
 
     # Bullet insight cards
     bullets = [str(b).strip() for b in (scene.get("bullets") or []) if str(b).strip()][:4]
-    bullet_font = _load_font(font_reg_path, 44 if is_short else 36)
+    key_formula = str(scene.get("key_formula") or "").strip()
+    code_snippet = str(scene.get("code_snippet") or "").strip()
+    mono_path = _resolve_mono_font() or font_bold_path
+
+    bullet_font = _load_font(font_reg_path, 42 if is_short else 34)
     card_w = width - (pad_x * 2) if is_short else int(width * 0.56)
-    card_pad_y = 30 if is_short else 22
-    card_gap = 28 if is_short else 22
+    card_pad_y = 26 if is_short else 20
+    card_gap = 22 if is_short else 18
+    bottom_limit = height - (560 if is_short else 185)
+    reserve_formula = (130 if is_short else 110) if key_formula else 0
 
     for bullet in bullets:
         b_lines = _wrap_text(draw, bullet, bullet_font, card_w - 96)[:2]
-        b_line_h = int((44 if is_short else 36) * 1.28)
+        b_line_h = int((42 if is_short else 34) * 1.28)
         card_h = len(b_lines) * b_line_h + card_pad_y * 2
-        if y_cursor + card_h > height - (560 if is_short else 190):
+        if y_cursor + card_h > bottom_limit - reserve_formula:
             break
         draw.rounded_rectangle(
             [pad_x, y_cursor, pad_x + card_w, y_cursor + card_h],
@@ -371,35 +392,117 @@ def render_tech_slide(
             )
         y_cursor += card_h + card_gap
 
-    # Long-form right-side tech HUD card
+    # Optional highlighted formula card for study tutorials
+    if key_formula and y_cursor + 90 <= bottom_limit:
+        f_font = _load_font(mono_path, 34 if is_short else 30)
+        f_lines = _wrap_text(draw, key_formula, f_font, card_w - 64)[:2]
+        f_lh = int((34 if is_short else 30) * 1.32)
+        f_h = len(f_lines) * f_lh + 44
+        if y_cursor + f_h <= bottom_limit + 20:
+            draw.rounded_rectangle(
+                [pad_x, y_cursor, pad_x + card_w, y_cursor + f_h],
+                radius=20,
+                fill=(8, 47, 73, 210),
+                outline=(*accent1, 210),
+                width=3,
+            )
+            for li, fl in enumerate(f_lines):
+                draw.text(
+                    (pad_x + 32, y_cursor + 22 + int((li + 0.5) * f_lh)),
+                    fl,
+                    font=f_font,
+                    fill=(125, 211, 252, 255),
+                    anchor="lm",
+                )
+            y_cursor += f_h + card_gap
+
+    # On Shorts, render a compact Python snippet card if present and space remains
+    if is_short and code_snippet and y_cursor + 170 <= bottom_limit + 40:
+        c_lines = [ln.rstrip() for ln in code_snippet.splitlines()][:6]
+        c_font = _load_font(mono_path, 25)
+        c_lh = 35
+        c_h = len(c_lines) * c_lh + 72
+        if y_cursor + c_h <= height - 470:
+            draw.rounded_rectangle(
+                [pad_x, y_cursor, pad_x + card_w, y_cursor + c_h],
+                radius=20,
+                fill=(9, 13, 22, 238),
+                outline=(*accent2, 165),
+                width=2,
+            )
+            for di, dcol in enumerate([(248, 113, 113), (251, 191, 36), (52, 211, 153)]):
+                dx = pad_x + 30 + di * 24
+                draw.ellipse([dx - 6, y_cursor + 22, dx + 6, y_cursor + 34], fill=(*dcol, 240))
+            hdr_font = _load_font(mono_path, 20)
+            draw.text((pad_x + 115, y_cursor + 28), "example.py", font=hdr_font, fill=(*text_muted, 220), anchor="lm")
+            for li, cl in enumerate(c_lines):
+                txt = cl if len(cl) <= 50 else cl[:47] + "..."
+                col = (148, 163, 184, 230) if txt.lstrip().startswith("#") else (226, 232, 240, 250)
+                if any(txt.lstrip().startswith(kw) for kw in ("import ", "from ", "def ", "class ", "return ")):
+                    col = (56, 189, 248, 255)
+                draw.text((pad_x + 28, y_cursor + 64 + li * c_lh), txt, font=c_font, fill=col, anchor="lm")
+
+    # Long-form right-side panel: Python code editor when snippet exists, else tech HUD card
     if not is_short:
-        panel_x1 = int(width * 0.67)
+        panel_x1 = int(width * 0.65)
         panel_x2 = width - pad_x
         panel_y1 = top_y + 130
         panel_y2 = height - 190
-        draw.rounded_rectangle(
-            [panel_x1, panel_y1, panel_x2, panel_y2],
-            radius=28,
-            fill=(15, 23, 42, 175),
-            outline=(*accent2, 130),
-            width=2,
-        )
-        # Decorative signal bars / AI node visual
-        bar_area_x = panel_x1 + 52
-        bar_area_w = (panel_x2 - panel_x1) - 104
-        num_bars = 10
-        bar_w = max(14, (bar_area_w - (num_bars - 1) * 14) // num_bars)
-        base_bar_y = panel_y2 - 120
-        for i in range(num_bars):
-            val = 0.25 + 0.68 * abs(np.sin((i + 1) * 0.72 + scene_index * 1.1))
-            bh = int((panel_y2 - panel_y1 - 270) * val)
-            bx = bar_area_x + i * (bar_w + 14)
-            color = accent1 if i % 2 == 0 else accent2
-            draw.rounded_rectangle([bx, base_bar_y - bh, bx + bar_w, base_bar_y], radius=8, fill=(*color, 210))
+        if code_snippet:
+            draw.rounded_rectangle(
+                [panel_x1, panel_y1, panel_x2, panel_y2],
+                radius=24,
+                fill=(9, 13, 22, 238),
+                outline=(*accent1, 165),
+                width=2,
+            )
+            # Editor title bar
+            draw.rounded_rectangle([panel_x1, panel_y1, panel_x2, panel_y1 + 58], radius=24, fill=(17, 24, 39, 245))
+            draw.rectangle([panel_x1, panel_y1 + 34, panel_x2, panel_y1 + 58], fill=(17, 24, 39, 245))
+            for di, dcol in enumerate([(248, 113, 113), (251, 191, 36), (52, 211, 153)]):
+                dx = panel_x1 + 32 + di * 26
+                draw.ellipse([dx - 7, panel_y1 + 22, dx + 7, panel_y1 + 36], fill=(*dcol, 240))
+            hdr_font = _load_font(mono_path, 22)
+            draw.text((panel_x1 + 124, panel_y1 + 29), "lesson.py", font=hdr_font, fill=(*text_muted, 230), anchor="lm")
 
-        hud_label_font = _load_font(font_bold_path, 24)
-        draw.text((panel_x1 + 44, panel_y1 + 38), "AI SIGNAL // LIVE", font=hud_label_font, fill=(*accent1, 220))
-        draw.text((panel_x1 + 44, panel_y2 - 74), f"MODULE {scene_index + 1:02d}", font=hud_label_font, fill=(*text_muted, 220))
+            c_lines = [ln.rstrip() for ln in code_snippet.splitlines()][:13]
+            code_font = _load_font(mono_path, 18)
+            line_step = 36
+            cy = panel_y1 + 92
+            for li, cl in enumerate(c_lines):
+                if cy > panel_y2 - 36:
+                    break
+                txt = cl if len(cl) <= 50 else cl[:47] + "..."
+                stripped = txt.lstrip()
+                col = (148, 163, 184, 230) if stripped.startswith("#") else (226, 232, 240, 250)
+                if any(stripped.startswith(kw) for kw in ("import ", "from ", "def ", "class ", "return ", "for ", "if ")):
+                    col = (56, 189, 248, 255)
+                draw.text((panel_x1 + 26, cy), txt, font=code_font, fill=col, anchor="lm")
+                cy += line_step
+        else:
+            draw.rounded_rectangle(
+                [panel_x1, panel_y1, panel_x2, panel_y2],
+                radius=28,
+                fill=(15, 23, 42, 175),
+                outline=(*accent2, 130),
+                width=2,
+            )
+            # Decorative signal bars / AI node visual
+            bar_area_x = panel_x1 + 52
+            bar_area_w = (panel_x2 - panel_x1) - 104
+            num_bars = 10
+            bar_w = max(14, (bar_area_w - (num_bars - 1) * 14) // num_bars)
+            base_bar_y = panel_y2 - 120
+            for i in range(num_bars):
+                val = 0.25 + 0.68 * abs(np.sin((i + 1) * 0.72 + scene_index * 1.1))
+                bh = int((panel_y2 - panel_y1 - 270) * val)
+                bx = bar_area_x + i * (bar_w + 14)
+                color = accent1 if i % 2 == 0 else accent2
+                draw.rounded_rectangle([bx, base_bar_y - bh, bx + bar_w, base_bar_y], radius=8, fill=(*color, 210))
+
+            hud_label_font = _load_font(font_bold_path, 24)
+            draw.text((panel_x1 + 44, panel_y1 + 38), "AI SIGNAL // LIVE", font=hud_label_font, fill=(*accent1, 220))
+            draw.text((panel_x1 + 44, panel_y2 - 74), f"MODULE {scene_index + 1:02d}", font=hud_label_font, fill=(*text_muted, 220))
 
     # Bottom progress bar
     bar_h = 12 if is_short else 10

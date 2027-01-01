@@ -12,7 +12,7 @@ import re
 
 import requests
 
-from .config import QUEUE_DIR, ensure_directories, slugify
+from .config import IST, QUEUE_DIR, ensure_directories, now_ist, slugify
 
 CURATED_TOPICS = [
     {
@@ -283,39 +283,46 @@ def generate_content_calendar(
         topics = discover_topics(cfg, limit=max(days * 2, 12), save_to_queue=True)
 
     sched = cfg.get("schedule", {})
-    short_days = set(sched.get("short_days", ["Mon", "Wed", "Fri", "Sat"]))
-    long_days = set(sched.get("long_days", ["Tue", "Thu"]))
-    pub_hour = int(sched.get("publish_hour_utc", 14))
+    short_time = str(sched.get("short_publish_time_ist", "19:30"))
+    long_time = str(sched.get("long_publish_time_ist", "20:30"))
+    long_every = max(1, int(sched.get("long_every_n_days", 2)))
+    sh, sm = (int(x) for x in short_time.split(":"))
+    lh, lm = (int(x) for x in long_time.split(":"))
 
-    today = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    today_ist = now_ist().replace(hour=0, minute=0, second=0, microsecond=0)
     entries: list[dict[str, Any]] = []
-    topic_idx = 0
 
     for offset in range(days):
-        dt = today + timedelta(days=offset + 1)
-        weekday = dt.strftime("%a")
-        fmt = None
-        if weekday in long_days:
-            fmt = "long"
-        elif weekday in short_days:
-            fmt = "short"
-        if not fmt:
-            continue
-
-        topic = topics[topic_idx % len(topics)]
-        topic_idx += 1
-        publish_at = dt.replace(hour=pub_hour).isoformat().replace("+00:00", "Z")
+        dt_date = (today_ist + timedelta(days=offset + 1)).date()
+        weekday = dt_date.strftime("%a")
+        short_dt_ist = datetime(dt_date.year, dt_date.month, dt_date.day, sh, sm, tzinfo=IST)
+        short_dt_utc = short_dt_ist.astimezone(timezone.utc)
         entries.append({
-            "date": dt.strftime("%Y-%m-%d"),
+            "date": dt_date.isoformat(),
             "weekday": weekday,
-            "format": fmt,
-            "publish_at_utc": publish_at,
-            "topic": topic["title"],
-            "source": topic.get("source", ""),
+            "format": "short",
+            "publish_at_ist": short_dt_ist.strftime("%Y-%m-%d %H:%M IST"),
+            "publish_at_utc": short_dt_utc.isoformat().replace("+00:00", "Z"),
+            "topic": topics[offset % len(topics)]["title"],
+            "source": topics[offset % len(topics)].get("source", ""),
             "status": "planned",
         })
+        if offset % long_every == 0:
+            long_dt_ist = datetime(dt_date.year, dt_date.month, dt_date.day, lh, lm, tzinfo=IST)
+            long_dt_utc = long_dt_ist.astimezone(timezone.utc)
+            long_topic = topics[(offset + 1) % len(topics)]
+            entries.append({
+                "date": dt_date.isoformat(),
+                "weekday": weekday,
+                "format": "long",
+                "publish_at_ist": long_dt_ist.strftime("%Y-%m-%d %H:%M IST"),
+                "publish_at_utc": long_dt_utc.isoformat().replace("+00:00", "Z"),
+                "topic": long_topic["title"],
+                "source": long_topic.get("source", ""),
+                "status": "planned",
+            })
 
-    out_path = QUEUE_DIR / "ideas" / f"calendar_{today.strftime('%Y%m%d')}.json"
+    out_path = QUEUE_DIR / "ideas" / f"calendar_{today_ist.strftime('%Y%m%d')}.json"
     out_path.write_text(json.dumps(entries, indent=2, ensure_ascii=False), encoding="utf-8")
     return out_path
 
